@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=900">
+<title>모바일 약도 미리보기</title>
+<style>
+  body{margin:0;background:#3a3a3a;font-family:sans-serif}
+  .phone{width:390px;height:1500px;margin:20px auto;background:#fff;box-shadow:0 0 0 6px #111;border-radius:18px;overflow:hidden}
+  iframe{width:390px;height:1500px;border:0;display:block}
+</style>
+</head>
+<body>
+<div class="phone"><iframe src="/#visit" title="모바일 미리보기"></iframe></div>
+<script>
+  const f = document.querySelector('iframe');
+  f.addEventListener('load', () => {
+    try {
+      const d = f.contentDocument;
+      const el = d.querySelector('.map-card');
+      if (el) f.contentWindow.scrollTo(0, el.getBoundingClientRect().top + f.contentWindow.scrollY - 10);
+    } catch (e) {}
+  });
+</script>
+</body>
+</html>
