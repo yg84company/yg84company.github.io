@@ -10,7 +10,7 @@
   h2{margin:10px 8px 6px;font-size:13px;font-weight:600;color:#ffd98a}
   .frames{display:flex;gap:14px;align-items:flex-start;padding:0 8px 14px;flex-wrap:wrap}
   .f{background:#000;border:1px solid #555}
-  iframe{display:block;border:0;width:390px;height:560px}
+  iframe{display:block;border:0;width:390px;height:520px}
   .f.s360 iframe{width:360px}
   .f.s430 iframe{width:430px}
 </style>
@@ -18,13 +18,34 @@
 <body>
 <h2>상단 언어 바 · 390 / 360 / 430px</h2>
 <div class="frames">
-  <div class="f"><iframe src="https://okdolchicken.mooo.com/?pv=lang5" title="390"></iframe></div>
-  <div class="f s360"><iframe src="https://okdolchicken.mooo.com/?pv=lang5b" title="360"></iframe></div>
-  <div class="f s430"><iframe src="https://okdolchicken.mooo.com/?pv=lang5c" title="430"></iframe></div>
+  <div class="f"><iframe data-scroll="top" src="https://okdolchicken.mooo.com/?pv=lang6" title="390"></iframe></div>
+  <div class="f s360"><iframe data-scroll="top" src="https://okdolchicken.mooo.com/?pv=lang6b" title="360"></iframe></div>
+  <div class="f s430"><iframe data-scroll="top" src="https://okdolchicken.mooo.com/?pv=lang6c" title="430"></iframe></div>
 </div>
 <h2>English 섹션 언어 스위처 · 390px</h2>
 <div class="frames">
-  <div class="f"><iframe src="https://okdolchicken.mooo.com/?pv=lang5d#english" title="english 390"></iframe></div>
+  <div class="f"><iframe data-scroll="english" src="https://okdolchicken.mooo.com/?pv=lang6d" title="english 390"></iframe></div>
 </div>
+<h2>日本語 섹션 언어 스위처 · 390px</h2>
+<div class="frames">
+  <div class="f"><iframe data-scroll="japanese" src="https://okdolchicken.mooo.com/?pv=lang6e" title="japanese 390"></iframe></div>
+</div>
+<script>
+  function place(f){
+    try{
+      var d = f.contentDocument, w = f.contentWindow;
+      if(!d || !d.body) return;
+      var mode = f.dataset.scroll;
+      if(mode === 'top'){ w.scrollTo(0, 0); return; }
+      var el = d.getElementById(mode);
+      if(el){ w.scrollTo(0, el.offsetTop - 4); }
+    }catch(e){}
+  }
+  document.querySelectorAll('iframe').forEach(function(f){
+    f.addEventListener('load', function(){
+      place(f); setTimeout(function(){ place(f); }, 300); setTimeout(function(){ place(f); }, 900);
+    });
+  });
+</script>
 </body>
 </html>
