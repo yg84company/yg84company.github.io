@@ -106,6 +106,7 @@
       "amenityFeature": [
         {"@type": "LocationFeatureSpecification", "name": "예약 가능 (네이버 예약)", "value": true},
         {"@type": "LocationFeatureSpecification", "name": "포장 가능 (내점과 동일 가격)", "value": true},
+        {"@type": "LocationFeatureSpecification", "name": "배달 가능 (배달의민족·쿠팡이츠)", "value": true},
         {"@type": "LocationFeatureSpecification", "name": "주차 불가", "value": false},
         {"@type": "LocationFeatureSpecification", "name": "콜키지(외부 주류 반입) 불가", "value": false},
         {"@type": "LocationFeatureSpecification", "name": "단체석 별도 없음 (8테이블)", "value": false}
@@ -182,6 +183,11 @@
         },
         {
           "@type": "Question",
+          "name": "배달 주문이 가능한가요?",
+          "acceptedAnswer": {"@type": "Answer", "text": "네, 배달의민족(https://www.baemin.com/)과 쿠팡이츠(https://www.coupangeats.com/)에서 배달 주문이 가능합니다. 앱에서 '옥돌 누룽지통닭 홍대연남점'을 검색해 주세요. 배달 운영 시간·최소주문금액·배달비는 앱에 표시된 매장 정보를 따릅니다. 매주 월요일 휴무이며 하루 30마리 한정이라 소진 시 배달 주문이 조기 마감될 수 있습니다. 포장도 내점과 같은 가격으로 가능합니다."}
+        },
+        {
+          "@type": "Question",
           "name": "Is Okdol chicken fried or roasted?",
           "acceptedAnswer": {"@type": "Answer", "text": "It is roasted, never fried. Whole Korean chickens are aged for 24 hours and oven-roasted for 90 minutes at 250°C, then served in a ceramic pan lined with nurungji (crispy scorched rice)."}
         },
@@ -194,6 +200,11 @@
           "@type": "Question",
           "name": "How do I get to Okdol Nurungji Tongdak from Hongik University Station?",
           "acceptedAnswer": {"@type": "Answer", "text": "Walk about 8 minutes from Exit 3 of Hongik University Station (Line 2, Airport Railroad, Gyeongui–Jungang Line) to 59-2 Yeonhui-ro 1-gil, Mapo-gu, Seoul — inside the alleyways of Yeonnam-dong."}
+        },
+        {
+          "@type": "Question",
+          "name": "Can I order delivery from Okdol Nurungji Tongdak Hongdae-Yeonam?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Yes. Delivery is available through Baemin (https://www.baemin.com/) and Coupang Eats (https://www.coupangeats.com/): open either app and search for 'Okdol Nurungji Tongdak Hongdae-Yeonam'. Delivery hours, minimum order and delivery fee follow the store listing in the app. Closed Mondays; only 30 chickens are prepared each day, so delivery may close early once they sell out. Takeout at dine-in prices is also available."}
         }
       ]
     },
@@ -457,6 +468,9 @@
   }
   .faq-item p{margin:0 0 0 35px;color:#463d34;font-size:15.2px;line-height:1.72}
   .faq-item p .en{display:block;color:var(--muted);font-size:13.6px;margin-top:6px}
+  .faq-item p a{color:#8a6a2a;font-weight:650;text-decoration:underline;text-underline-offset:2px}
+  .faq-item p a:hover{color:#5c4616}
+  .english a.dl-inline{color:#e3cd94;text-decoration:underline;text-underline-offset:2px}
   .subhead-en{margin:36px 0 0;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
 
   /* english */
@@ -594,6 +608,10 @@
         <div class="fact">
           <dt>포장 <span class="en">Takeout</span></dt>
           <dd>가능 · 내점과 동일 가격 <span class="en">Available at the same price as dine-in</span></dd>
+        </div>
+        <div class="fact">
+          <dt>배달 <span class="en">Delivery</span></dt>
+          <dd>배달의민족·쿠팡이츠에서 주문 가능 <span class="en">Order through Baemin or Coupang Eats</span></dd>
         </div>
       </dl>
       <p class="facts-callout">
@@ -785,7 +803,7 @@
           <li><strong>외부 주류 반입(콜키지)은 불가</strong>합니다.<span class="en">No corkage — outside drinks are not allowed.</span></li>
           <li><strong>주차는 불가</strong>하며, 도보 3분 거리 <strong>동진주차장(유료)</strong>을 이용해 주세요.<span class="en">No parking on site; use Dongjin car park (paid), a 3-minute walk away.</span></li>
           <li><strong>매일 30마리 한정</strong>이라 소진되면 조기 마감합니다.<span class="en">Only 30 chickens a day — the kitchen may close early when sold out.</span></li>
-          <li><strong>포장 가능</strong>하며 내점과 같은 가격입니다. 배달 가능 여부는 전화로 확인해 주세요.<span class="en">Takeout is available at the same price as dine-in; please call for delivery.</span></li>
+          <li><strong>포장 가능</strong>하며 내점과 같은 가격입니다. <strong>배달</strong>은 배달의민족·쿠팡이츠에서 주문하실 수 있습니다(아래 배달 안내 참고).<span class="en">Takeout is available at the same price as dine-in; delivery is ordered through Baemin or Coupang Eats (see below).</span></li>
         </ul>
         <div class="panel">
           <h3>예약·문의</h3>
@@ -907,7 +925,11 @@
         </article>
         <article class="faq-item">
           <h3><span class="q">Q</span>포장이나 배달도 되나요?</h3>
-          <p>포장 가능하며 내점과 같은 가격입니다. 배달 가능 여부는 전화로 확인해 주세요.<span class="en">Takeout is available at dine-in prices; please call about delivery.</span></p>
+          <p>포장 가능하며 내점과 같은 가격입니다. 배달은 배달의민족·쿠팡이츠로 주문하실 수 있습니다.<span class="en">Takeout is available at dine-in prices; delivery is ordered through Baemin or Coupang Eats.</span></p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="q">Q</span>배달 주문이 가능한가요?</h3>
+          <p>네, <a href="https://www.baemin.com/" target="_blank" rel="noopener">배달의민족</a>과 <a href="https://www.coupangeats.com/" target="_blank" rel="noopener">쿠팡이츠</a>에서 배달 주문하실 수 있습니다. 앱을 열고 <strong>옥돌 누룽지통닭 홍대연남점</strong>을 검색해 주세요. 배달 운영 시간, 최소주문금액, 배달비는 앱에 표시되는 매장 정보를 확인해 주시면 됩니다. 매주 월요일은 휴무이고 하루 30마리만 준비하므로, 소진되면 배달 주문이 일찍 마감될 수 있습니다.<span class="en">Yes — order delivery through Baemin (배달의민족) or Coupang Eats (쿠팡이츠). Open either app and search for “Okdol Nurungji Tongdak Hongdae-Yeonam”. Delivery hours, minimum order and delivery fee follow the store listing in the app.</span></p>
         </article>
         <article class="faq-item">
           <h3><span class="q">Q</span>영어 메뉴가 있나요? 외국인도 이용할 수 있나요?</h3>
@@ -935,6 +957,9 @@
       <h3>What to order</h3>
       <p>There are 11 versions of the same roasted chicken, differing only in sauce and topping: original, double cheese, corn &amp; cheese, creamy onion cheese, cheese cream rosé, makhani cheese curry, spicy arrabbiata, Mexican chipotle nacho, fiery buldak cheese, and sweet or spicy Korean glaze. First-timers usually start with the Original (₩23,000) or the Makhani Cheese Curry (₩28,000).</p>
 
+      <h3>Can I order delivery?</h3>
+      <p>Yes. Delivery is available through the two main Korean delivery apps — <a class="dl-inline" href="https://www.baemin.com/" target="_blank" rel="noopener">Baemin (배달의민족)</a> and <a class="dl-inline" href="https://www.coupangeats.com/" target="_blank" rel="noopener">Coupang Eats (쿠팡이츠)</a>. Open either app and search for “Okdol Nurungji Tongdak Hongdae-Yeonam” (옥돌 누룽지통닭 홍대연남점). Delivery hours, minimum order and delivery fee follow the store page inside the app. We are closed on Mondays, and only 30 chickens are prepared each day, so delivery can close early once they sell out.</p>
+
       <h3>Practical details</h3>
       <dl>
         <dt>Address</dt>
@@ -949,6 +974,8 @@
         <dd>₩23,000–29,000 per chicken; sides ₩6,900–12,000. Prices include VAT, same for dine-in and takeout.</dd>
         <dt>Reservations</dt>
         <dd>Naver reservation for 2–4 guests, at least 2 hours ahead. Walk-ins welcome; there may be a wait.</dd>
+        <dt>Delivery</dt>
+        <dd>Order through <a class="dl-inline" href="https://www.baemin.com/" target="_blank" rel="noopener">Baemin</a> or <a class="dl-inline" href="https://www.coupangeats.com/" target="_blank" rel="noopener">Coupang Eats</a> — search “Okdol Nurungji Tongdak Hongdae-Yeonam” in the app. Takeout at dine-in prices is also available.</dd>
         <dt>House rules</dt>
         <dd>90-minute table limit while there is a wait; at least one drink per table; no corkage (outside drinks not allowed); no on-site parking — Dongjin car park is a 3-minute walk and paid.</dd>
         <dt>Payment / menu</dt>
