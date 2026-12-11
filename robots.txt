@@ -41,4 +41,4 @@ Allow: /
 User-agent: Daum
 Allow: /
 
-Sitemap: https://yg84company.github.io/sitemap.xml
+Sitemap: https://okdolchicken.mooo.com/sitemap.xml
