@@ -276,6 +276,16 @@
   .nav{display:flex;gap:18px;align-items:center}
   .nav a{color:#e8e2d6;text-decoration:none;font-size:14.5px;padding:6px 0;border-bottom:1px solid transparent}
   .nav a:hover,.nav a:focus-visible{color:#fff;border-bottom-color:var(--gold)}
+  @media (max-width:1180px){.nav{gap:11px}.nav a{font-size:13.3px}}
+  @media (max-width:1000px){
+    .nav{
+      order:3;width:100%;display:flex;gap:16px;overflow-x:auto;padding:0 0 9px;
+      scrollbar-width:none;-ms-overflow-style:none
+    }
+    .nav::-webkit-scrollbar{display:none}
+    .nav a{white-space:nowrap;font-size:13.3px;padding:2px 0}
+    section[id],[id="top"]{scroll-margin-top:122px}
+  }
   .header-call{
     display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#171410;
     font-weight:700;text-decoration:none;padding:9px 15px;border-radius:999px;font-size:14px;white-space:nowrap
@@ -510,6 +520,43 @@
   .english a.dl-inline{color:#e3cd94;text-decoration:underline;text-underline-offset:2px}
   .subhead-en{margin:36px 0 0;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
 
+  /* franchise */
+  .franchise{position:relative;overflow:hidden;background:linear-gradient(180deg,#0f0e0e 0%,#171513 58%,#0d0c0c 100%);border-top:1px solid rgba(200,164,77,.28);border-bottom:1px solid var(--line-dark);color:#efe9dd}
+  .franchise::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(78% 62% at 84% 4%,rgba(200,164,77,.18),rgba(200,164,77,0) 72%)}
+  .franchise .wrap{position:relative}
+  .franchise-kicker{display:inline-flex;align-items:center;flex-wrap:wrap;gap:9px;margin:0 0 16px;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft)}
+  .franchise-kicker::before{content:"";width:32px;height:1px;background:var(--gold)}
+  .franchise-kicker .ko{letter-spacing:.05em;font-weight:600;font-size:12px}
+  .franchise-kicker .sep{color:rgba(200,164,77,.55)}
+  .franchise-head{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:end;margin:0 0 36px}
+  @media (max-width:820px){.franchise-head{grid-template-columns:1fr;gap:16px;margin-bottom:26px}}
+  .franchise h2{font-size:clamp(1.5rem,3.6vw,2.28rem);line-height:1.34;color:#f8f3e7;margin:0;letter-spacing:-.005em}
+  .franchise h2 em{font-style:normal;color:var(--gold-soft)}
+  .franchise-lead{margin:0;padding-left:20px;border-left:1px solid rgba(200,164,77,.45);font-size:15px;line-height:1.82;color:rgba(239,233,221,.78)}
+  @media (max-width:820px){.franchise-lead{border-left:0;padding-left:0;font-size:14.6px}}
+  .franchise-pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 32px}
+  @media (max-width:820px){.franchise-pillars{grid-template-columns:1fr;gap:12px;margin-bottom:24px}}
+  .pillar{border:1px solid rgba(255,255,255,.1);border-top:2px solid var(--gold);border-radius:14px;padding:24px 22px;background:rgba(255,255,255,.035)}
+  .pillar .num{font-family:Georgia,"Times New Roman",serif;font-size:12px;letter-spacing:.22em;color:var(--gold);margin:0 0 12px}
+  .pillar h3{margin:0 0 9px;font-size:1.03rem;line-height:1.5;color:#f8f3e7;font-weight:750}
+  .pillar p{margin:0;font-size:14.2px;line-height:1.72;color:rgba(239,233,221,.72)}
+  .franchise-contact{
+    display:grid;grid-template-columns:1fr auto;gap:18px 36px;align-items:center;
+    border:1px solid rgba(200,164,77,.4);border-radius:18px;padding:30px 34px;
+    background:linear-gradient(120deg,rgba(200,164,77,.16),rgba(200,164,77,.03))
+  }
+  @media (max-width:720px){.franchise-contact{grid-template-columns:1fr;padding:24px 22px;gap:16px}}
+  .franchise-contact h3{margin:0 0 8px;font-size:1.12rem;color:#fff;letter-spacing:.01em}
+  .franchise-contact p{margin:0;font-size:14.6px;line-height:1.72;color:rgba(239,233,221,.82)}
+  .franchise-callbox{text-align:right}
+  @media (max-width:720px){.franchise-callbox{text-align:left}}
+  .franchise-tel{
+    display:block;margin:0 0 10px;font-size:clamp(1.5rem,4.4vw,2.05rem);font-weight:800;
+    color:#fff;text-decoration:none;letter-spacing:.01em;font-variant-numeric:tabular-nums
+  }
+  .franchise-tel:hover{color:var(--gold-soft)}
+  .franchise-trust{margin:18px 0 0;font-size:13px;color:rgba(239,233,221,.5)}
+
   /* english */
   .english{background:var(--ink-2);color:#efe9dd}
   .english .lead{font-size:1.04rem;color:rgba(239,233,221,.86);max-width:46em}
@@ -537,10 +584,16 @@
   .lang-switch a{font-size:13.5px;font-weight:650;padding:7px 15px;border-radius:999px;border:1px solid rgba(200,164,77,.45);color:var(--gold-soft);text-decoration:none;line-height:1.55}
   .lang-switch a:hover,.lang-switch a:focus-visible{border-color:var(--gold);color:#fff;background:rgba(200,164,77,.14)}
   .lang-switch a[aria-current="page"]{background:var(--gold);border-color:var(--gold);color:#171410}
-  .lang-menu{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0 26px}
-  .lang-menu li{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px dashed rgba(255,255,255,.12);font-size:14.5px;color:rgba(239,233,221,.87)}
-  .lang-menu li b{color:var(--gold-soft);font-weight:700;white-space:nowrap}
-  .lang-menu li .sub{color:rgba(239,233,221,.58);font-size:12.8px;margin-left:6px}
+  .lang-menu{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:0 26px}
+  .lang-menu li{
+    display:grid;grid-template-columns:82px minmax(0,1fr) auto;align-items:center;gap:13px;
+    padding:9px 0;border-bottom:1px dashed rgba(255,255,255,.12);font-size:14.5px;
+    color:rgba(239,233,221,.87);line-height:1.42
+  }
+  .lang-menu li img{display:block;width:82px;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:8px;background:#26221f}
+  .lang-menu li .lm-txt{min-width:0}
+  .lang-menu li b{color:var(--gold-soft);font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .lang-menu li .sub{display:block;color:rgba(239,233,221,.58);font-size:12.6px;margin:3px 0 0}
   .lang-links{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0}
   .lang-links a{display:inline-flex;align-items:center;padding:11px 18px;border-radius:999px;border:1px solid rgba(200,164,77,.5);color:var(--gold-soft);text-decoration:none;font-size:14px;font-weight:650}
   .lang-links a:hover{background:rgba(200,164,77,.14);color:#fff;border-color:var(--gold)}
@@ -557,6 +610,9 @@
     .lang-strip a{font-size:11.8px;padding:3px 8px}
     .lang-switch{gap:6px;margin-bottom:22px}
     .lang-switch a{font-size:12px;padding:6px 10px}
+    .lang-menu{grid-template-columns:1fr;gap:0}
+    .lang-menu li{grid-template-columns:72px minmax(0,1fr) auto;gap:11px;font-size:14px;padding:8px 0}
+    .lang-menu li img{width:72px}
   }
   @media (max-width:400px){
     .lang-strip-inner{gap:4px;padding:8px 10px}
@@ -590,6 +646,7 @@
       <a href="#guide">이용 안내</a>
       <a href="#visit">오시는 길</a>
       <a href="#faq">자주 묻는 질문</a>
+      <a href="#franchise">프랜차이즈·전수창업</a>
       <a href="#english">외국어 안내</a>
     </nav>
     <a class="header-call" href="tel:+827040121670">070-4012-1670</a>
@@ -1048,6 +1105,47 @@
     </div>
   </section>
 
+  <!-- FRANCHISE -->
+  <section id="franchise" class="franchise" aria-labelledby="franchise-title">
+    <div class="wrap">
+      <p class="franchise-kicker"><span class="ko">프랜차이즈 및 전수창업</span><span class="sep">·</span><span lang="en">Franchise &amp; Store Takeover</span></p>
+      <div class="franchise-head">
+        <h2 id="franchise-title">옥돌 누룽지통닭과 함께하는<br><em>성공 창업의 시작</em></h2>
+        <p class="franchise-lead">검증된 레시피와 차별화된 브랜드 경쟁력으로 한 분의 창업을 정성껏 함께하겠습니다. 가맹사업과 전수창업, 두 가지 방향 모두 대표번호 한 통으로 안내해 드립니다.</p>
+      </div>
+
+      <div class="franchise-pillars">
+        <article class="pillar">
+          <p class="num">01 · BRAND RECIPE</p>
+          <h3>검증된 조리 노하우</h3>
+          <p>튀기지 않고 250도 전기구이 오븐에서 90분. 도자기팬에 눌러 담은 누룽지까지, 옥돌이 쌓아 온 조리 방식을 그대로 함께합니다.</p>
+        </article>
+        <article class="pillar">
+          <p class="num">02 · MENU COMPETITIVE EDGE</p>
+          <h3>차별화된 메뉴 경쟁력</h3>
+          <p>누룽지통닭 11종과 사이드 4종. 당일 생닭을 24시간 수제 마리네이드해 완성하는 옥돌만의 메뉴 라인업을 갖추고 있습니다.</p>
+        </article>
+        <article class="pillar">
+          <p class="num">03 · TAILORED CONSULTING</p>
+          <h3>가맹·전수창업 맞춤 상담</h3>
+          <p>신규 가맹사업과 기존 매장의 전수창업, 상황에 맞는 방향을 대표번호로 정성껏 상담해 드립니다.</p>
+        </article>
+      </div>
+
+      <div class="franchise-contact">
+        <div>
+          <h3>가맹사업 · 전수창업 문의</h3>
+          <p>가맹사업 문의 및 전수창업은 아래 대표번호로 연락 주시면 정성껏 안내해 드리겠습니다.</p>
+        </div>
+        <div class="franchise-callbox">
+          <a class="franchise-tel" href="tel:070-4012-1670">070-4012-1670</a>
+          <a class="btn btn-primary" href="tel:070-4012-1670">대표번호로 전화하기</a>
+        </div>
+      </div>
+      <p class="franchise-trust">옥돌 누룽지통닭 홍대연남점 · 서울 마포구 연희로1길 59-2 1층 · 화~일 17:00~24:00 (매주 월요일 휴무)</p>
+    </div>
+  </section>
+
   <!-- ENGLISH -->
   <section id="english" class="english dark" lang="en" aria-labelledby="english-title">
     <div class="wrap">
@@ -1068,6 +1166,30 @@
 
       <h3>What to order</h3>
       <p>There are 11 versions of the same roasted chicken, differing only in sauce and topping: original, double cheese, corn &amp; cheese, creamy onion cheese, cheese cream rosé, makhani cheese curry, spicy arrabbiata, Mexican chipotle nacho, fiery buldak cheese, and sweet or spicy Korean glaze. First-timers usually start with the Original (₩23,000) or the Makhani Cheese Curry (₩28,000).</p>
+
+      <h3>Chicken menu with photos</h3>
+      <p>Point at a photo to order. Every chicken is a whole oven-roasted bird served on a ceramic pan of nurungji; prices include VAT and are the same for dine-in and takeout.</p>
+      <ul class="lang-menu">
+        <li><img src="./images/menu/original.jpg" alt="Original nurungji roasted chicken" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">Original<span class="sub">The classic — roasted chicken with nurungji</span></span><b>23,000</b></li>
+        <li><img src="./images/menu/double-cheese.jpg" alt="Double cheese nurungji roasted chicken" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">Double Cheese<span class="sub">Mozzarella and cheddar</span></span><b>29,000</b></li>
+        <li><img src="./images/menu/chipotle-nacho.jpg" alt="Mexican chipotle nacho nurungji roasted chicken" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">Mexican Chipotle Nacho<span class="sub">Smoky salsa, chipotle, cheese and nachos</span></span><b>28,000</b></li>
+        <li><img src="./images/menu/arrabbiata.jpg" alt="Spicy cheese arrabbiata nurungji roasted chicken" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">Spicy Cheese Arrabbiata<span class="sub">Spicy tomato sauce with cheese</span></span><b>28,000</b></li>
+        <li><img src="./images/menu/cream-rose.jpg" alt="Cheese cream rosé nurungji roasted chicken" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">Cheese Cream Rosé<span class="sub">Tomato cream sauce with mozzarella</span></span><b>28,000</b></li>
+        <li><img src="./images/menu/creamy-onion.jpg" alt="Creamy onion cheese nurungji roasted chicken" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">Creamy Onion Cheese<span class="sub">Sweet white onion cream</span></span><b>28,000</b></li>
+        <li><img src="./images/menu/makhani-curry.jpg" alt="Makhani cheese curry nurungji roasted chicken" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">Makhani Cheese Curry<span class="sub">Butter chicken curry with mozzarella</span></span><b>28,000</b></li>
+        <li><img src="./images/menu/corn-cheese.jpg" alt="Corn and cheese nurungji roasted chicken" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">Corn &amp; Cheese<span class="sub">Sweet corn under melted cheese</span></span><b>29,000</b></li>
+        <li><img src="./images/menu/buldak-cheese.jpg" alt="Fiery buldak cheese nurungji roasted chicken" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">Fiery Buldak Cheese<span class="sub">Very spicy Korean fire chicken</span></span><b>28,000</b></li>
+        <li><img src="./images/menu/sweet-glazed.jpg" alt="Sweet Korean glaze nurungji roasted chicken" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">Sweet Korean Glaze<span class="sub">Sweet yangnyeom sauce, crushed peanuts</span></span><b>25,000</b></li>
+        <li><img src="./images/menu/spicy-glazed.jpg" alt="Spicy Korean glaze nurungji roasted chicken" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">Spicy Korean Glaze<span class="sub">Spicy yangnyeom sauce, roasted peanuts</span></span><b>25,000</b></li>
+      </ul>
+
+      <h3>Sides</h3>
+      <ul class="lang-menu">
+        <li><img src="./images/menu/side-tteokbokki.jpg" alt="Spicy tteokbokki in broth" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">Spicy Tteokbokki<span class="sub">Rice cakes in a rich, spicy broth</span></span><b>12,000</b></li>
+        <li><img src="./images/menu/side-eomuk.jpg" alt="Spicy fish cake stew" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">Spicy Fish Cake Stew<span class="sub">Fish cakes only, no rice cakes</span></span><b>12,000</b></li>
+        <li><img src="./images/menu/side-cheese-ball.jpg" alt="Baked cheese balls" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">Baked Cheese Balls<span class="sub">4 pieces, mozzarella filling</span></span><b>6,900</b></li>
+        <li><img src="./images/menu/side-pita.jpg" alt="Warm butter pita bread" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">Warm Butter Pita Bread<span class="sub">2 pcs 5,900</span></span><b>3,500</b></li>
+      </ul>
 
       <h3>Can I order delivery?</h3>
       <p>Yes. Delivery is available through the two main Korean delivery apps — <a class="dl-inline" href="https://s.baemin.com/Tl000y8Rqnvjd" target="_blank" rel="noopener">Baemin (배달의민족)</a> and <a class="dl-inline" href="https://web.coupangeats.com/share?storeId=962581&dishId&key=dafa6342-cdd5-4bb8-a2ab-def8e3e4b9d0" target="_blank" rel="noopener">Coupang Eats (쿠팡이츠)</a>. Each link opens our store page in that app (or search “Okdol Nurungji Tongdak Hongdae-Yeonam” / 옥돌 누룽지통닭 홍대연남점 in the app). Delivery hours, minimum order and delivery fee follow the store page inside the app. We are closed on Mondays, and only 30 chickens are prepared each day, so delivery can close early once they sell out.</p>
@@ -1123,25 +1245,25 @@
       <h3>おすすめメニュー</h3>
       <p>同じローストチキンにソースとトッピングを変えた11種類、23,000〜29,000ウォン。はじめての方にはオリジナル（23,000ウォン）かマクニーチーズカレー（28,000ウォン）がおすすめです。このページのメニューを指で示してご注文いただけます。</p>
       <ul class="lang-menu">
-        <li><span>オリジナル</span><b>23,000</b></li>
-        <li><span>ダブルチーズ</span><b>29,000</b></li>
-        <li><span>コーン＆チーズ</span><b>29,000</b></li>
-        <li><span>クリーミーオニオンチーズ</span><b>28,000</b></li>
-        <li><span>チーズクリームロゼ</span><b>28,000</b></li>
-        <li><span>マクニーチーズカレー</span><b>28,000</b></li>
-        <li><span>スパイシーチーズ アラビアータ</span><b>28,000</b></li>
-        <li><span>メキシカン チポレ ナチョ</span><b>28,000</b></li>
-        <li><span>ファイヤーチーズ ブルダック<span class="sub">激辛</span></span><b>28,000</b></li>
-        <li><span>甘辛ヤンニョム</span><b>25,000</b></li>
-        <li><span>ピリ辛ヤンニョム</span><b>25,000</b></li>
+        <li><img src="./images/menu/original.jpg" alt="オリジナル ヌルンジタク" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">オリジナル</span><b>23,000</b></li>
+        <li><img src="./images/menu/double-cheese.jpg" alt="ダブルチーズ ヌルンジタク" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">ダブルチーズ</span><b>29,000</b></li>
+        <li><img src="./images/menu/chipotle-nacho.jpg" alt="メキシカン チポレ ナチョ ヌルンジタク" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">メキシカン チポレ ナチョ</span><b>28,000</b></li>
+        <li><img src="./images/menu/arrabbiata.jpg" alt="スパイシーチーズ アラビアータ ヌルンジタク" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">スパイシーチーズ アラビアータ</span><b>28,000</b></li>
+        <li><img src="./images/menu/cream-rose.jpg" alt="チーズクリームロゼ ヌルンジタク" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">チーズクリームロゼ</span><b>28,000</b></li>
+        <li><img src="./images/menu/creamy-onion.jpg" alt="クリーミーオニオンチーズ ヌルンジタク" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">クリーミーオニオンチーズ</span><b>28,000</b></li>
+        <li><img src="./images/menu/makhani-curry.jpg" alt="マクニーチーズカレー ヌルンジタク" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">マクニーチーズカレー</span><b>28,000</b></li>
+        <li><img src="./images/menu/corn-cheese.jpg" alt="コーン＆チーズ ヌルンジタク" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">コーン＆チーズ</span><b>29,000</b></li>
+        <li><img src="./images/menu/buldak-cheese.jpg" alt="ファイヤーチーズ ブルダック ヌルンジタク" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">ファイヤーチーズ ブルダック<span class="sub">激辛</span></span><b>28,000</b></li>
+        <li><img src="./images/menu/sweet-glazed.jpg" alt="甘辛ヤンニョム ヌルンジタク" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">甘辛ヤンニョム</span><b>25,000</b></li>
+        <li><img src="./images/menu/spicy-glazed.jpg" alt="ピリ辛ヤンニョム ヌルンジタク" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">ピリ辛ヤンニョム</span><b>25,000</b></li>
       </ul>
 
       <h3>サイドメニュー・ドリンク</h3>
       <ul class="lang-menu">
-        <li><span>ククムル トッポッキ（スープ入り）</span><b>12,000</b></li>
-        <li><span>オムク炒め（練り物のみ）</span><b>12,000</b></li>
-        <li><span>焼きチーズボール（4個）</span><b>6,900</b></li>
-        <li><span>バター ピタパン<span class="sub">2枚 5,900</span></span><b>3,500</b></li>
+        <li><img src="./images/menu/side-tteokbokki.jpg" alt="ククムル トッポッキ" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">ククムル トッポッキ（スープ入り）</span><b>12,000</b></li>
+        <li><img src="./images/menu/side-eomuk.jpg" alt="オムク炒め" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">オムク炒め（練り物のみ）</span><b>12,000</b></li>
+        <li><img src="./images/menu/side-cheese-ball.jpg" alt="焼きチーズボール" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">焼きチーズボール（4個）</span><b>6,900</b></li>
+        <li><img src="./images/menu/side-pita.jpg" alt="バター ピタパン" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">バター ピタパン<span class="sub">2枚 5,900</span></span><b>3,500</b></li>
       </ul>
       <p style="margin-top:16px">ドリンクは生ビール・ソジュ（焼酎）・マッコリ・ハイボールなどをご用意しています（価格は店内でご確認ください）。</p>
       <p style="margin-top:8px">※ 価格はすべて税込です。店内・テイクアウトとも同じ価格です。メニューと価格は変わることがあります。</p>
@@ -1197,25 +1319,25 @@
       <h3>推荐菜单</h3>
       <p>同一款烤鸡，通过酱料和配料变化出11种口味，23,000～29,000韩元。第一次来推荐原味（23,000韩元）或玛莎拉芝士咖喱（28,000韩元）。可直接指着本页菜单点餐。</p>
       <ul class="lang-menu">
-        <li><span>原味</span><b>23,000</b></li>
-        <li><span>双重芝士</span><b>29,000</b></li>
-        <li><span>玉米芝士</span><b>29,000</b></li>
-        <li><span>奶油洋葱芝士</span><b>28,000</b></li>
-        <li><span>芝士奶油玫瑰</span><b>28,000</b></li>
-        <li><span>玛莎拉芝士咖喱</span><b>28,000</b></li>
-        <li><span>香辣芝士番茄（阿拉比亚塔）</span><b>28,000</b></li>
-        <li><span>墨西哥烟熏辣椒玉米片</span><b>28,000</b></li>
-        <li><span>火辣芝士（불닭）<span class="sub">特辣</span></span><b>28,000</b></li>
-        <li><span>甜辣酱</span><b>25,000</b></li>
-        <li><span>香辣酱</span><b>25,000</b></li>
+        <li><img src="./images/menu/original.jpg" alt="原味糯米锅巴烤鸡" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">原味</span><b>23,000</b></li>
+        <li><img src="./images/menu/double-cheese.jpg" alt="双重芝士糯米锅巴烤鸡" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">双重芝士</span><b>29,000</b></li>
+        <li><img src="./images/menu/chipotle-nacho.jpg" alt="墨西哥烟熏辣椒玉米片糯米锅巴烤鸡" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">墨西哥烟熏辣椒玉米片</span><b>28,000</b></li>
+        <li><img src="./images/menu/arrabbiata.jpg" alt="香辣芝士番茄糯米锅巴烤鸡" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">香辣芝士番茄（阿拉比亚塔）</span><b>28,000</b></li>
+        <li><img src="./images/menu/cream-rose.jpg" alt="芝士奶油玫瑰糯米锅巴烤鸡" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">芝士奶油玫瑰</span><b>28,000</b></li>
+        <li><img src="./images/menu/creamy-onion.jpg" alt="奶油洋葱芝士糯米锅巴烤鸡" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">奶油洋葱芝士</span><b>28,000</b></li>
+        <li><img src="./images/menu/makhani-curry.jpg" alt="玛莎拉芝士咖喱糯米锅巴烤鸡" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">玛莎拉芝士咖喱</span><b>28,000</b></li>
+        <li><img src="./images/menu/corn-cheese.jpg" alt="玉米芝士糯米锅巴烤鸡" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">玉米芝士</span><b>29,000</b></li>
+        <li><img src="./images/menu/buldak-cheese.jpg" alt="火辣芝士糯米锅巴烤鸡" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">火辣芝士（불닭）<span class="sub">特辣</span></span><b>28,000</b></li>
+        <li><img src="./images/menu/sweet-glazed.jpg" alt="甜辣酱糯米锅巴烤鸡" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">甜辣酱</span><b>25,000</b></li>
+        <li><img src="./images/menu/spicy-glazed.jpg" alt="香辣酱糯米锅巴烤鸡" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">香辣酱</span><b>25,000</b></li>
       </ul>
 
       <h3>配菜与饮品</h3>
       <ul class="lang-menu">
-        <li><span>汤炒年糕</span><b>12,000</b></li>
-        <li><span>鱼饼炒（仅鱼饼）</span><b>12,000</b></li>
-        <li><span>烤芝士球（4个）</span><b>6,900</b></li>
-        <li><span>黄油皮塔饼<span class="sub">2个 5,900</span></span><b>3,500</b></li>
+        <li><img src="./images/menu/side-tteokbokki.jpg" alt="汤炒年糕" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">汤炒年糕</span><b>12,000</b></li>
+        <li><img src="./images/menu/side-eomuk.jpg" alt="鱼饼炒" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">鱼饼炒（仅鱼饼）</span><b>12,000</b></li>
+        <li><img src="./images/menu/side-cheese-ball.jpg" alt="烤芝士球" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">烤芝士球（4个）</span><b>6,900</b></li>
+        <li><img src="./images/menu/side-pita.jpg" alt="黄油皮塔饼" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">黄油皮塔饼<span class="sub">2个 5,900</span></span><b>3,500</b></li>
       </ul>
       <p style="margin-top:16px">饮品有生啤、烧酒、米酒（马格利）、嗨棒等（价格请向店员确认）。</p>
       <p style="margin-top:8px">※ 价格均含税，堂食与外带同价。菜单与价格可能变动。</p>
@@ -1271,25 +1393,25 @@
       <h3>推薦菜單</h3>
       <p>同一款烤雞，以醬料與配料變化出11種口味，23,000～29,000韓元。第一次來推薦原味（23,000韓元）或瑪莎拉起司咖哩（28,000韓元）。可直接指著本頁菜單點餐。</p>
       <ul class="lang-menu">
-        <li><span>原味</span><b>23,000</b></li>
-        <li><span>雙重起司</span><b>29,000</b></li>
-        <li><span>玉米起司</span><b>29,000</b></li>
-        <li><span>奶油洋蔥起司</span><b>28,000</b></li>
-        <li><span>起司奶油玫瑰</span><b>28,000</b></li>
-        <li><span>瑪莎拉起司咖哩</span><b>28,000</b></li>
-        <li><span>香辣起司番茄（阿拉比亞塔）</span><b>28,000</b></li>
-        <li><span>墨西哥煙燻辣椒玉米片</span><b>28,000</b></li>
-        <li><span>火辣起司（불닭）<span class="sub">極辣</span></span><b>28,000</b></li>
-        <li><span>甜辣醬</span><b>25,000</b></li>
-        <li><span>香辣醬</span><b>25,000</b></li>
+        <li><img src="./images/menu/original.jpg" alt="原味糯米鍋巴烤雞" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">原味</span><b>23,000</b></li>
+        <li><img src="./images/menu/double-cheese.jpg" alt="雙重起司糯米鍋巴烤雞" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">雙重起司</span><b>29,000</b></li>
+        <li><img src="./images/menu/chipotle-nacho.jpg" alt="墨西哥煙燻辣椒玉米片糯米鍋巴烤雞" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">墨西哥煙燻辣椒玉米片</span><b>28,000</b></li>
+        <li><img src="./images/menu/arrabbiata.jpg" alt="香辣起司番茄糯米鍋巴烤雞" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">香辣起司番茄（阿拉比亞塔）</span><b>28,000</b></li>
+        <li><img src="./images/menu/cream-rose.jpg" alt="起司奶油玫瑰糯米鍋巴烤雞" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">起司奶油玫瑰</span><b>28,000</b></li>
+        <li><img src="./images/menu/creamy-onion.jpg" alt="奶油洋蔥起司糯米鍋巴烤雞" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">奶油洋蔥起司</span><b>28,000</b></li>
+        <li><img src="./images/menu/makhani-curry.jpg" alt="瑪莎拉起司咖哩糯米鍋巴烤雞" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">瑪莎拉起司咖哩</span><b>28,000</b></li>
+        <li><img src="./images/menu/corn-cheese.jpg" alt="玉米起司糯米鍋巴烤雞" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">玉米起司</span><b>29,000</b></li>
+        <li><img src="./images/menu/buldak-cheese.jpg" alt="火辣起司糯米鍋巴烤雞" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">火辣起司（불닭）<span class="sub">極辣</span></span><b>28,000</b></li>
+        <li><img src="./images/menu/sweet-glazed.jpg" alt="甜辣醬糯米鍋巴烤雞" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">甜辣醬</span><b>25,000</b></li>
+        <li><img src="./images/menu/spicy-glazed.jpg" alt="香辣醬糯米鍋巴烤雞" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">香辣醬</span><b>25,000</b></li>
       </ul>
 
       <h3>配菜與飲品</h3>
       <ul class="lang-menu">
-        <li><span>湯炒年糕</span><b>12,000</b></li>
-        <li><span>魚板炒（僅魚板）</span><b>12,000</b></li>
-        <li><span>烤起司球（4個）</span><b>6,900</b></li>
-        <li><span>奶油皮塔餅<span class="sub">2個 5,900</span></span><b>3,500</b></li>
+        <li><img src="./images/menu/side-tteokbokki.jpg" alt="湯炒年糕" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">湯炒年糕</span><b>12,000</b></li>
+        <li><img src="./images/menu/side-eomuk.jpg" alt="魚板炒" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">魚板炒（僅魚板）</span><b>12,000</b></li>
+        <li><img src="./images/menu/side-cheese-ball.jpg" alt="烤起司球" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">烤起司球（4個）</span><b>6,900</b></li>
+        <li><img src="./images/menu/side-pita.jpg" alt="奶油皮塔餅" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">奶油皮塔餅<span class="sub">2個 5,900</span></span><b>3,500</b></li>
       </ul>
       <p style="margin-top:16px">飲品有生啤酒、燒酒、馬格利（米酒）、Highball 等（價格請向店員確認）。</p>
       <p style="margin-top:8px">※ 價格均含稅，內用與外帶同價。菜單與價格可能變動。</p>
@@ -1339,6 +1461,7 @@
           <a href="https://www.tripadvisor.co.kr/Restaurant_Review-g294197-d34330143-Reviews-Okdol_Korean_Roasted_BBQ_Chicken_Hongdae_Yeonam-Seoul.html" target="_blank" rel="noopener">트립어드바이저</a>
           <a href="#menu">메뉴</a>
           <a href="#faq">FAQ</a>
+          <a href="#franchise">프랜차이즈·전수창업</a>
         </div>
       </div>
       <div style="text-align:right;min-width:200px">
