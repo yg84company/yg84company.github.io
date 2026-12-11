@@ -18,6 +18,9 @@
 <meta property="og:site_name" content="옥돌 누룽지통닭 홍대연남점">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
 <meta property="og:title" content="옥돌 누룽지통닭 홍대연남점 | 연남동 구운 통닭·누룽지치킨">
 <meta property="og:description" content="튀기지 않고 250도 전기구이 오븐에서 90분, 도자기팬 누룽지 위에 내는 연남동 구운 통닭. 누룽지통닭 11종 23,000~29,000원, 하루 30마리 한정.">
 <meta property="og:url" content="https://yg84company.github.io/">
@@ -94,6 +97,7 @@
       "sameAs": [
         "https://m.place.naver.com/restaurant/2029685982/home",
         "https://www.instagram.com/okdolchicken/",
+        "https://www.google.com/maps?cid=4190936502020843",
         "https://www.tripadvisor.co.kr/Restaurant_Review-g294197-d34330143-Reviews-Okdol_Korean_Roasted_BBQ_Chicken_Hongdae_Yeonam-Seoul.html"
       ],
       "aggregateRating": {
@@ -214,7 +218,7 @@
       "name": "옥돌 누룽지통닭 홍대연남점",
       "alternateName": "Okdol Nurungji Tongdak Hongdae-Yeonam",
       "url": "https://yg84company.github.io/",
-      "inLanguage": ["ko", "en"],
+      "inLanguage": ["ko", "en", "ja", "zh-Hans", "zh-Hant"],
       "publisher": {"@id": "https://yg84company.github.io/#restaurant"}
     }
   ]
@@ -329,6 +333,11 @@
   .btn-ghost{border-color:rgba(246,241,230,.4);color:#f6f1e6}
   .btn-ghost:hover{border-color:var(--gold);color:#fff;background:rgba(200,164,77,.1)}
   .hero-note{margin-top:22px;font-size:13px;color:rgba(246,241,230,.6)}
+  @media (max-width:560px){
+    .cta-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .cta-row .btn{justify-content:center;padding:13px 10px;font-size:14px;line-height:1.25;text-align:center}
+    .cta-row .btn-primary{grid-column:1/-1}
+  }
 
   /* sections */
   section{padding:clamp(52px,7vw,84px) 0}
@@ -488,6 +497,32 @@
     .english dd{padding-top:4px}
   }
 
+  /* language guides */
+  .lang-strip{background:#0c0b0b;border-bottom:1px solid var(--line-dark)}
+  .lang-strip-inner{display:flex;align-items:center;gap:9px;padding:9px 22px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+  .lang-strip-inner::-webkit-scrollbar{display:none}
+  .lang-strip-label{flex:0 0 auto;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(227,205,148,.62)}
+  .lang-strip a{flex:0 0 auto;font-size:12.5px;color:#e8e2d6;text-decoration:none;white-space:nowrap;padding:3px 11px;border:1px solid rgba(246,241,230,.22);border-radius:999px;line-height:1.55}
+  .lang-strip a:hover,.lang-strip a:focus-visible{border-color:var(--gold);color:#fff;background:rgba(200,164,77,.14)}
+  .lang-switch{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px}
+  .lang-switch a{font-size:13.5px;font-weight:650;padding:7px 15px;border-radius:999px;border:1px solid rgba(200,164,77,.45);color:var(--gold-soft);text-decoration:none;line-height:1.55}
+  .lang-switch a:hover,.lang-switch a:focus-visible{border-color:var(--gold);color:#fff;background:rgba(200,164,77,.14)}
+  .lang-switch a[aria-current="page"]{background:var(--gold);border-color:var(--gold);color:#171410}
+  .lang-menu{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0 26px}
+  .lang-menu li{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px dashed rgba(255,255,255,.12);font-size:14.5px;color:rgba(239,233,221,.87)}
+  .lang-menu li b{color:var(--gold-soft);font-weight:700;white-space:nowrap}
+  .lang-menu li .sub{color:rgba(239,233,221,.58);font-size:12.8px;margin-left:6px}
+  .lang-links{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0}
+  .lang-links a{display:inline-flex;align-items:center;padding:11px 18px;border-radius:999px;border:1px solid rgba(200,164,77,.5);color:var(--gold-soft);text-decoration:none;font-size:14px;font-weight:650}
+  .lang-links a:hover{background:rgba(200,164,77,.14);color:#fff;border-color:var(--gold)}
+  .lang-links a.primary{background:var(--gold);color:#171410;border-color:var(--gold)}
+  .lang-links a.primary:hover{background:var(--gold-soft);border-color:var(--gold-soft);color:#171410}
+  .english + .english{border-top:1px solid var(--line-dark)}
+  .english:lang(ja),.english:lang(zh-Hans),.english:lang(zh-Hant){
+    word-break:normal;line-break:strict;
+    font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP","PingFang SC","PingFang TC","Microsoft YaHei","Microsoft JhengHei",system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif
+  }
+
   /* footer */
   footer{background:#0b0a0a;color:rgba(239,233,221,.62);padding:44px 0 34px;font-size:13.6px;line-height:1.8}
   footer .footer-top{display:flex;flex-wrap:wrap;gap:26px;justify-content:space-between;border-bottom:1px solid var(--line-dark);padding-bottom:26px;margin-bottom:22px}
@@ -513,11 +548,20 @@
       <a href="#guide">이용 안내</a>
       <a href="#visit">오시는 길</a>
       <a href="#faq">자주 묻는 질문</a>
-      <a href="#english">English</a>
+      <a href="#english">외국어 안내</a>
     </nav>
     <a class="header-call" href="tel:+827040121670">070-4012-1670</a>
   </div>
 </header>
+<div class="lang-strip">
+  <div class="wrap lang-strip-inner">
+    <span class="lang-strip-label">Language</span>
+    <a href="#english" lang="en">English</a>
+    <a href="#japanese" lang="ja">日本語</a>
+    <a href="#chinese-simplified" lang="zh-Hans">简体中文</a>
+    <a href="#chinese-traditional" lang="zh-Hant">繁體中文</a>
+  </div>
+</div>
 
 <main id="main">
   <div id="top"></div>
@@ -549,6 +593,8 @@
         <a class="btn btn-primary" href="https://m.place.naver.com/restaurant/2029685982/home" target="_blank" rel="noopener">네이버 플레이스 · 예약</a>
         <a class="btn btn-ghost" href="tel:+827040121670">전화 070-4012-1670</a>
         <a class="btn btn-ghost" href="https://place.map.kakao.com/494773437" target="_blank" rel="noopener">길찾기</a>
+        <a class="btn btn-ghost" href="https://www.google.com/maps?cid=4190936502020843" target="_blank" rel="noopener">구글 지도</a>
+        <a class="btn btn-ghost" href="https://www.instagram.com/okdolchicken/" target="_blank" rel="noopener">인스타그램</a>
       </div>
       <p class="hero-note">네이버 리뷰 평점 4.97 · 리뷰 981건 (2026년 12월 10일 기준) · 최신 정보는 네이버 플레이스에서 확인</p>
     </div>
@@ -840,7 +886,7 @@
           <div class="visit-links">
             <a class="btn primary" href="https://m.place.naver.com/restaurant/2029685982/home" target="_blank" rel="noopener">네이버 플레이스</a>
             <a class="btn" href="https://place.map.kakao.com/494773437" target="_blank" rel="noopener">카카오맵</a>
-            <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%98%A5%EB%8F%8C+%EB%88%84%EB%A3%BD%EC%A7%80%ED%86%B5%EB%8B%AD+%ED%99%8D%EB%8C%80%EC%97%B0%EB%82%A8%EC%A0%90" target="_blank" rel="noopener">구글 지도</a>
+            <a class="btn" href="https://www.google.com/maps?cid=4190936502020843" target="_blank" rel="noopener">구글 지도</a>
           </div>
         </div>
         <div class="photo-strip">
@@ -947,6 +993,12 @@
   <!-- ENGLISH -->
   <section id="english" class="english dark" lang="en" aria-labelledby="english-title">
     <div class="wrap">
+      <nav class="lang-switch" aria-label="Language">
+        <a href="#english" aria-current="page">English</a>
+        <a href="#japanese" lang="ja">日本語</a>
+        <a href="#chinese-simplified" lang="zh-Hans">简体中文</a>
+        <a href="#chinese-traditional" lang="zh-Hant">繁體中文</a>
+      </nav>
       <div class="section-head">
         <h2 id="english-title">Okdol for international guests <span class="en" style="color:rgba(239,233,221,.55)">옥돌 누룽지통닭 홍대연남점 — English guide</span></h2>
       </div>
@@ -982,6 +1034,231 @@
         <dt>Payment / menu</dt>
         <dd>Cash and credit cards. English menu available.</dd>
       </dl>
+      <div class="lang-links">
+        <a class="primary" href="https://m.place.naver.com/restaurant/2029685982/home" target="_blank" rel="noopener">Naver Place</a>
+        <a href="https://www.google.com/maps?cid=4190936502020843" target="_blank" rel="noopener">Google Maps</a>
+        <a href="https://www.instagram.com/okdolchicken/" target="_blank" rel="noopener">Instagram @okdolchicken</a>
+        <a href="tel:+827040121670">Call</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- JAPANESE -->
+  <section id="japanese" class="english dark" lang="ja" aria-labelledby="japanese-title">
+    <div class="wrap">
+      <nav class="lang-switch" aria-label="Language">
+        <a href="#english" lang="en">English</a>
+        <a href="#japanese" aria-current="page">日本語</a>
+        <a href="#chinese-simplified" lang="zh-Hans">简体中文</a>
+        <a href="#chinese-traditional" lang="zh-Hant">繁體中文</a>
+      </nav>
+      <div class="section-head">
+        <h2 id="japanese-title">日本語のご案内 <span class="en" style="color:rgba(239,233,221,.55)">옥돌 누룽지통닭 홍대연남점</span></h2>
+      </div>
+      <p class="lead">ソウル・延南洞（ヨンナムドン）の韓国チキン専門店「옥돌 누룽지통닭 弘大延南店（オクトル・ヌルンジタク）」。<strong>揚げずに、焼く</strong>韓国式の丸鶏ローストチキンのお店です。</p>
+
+      <h3>作り方と特徴</h3>
+      <p>韓国産の生鶏を24時間熟成させ、250℃の電気オーブンで90分かけて焼き上げます。衣をつけずに焼くので、皮はパリッと香ばしく、身はしっとりジューシー。陶器のパンに敷いた<em>ヌルンジ</em>（おこげ）の上に丸鶏をのせてお出しします。一皿で、もち米のごはん・パリッとしたおこげ・リゾットのような食感の三つを楽しめます。1日30羽限定のご用意です。</p>
+
+      <h3>おすすめメニュー</h3>
+      <p>同じローストチキンにソースとトッピングを変えた11種類、23,000〜29,000ウォン。はじめての方にはオリジナル（23,000ウォン）かマクニーチーズカレー（28,000ウォン）がおすすめです。このページのメニューを指で示してご注文いただけます。</p>
+      <ul class="lang-menu">
+        <li><span>オリジナル</span><b>23,000</b></li>
+        <li><span>ダブルチーズ</span><b>29,000</b></li>
+        <li><span>コーン＆チーズ</span><b>29,000</b></li>
+        <li><span>クリーミーオニオンチーズ</span><b>28,000</b></li>
+        <li><span>チーズクリームロゼ</span><b>28,000</b></li>
+        <li><span>マクニーチーズカレー</span><b>28,000</b></li>
+        <li><span>スパイシーチーズ アラビアータ</span><b>28,000</b></li>
+        <li><span>メキシカン チポレ ナチョ</span><b>28,000</b></li>
+        <li><span>ファイヤーチーズ ブルダック<span class="sub">激辛</span></span><b>28,000</b></li>
+        <li><span>甘辛ヤンニョム</span><b>25,000</b></li>
+        <li><span>ピリ辛ヤンニョム</span><b>25,000</b></li>
+      </ul>
+
+      <h3>サイドメニュー・ドリンク</h3>
+      <ul class="lang-menu">
+        <li><span>ククムル トッポッキ（スープ入り）</span><b>12,000</b></li>
+        <li><span>オムク炒め（練り物のみ）</span><b>12,000</b></li>
+        <li><span>焼きチーズボール（4個）</span><b>6,900</b></li>
+        <li><span>バター ピタパン<span class="sub">2枚 5,900</span></span><b>3,500</b></li>
+      </ul>
+      <p style="margin-top:16px">ドリンクは生ビール・ソジュ（焼酎）・マッコリ・ハイボールなどをご用意しています（価格は店内でご確認ください）。</p>
+      <p style="margin-top:8px">※ 価格はすべて税込です。店内・テイクアウトとも同じ価格です。メニューと価格は変わることがあります。</p>
+
+      <h3>基本情報</h3>
+      <dl>
+        <dt>住所</dt>
+        <dd>ソウル特別市 麻浦区 延禧路1キル 59-2 1階<br>서울특별시 마포구 연희로1길 59-2 1층</dd>
+        <dt>電話</dt>
+        <dd><a class="tel-ink" href="tel:+827040121670" style="color:#e3cd94">+82 70-4012-1670</a></dd>
+        <dt>営業時間</dt>
+        <dd>火〜日 17:00〜24:00（17時〜深夜0時）／毎週月曜日は定休日</dd>
+        <dt>アクセス</dt>
+        <dd>弘大入口（ホンデイック）駅3番出口から徒歩約8分。延南洞の路地の奥、建物の1階です。</dd>
+        <dt>料金</dt>
+        <dd>丸鶏1羽 23,000〜29,000ウォン、サイド 6,900〜12,000ウォン（税込・店内とテイクアウト同価格）</dd>
+        <dt>予約</dt>
+        <dd>Naverで2〜4名、2時間前まで。当日の空き状況はNaverかお電話でご確認ください。</dd>
+        <dt>お支払い</dt>
+        <dd>現金・クレジットカード</dd>
+        <dt>店内ルール</dt>
+        <dd>混雑時は90分制／1テーブルにつき飲み物かお酒を1杯以上ご注文ください／お酒の持ち込み（コルク代）はできません／駐車場はありません（徒歩3分の有料駐車場をご利用ください）</dd>
+        <dt>テイクアウト・デリバリー</dt>
+        <dd>テイクアウトは店内と同じ価格です。デリバリーは韓国のアプリ「<a class="dl-inline" href="https://s.baemin.com/Tl000y8Rqnvjd" target="_blank" rel="noopener">Baemin（ペダルミン）</a>」「<a class="dl-inline" href="https://web.coupangeats.com/share?storeId=962581&amp;dishId&amp;key=dafa6342-cdd5-4bb8-a2ab-def8e3e4b9d0" target="_blank" rel="noopener">Coupang Eats（クパンイーツ）</a>」でご注文いただけます。1日30羽限定のため、売り切れると早めに終了することがあります。</dd>
+      </dl>
+      <div class="lang-links">
+        <a class="primary" href="https://m.place.naver.com/restaurant/2029685982/home" target="_blank" rel="noopener">Naver プレイス</a>
+        <a href="https://www.google.com/maps?cid=4190936502020843" target="_blank" rel="noopener">Google マップ</a>
+        <a href="https://www.instagram.com/okdolchicken/" target="_blank" rel="noopener">Instagram @okdolchicken</a>
+        <a href="tel:+827040121670">電話する</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHINESE (SIMPLIFIED) -->
+  <section id="chinese-simplified" class="english dark" lang="zh-Hans" aria-labelledby="chinese-simplified-title">
+    <div class="wrap">
+      <nav class="lang-switch" aria-label="Language">
+        <a href="#english" lang="en">English</a>
+        <a href="#japanese" lang="ja">日本語</a>
+        <a href="#chinese-simplified" aria-current="page">简体中文</a>
+        <a href="#chinese-traditional" lang="zh-Hant">繁體中文</a>
+      </nav>
+      <div class="section-head">
+        <h2 id="chinese-simplified-title">简体中文指南 <span class="en" style="color:rgba(239,233,221,.55)">옥돌 누룽지통닭 홍대연남점</span></h2>
+      </div>
+      <p class="lead">位于首尔延南洞的韩式烤鸡专门店「옥돌 누룽지통닭 弘大延南店」。<strong>不油炸</strong>，用烤箱烤制的整只鸡，配糯米锅巴上桌。</p>
+
+      <h3>做法与特色</h3>
+      <p>选用当日宰杀的韩国产整鸡，熟成24小时后，在250℃电烤箱中烤90分钟。不裹粉油炸，鸡皮酥香、鸡肉多汁。整鸡放在铺有<em>糯米锅巴（누룽지）</em>的陶盘上，一锅可同时品尝糯米饭、酥脆锅巴和类似烩饭的三种口感。每日限量30只。</p>
+
+      <h3>推荐菜单</h3>
+      <p>同一款烤鸡，通过酱料和配料变化出11种口味，23,000～29,000韩元。第一次来推荐原味（23,000韩元）或玛莎拉芝士咖喱（28,000韩元）。可直接指着本页菜单点餐。</p>
+      <ul class="lang-menu">
+        <li><span>原味</span><b>23,000</b></li>
+        <li><span>双重芝士</span><b>29,000</b></li>
+        <li><span>玉米芝士</span><b>29,000</b></li>
+        <li><span>奶油洋葱芝士</span><b>28,000</b></li>
+        <li><span>芝士奶油玫瑰</span><b>28,000</b></li>
+        <li><span>玛莎拉芝士咖喱</span><b>28,000</b></li>
+        <li><span>香辣芝士番茄（阿拉比亚塔）</span><b>28,000</b></li>
+        <li><span>墨西哥烟熏辣椒玉米片</span><b>28,000</b></li>
+        <li><span>火辣芝士（불닭）<span class="sub">特辣</span></span><b>28,000</b></li>
+        <li><span>甜辣酱</span><b>25,000</b></li>
+        <li><span>香辣酱</span><b>25,000</b></li>
+      </ul>
+
+      <h3>配菜与饮品</h3>
+      <ul class="lang-menu">
+        <li><span>汤炒年糕</span><b>12,000</b></li>
+        <li><span>鱼饼炒（仅鱼饼）</span><b>12,000</b></li>
+        <li><span>烤芝士球（4个）</span><b>6,900</b></li>
+        <li><span>黄油皮塔饼<span class="sub">2个 5,900</span></span><b>3,500</b></li>
+      </ul>
+      <p style="margin-top:16px">饮品有生啤、烧酒、米酒（马格利）、嗨棒等（价格请向店员确认）。</p>
+      <p style="margin-top:8px">※ 价格均含税，堂食与外带同价。菜单与价格可能变动。</p>
+
+      <h3>基本信息</h3>
+      <dl>
+        <dt>地址</dt>
+        <dd>首尔特别市 麻浦区 延禧路1街 59-2 1层<br>서울특별시 마포구 연희로1길 59-2 1층</dd>
+        <dt>电话</dt>
+        <dd><a class="tel-ink" href="tel:+827040121670" style="color:#e3cd94">+82 70-4012-1670</a></dd>
+        <dt>营业时间</dt>
+        <dd>周二至周日 17:00～24:00／每周一休息</dd>
+        <dt>交通</dt>
+        <dd>弘大入口站3号出口步行约8分钟，延南洞小巷内，建筑1层。</dd>
+        <dt>价格</dt>
+        <dd>整鸡 23,000～29,000韩元，配菜 6,900～12,000韩元（含税，堂食与外带同价）</dd>
+        <dt>预约</dt>
+        <dd>可通过Naver预约2～4人，需提前2小时。当天是否有位请通过Naver或电话确认。</dd>
+        <dt>付款</dt>
+        <dd>现金、信用卡</dd>
+        <dt>店内规则</dt>
+        <dd>人多时用餐限90分钟／每桌需点1杯以上饮品或酒类／不可自带酒水／无停车位（步行3分钟有收费停车场）</dd>
+        <dt>外带·外卖</dt>
+        <dd>可外带，与堂食同价。外卖可通过韩国外卖App「<a class="dl-inline" href="https://s.baemin.com/Tl000y8Rqnvjd" target="_blank" rel="noopener">Baemin（배달의민족）</a>」和「<a class="dl-inline" href="https://web.coupangeats.com/share?storeId=962581&amp;dishId&amp;key=dafa6342-cdd5-4bb8-a2ab-def8e3e4b9d0" target="_blank" rel="noopener">Coupang Eats（쿠팡이츠）</a>」下单。每日限量30只，售完可能提前结束。</dd>
+      </dl>
+      <div class="lang-links">
+        <a class="primary" href="https://m.place.naver.com/restaurant/2029685982/home" target="_blank" rel="noopener">Naver 店铺页</a>
+        <a href="https://www.google.com/maps?cid=4190936502020843" target="_blank" rel="noopener">谷歌地图</a>
+        <a href="https://www.instagram.com/okdolchicken/" target="_blank" rel="noopener">Instagram @okdolchicken</a>
+        <a href="tel:+827040121670">拨打电话</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHINESE (TRADITIONAL) -->
+  <section id="chinese-traditional" class="english dark" lang="zh-Hant" aria-labelledby="chinese-traditional-title">
+    <div class="wrap">
+      <nav class="lang-switch" aria-label="Language">
+        <a href="#english" lang="en">English</a>
+        <a href="#japanese" lang="ja">日本語</a>
+        <a href="#chinese-simplified" lang="zh-Hans">简体中文</a>
+        <a href="#chinese-traditional" aria-current="page">繁體中文</a>
+      </nav>
+      <div class="section-head">
+        <h2 id="chinese-traditional-title">繁體中文指南 <span class="en" style="color:rgba(239,233,221,.55)">옥돌 누룽지통닭 홍대연남점</span></h2>
+      </div>
+      <p class="lead">位於首爾延南洞的韓式烤雞專賣店「옥돌 누룽지통닭 弘大延南店」<strong>不油炸</strong>，以烤箱烤製全雞，搭配糯米鍋巴上桌。</p>
+
+      <h3>做法與特色</h3>
+      <p>選用當日宰殺的韓國產全雞，熟成24小時後，以250℃電烤箱烤90分鐘。不裹粉油炸，雞皮酥香、雞肉多汁。全雞放在鋪有<em>糯米鍋巴（누룽지）</em>的陶盤上，一鍋可同時品嚐糯米飯、酥脆鍋巴與燉飯般的三種口感。每日限量30隻。</p>
+
+      <h3>推薦菜單</h3>
+      <p>同一款烤雞，以醬料與配料變化出11種口味，23,000～29,000韓元。第一次來推薦原味（23,000韓元）或瑪莎拉起司咖哩（28,000韓元）。可直接指著本頁菜單點餐。</p>
+      <ul class="lang-menu">
+        <li><span>原味</span><b>23,000</b></li>
+        <li><span>雙重起司</span><b>29,000</b></li>
+        <li><span>玉米起司</span><b>29,000</b></li>
+        <li><span>奶油洋蔥起司</span><b>28,000</b></li>
+        <li><span>起司奶油玫瑰</span><b>28,000</b></li>
+        <li><span>瑪莎拉起司咖哩</span><b>28,000</b></li>
+        <li><span>香辣起司番茄（阿拉比亞塔）</span><b>28,000</b></li>
+        <li><span>墨西哥煙燻辣椒玉米片</span><b>28,000</b></li>
+        <li><span>火辣起司（불닭）<span class="sub">極辣</span></span><b>28,000</b></li>
+        <li><span>甜辣醬</span><b>25,000</b></li>
+        <li><span>香辣醬</span><b>25,000</b></li>
+      </ul>
+
+      <h3>配菜與飲品</h3>
+      <ul class="lang-menu">
+        <li><span>湯炒年糕</span><b>12,000</b></li>
+        <li><span>魚板炒（僅魚板）</span><b>12,000</b></li>
+        <li><span>烤起司球（4個）</span><b>6,900</b></li>
+        <li><span>奶油皮塔餅<span class="sub">2個 5,900</span></span><b>3,500</b></li>
+      </ul>
+      <p style="margin-top:16px">飲品有生啤酒、燒酒、馬格利（米酒）、Highball 等（價格請向店員確認）。</p>
+      <p style="margin-top:8px">※ 價格均含稅，內用與外帶同價。菜單與價格可能變動。</p>
+
+      <h3>基本資訊</h3>
+      <dl>
+        <dt>地址</dt>
+        <dd>首爾特別市 麻浦區 延禧路1街 59-2 1樓<br>서울특별시 마포구 연희로1길 59-2 1층</dd>
+        <dt>電話</dt>
+        <dd><a class="tel-ink" href="tel:+827040121670" style="color:#e3cd94">+82 70-4012-1670</a></dd>
+        <dt>營業時間</dt>
+        <dd>週二至週日 17:00～24:00／每週一公休</dd>
+        <dt>交通</dt>
+        <dd>弘大入口站3號出口步行約8分鐘，延南洞巷弄內，建築1樓。</dd>
+        <dt>價格</dt>
+        <dd>全雞 23,000～29,000韓元，配菜 6,900～12,000韓元（含稅，內用與外帶同價）</dd>
+        <dt>預約</dt>
+        <dd>可透過Naver預約2～4人，需提前2小時。當天是否有位請以Naver或電話確認。</dd>
+        <dt>付款</dt>
+        <dd>現金、信用卡</dd>
+        <dt>店內規則</dt>
+        <dd>人多時用餐限90分鐘／每桌需點1杯以上飲品或酒類／不可自帶酒水／無停車位（步行3分鐘有收費停車場）</dd>
+        <dt>外帶·外送</dt>
+        <dd>可外帶，與內用同價。外送可透過韓國外送App「<a class="dl-inline" href="https://s.baemin.com/Tl000y8Rqnvjd" target="_blank" rel="noopener">Baemin（배달의민족）</a>」與「<a class="dl-inline" href="https://web.coupangeats.com/share?storeId=962581&amp;dishId&amp;key=dafa6342-cdd5-4bb8-a2ab-def8e3e4b9d0" target="_blank" rel="noopener">Coupang Eats（쿠팡이츠）</a>」下單。每日限量30隻，售完可能提前結束。</dd>
+      </dl>
+      <div class="lang-links">
+        <a class="primary" href="https://m.place.naver.com/restaurant/2029685982/home" target="_blank" rel="noopener">Naver 店家頁</a>
+        <a href="https://www.google.com/maps?cid=4190936502020843" target="_blank" rel="noopener">Google 地圖</a>
+        <a href="https://www.instagram.com/okdolchicken/" target="_blank" rel="noopener">Instagram @okdolchicken</a>
+        <a href="tel:+827040121670">撥打電話</a>
+      </div>
     </div>
   </section>
 </main>
