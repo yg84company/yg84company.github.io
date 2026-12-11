@@ -403,7 +403,7 @@
   .menu-block h3 .count{font-size:12.5px;font-weight:600;color:var(--gold);letter-spacing:.16em}
   .menu-block .block-note{margin:0 0 16px;font-size:13.5px;color:rgba(239,233,221,.6)}
   .table-wrap{overflow-x:auto;border:1px solid var(--line-dark);border-radius:12px}
-  table{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
+  table{width:100%;border-collapse:collapse;font-size:15px;min-width:660px}
   caption{text-align:left;padding:0}
   thead th{
     text-align:left;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft);
@@ -417,6 +417,9 @@
   .desc{color:rgba(239,233,221,.78);font-size:13.8px;line-height:1.6}
   .desc .en{display:block;color:rgba(239,233,221,.5);font-size:12.6px;margin-top:3px}
   .price{white-space:nowrap;font-weight:700;color:var(--gold-soft);text-align:right;font-variant-numeric:tabular-nums}
+  .thumb{width:112px;padding:12px 0 12px 16px;vertical-align:middle}
+  .thumb img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:9px;background:#2a2622}
+  .thumb-head{width:112px;padding:13px 0 13px 16px}
   .badge{
     display:inline-block;margin-left:7px;padding:2px 7px;border-radius:5px;font-size:10.5px;font-weight:700;
     letter-spacing:.09em;vertical-align:1px;border:1px solid rgba(200,164,77,.6);color:var(--gold-soft)
@@ -424,6 +427,27 @@
   .badge.spicy{border-color:rgba(179,52,43,.85);color:#eba79f}
   .badge.new{border-color:rgba(143,195,160,.7);color:#a9d8b9}
   .menu-foot{margin:18px 0 0;font-size:13px;color:rgba(239,233,221,.55)}
+  /* 모바일: 메뉴 표를 사진 카드 목록으로 (가로 스크롤 없이) */
+  @media (max-width:640px){
+    .table-wrap{border:0;border-radius:0;overflow:visible}
+    table{min-width:0;font-size:14.6px}
+    thead{display:none}
+    tbody,tr,td{display:block}
+    tbody tr{
+      display:grid;grid-template-columns:94px minmax(0,1fr) auto;
+      grid-template-areas:"thumb dish price" "thumb desc desc";
+      gap:2px 12px;padding:12px;margin:0 0 10px;border:1px solid var(--line-dark);border-radius:12px;background:rgba(255,255,255,.02)
+    }
+    tbody tr:hover{background:rgba(255,255,255,.05)}
+    tbody td{padding:0;border:0}
+    td.thumb{grid-area:thumb;width:auto;align-self:start;padding:0}
+    td.thumb img{border-radius:8px}
+    td.dish{grid-area:dish;align-self:start;font-size:15.2px}
+    td.price{grid-area:price;align-self:start;font-size:14.6px}
+    td.desc{grid-area:desc;margin-top:3px;font-size:13.4px;line-height:1.55}
+    .menu-block .block-note{margin-bottom:12px}
+    .menu-foot{margin-top:14px}
+  }
 
   /* rules / visit */
   .rules-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:start}
@@ -750,60 +774,71 @@
           <table>
             <caption class="sr-only">시그니처 누룽지통닭 11종의 한국어·영어 메뉴명, 설명, 가격</caption>
             <thead>
-              <tr><th scope="col">메뉴 Menu</th><th scope="col">설명 Description</th><th scope="col" style="text-align:right">가격 Price</th></tr>
+              <tr><th scope="col" class="thumb-head"><span class="sr-only">사진 Photo</span></th><th scope="col">메뉴 Menu</th><th scope="col">설명 Description</th><th scope="col" style="text-align:right">가격 Price</th></tr>
             </thead>
             <tbody>
               <tr>
+                <td class="thumb"><img src="./images/menu/original.jpg" alt="옥돌 오리지널 누룽지통닭 — 250도 전기구이 통닭과 누룽지" width="335" height="225" loading="lazy" decoding="async"></td>
                 <td class="dish">옥돌 오리지널 누룽지통닭<span class="en">Okdol Original Nurungji Chicken</span></td>
                 <td class="desc">250도 전기구이 통닭과 누룽지의 정통 풍미<span class="en">Slow-roasted whole chicken with crispy scorched rice</span></td>
                 <td class="price">23,000</td>
               </tr>
               <tr>
+                <td class="thumb"><img src="./images/menu/double-cheese.jpg" alt="더블치즈폭탄 누룽지통닭 — 모짜렐라와 체다 치즈를 듬뿍 올린 통닭" width="335" height="225" loading="lazy" decoding="async"></td>
                 <td class="dish">더블치즈폭탄 누룽지통닭<span class="badge new">NEW</span><span class="en">Double Cheese Nurungji Chicken</span></td>
                 <td class="desc">모짜렐라와 체다 슬라이스 치즈를 듬뿍 깔은 풍미<span class="en">Topped with melted mozzarella and cheddar cheese</span></td>
                 <td class="price">29,000</td>
               </tr>
               <tr>
+                <td class="thumb"><img src="./images/menu/chipotle-nacho.jpg" alt="멕시칸 치폴레나초 누룽지통닭 — 치폴레 소스와 나초·치즈를 올린 통닭" width="335" height="225" loading="lazy" decoding="async"></td>
                 <td class="dish">멕시칸 치폴레나초 누룽지통닭<span class="badge">SIGNATURE</span><span class="en">Mexican Chipotle Nacho Chicken</span></td>
                 <td class="desc">멕시칸 살사·치폴레 소스, 피자치즈와 나초<span class="en">Smoky Mexican salsa, chipotle, melted cheese and crunchy nachos</span></td>
                 <td class="price">28,000</td>
               </tr>
               <tr>
+                <td class="thumb"><img src="./images/menu/arrabbiata.jpg" alt="매콤치즈 아라비아따 누룽지통닭 — 매콤한 토마토 소스와 치즈" width="335" height="225" loading="lazy" decoding="async"></td>
                 <td class="dish">매콤치즈 아라비아따 누룽지통닭<span class="badge new">NEW</span><span class="en">Spicy Cheese Arrabbiata Chicken</span></td>
                 <td class="desc">매콤한 아라비아따 토마토 소스와 부드러운 치즈<span class="en">Spicy arrabbiata tomato sauce topped with melted cheese</span></td>
                 <td class="price">28,000</td>
               </tr>
               <tr>
+                <td class="thumb"><img src="./images/menu/cream-rose.jpg" alt="치즈크림로제 누룽지통닭 — 크림 로제 소스와 피자치즈" width="335" height="225" loading="lazy" decoding="async"></td>
                 <td class="dish">치즈크림로제 누룽지통닭<span class="en">Cheese Cream Rosé Chicken</span></td>
                 <td class="desc">진한 크림 로제 소스와 피자치즈의 감칠맛<span class="en">Velvety tomato cream sauce with mozzarella</span></td>
                 <td class="price">28,000</td>
               </tr>
               <tr>
+                <td class="thumb"><img src="./images/menu/creamy-onion.jpg" alt="크리미어니언치즈 누룽지통닭 — 화이트 양파 크림 소스와 치즈" width="335" height="225" loading="lazy" decoding="async"></td>
                 <td class="dish">크리미어니언치즈 누룽지통닭<span class="en">Creamy Onion Cheese Chicken</span></td>
                 <td class="desc">달콤 고소한 화이트 양파 소스와 치즈의 조화<span class="en">Creamy onion sauce with cheese</span></td>
                 <td class="price">28,000</td>
               </tr>
               <tr>
+                <td class="thumb"><img src="./images/menu/makhani-curry.jpg" alt="마크니 치즈카레 누룽지통닭 — 마크니 커리 소스와 피자치즈" width="335" height="225" loading="lazy" decoding="async"></td>
                 <td class="dish">마크니 치즈카레 누룽지통닭<span class="badge">BEST</span><span class="en">Makhani Cheese Curry Chicken</span></td>
                 <td class="desc">이국적인 마크니 치킨 커리 소스와 피자치즈<span class="en">Aromatic butter chicken curry with mozzarella</span></td>
                 <td class="price">28,000</td>
               </tr>
               <tr>
+                <td class="thumb"><img src="./images/menu/corn-cheese.jpg" alt="콘·치즈폭탄 누룽지통닭 — 옥수수콘과 피자치즈를 올린 통닭" width="335" height="225" loading="lazy" decoding="async"></td>
                 <td class="dish">콘·치즈폭탄 누룽지통닭<span class="en">Corn &amp; Cheese Bomb Chicken</span></td>
                 <td class="desc">톡톡 터지는 옥수수콘과 풍성한 피자치즈<span class="en">Golden sweet corn baked beneath a generous layer of cheese</span></td>
                 <td class="price">29,000</td>
               </tr>
               <tr>
+                <td class="thumb"><img src="./images/menu/buldak-cheese.jpg" alt="핵치즈불닭 누룽지통닭 — 매운 불닭 소스와 피자치즈" width="335" height="225" loading="lazy" decoding="async"></td>
                 <td class="dish">핵치즈불닭 누룽지통닭<span class="badge spicy">매운맛</span><span class="en">Fiery Buldak Cheese Chicken</span></td>
                 <td class="desc">화끈한 불닭 소스에 고소한 피자치즈의 조화<span class="en">Intensely spicy Korean fire-chicken with cheese</span></td>
                 <td class="price">28,000</td>
               </tr>
               <tr>
+                <td class="thumb"><img src="./images/menu/sweet-glazed.jpg" alt="달콤양념 누룽지통닭 — 달콤한 양념 소스와 땅콩 청크" width="335" height="225" loading="lazy" decoding="async"></td>
                 <td class="dish">달콤양념 누룽지통닭<span class="en">Sweet Korean Glazed Chicken</span></td>
                 <td class="desc">달콤한 특제 양념 소스와 고소한 땅콩 청크<span class="en">Classic sweet yangnyeom glaze with crushed peanuts</span></td>
                 <td class="price">25,000</td>
               </tr>
               <tr>
+                <td class="thumb"><img src="./images/menu/spicy-glazed.jpg" alt="매콤양념 누룽지통닭 — 매콤한 양념 소스와 땅콩 청크" width="335" height="225" loading="lazy" decoding="async"></td>
                 <td class="dish">매콤양념 누룽지통닭<span class="badge spicy">매운맛</span><span class="en">Spicy Korean Glazed Chicken</span></td>
                 <td class="desc">칼칼한 매콤 양념 소스와 바삭한 땅콩 청크<span class="en">Bold &amp; spicy yangnyeom glaze with roasted peanuts</span></td>
                 <td class="price">25,000</td>
@@ -820,25 +855,29 @@
           <table>
             <caption class="sr-only">사이드 메뉴 4종의 한국어·영어 메뉴명, 설명, 가격</caption>
             <thead>
-              <tr><th scope="col">메뉴 Menu</th><th scope="col">설명 Description</th><th scope="col" style="text-align:right">가격 Price</th></tr>
+              <tr><th scope="col" class="thumb-head"><span class="sr-only">사진 Photo</span></th><th scope="col">메뉴 Menu</th><th scope="col">설명 Description</th><th scope="col" style="text-align:right">가격 Price</th></tr>
             </thead>
             <tbody>
               <tr>
+                <td class="thumb"><img src="./images/menu/side-tteokbokki.jpg" alt="옥돌 매콤국물떡볶이 — 칼칼한 국물 떡볶이" width="335" height="225" loading="lazy" decoding="async"></td>
                 <td class="dish">옥돌 매콤국물떡볶이<span class="en">Okdol Spicy Tteokbokki</span></td>
                 <td class="desc">진하고 칼칼한 수제 국물 떡볶이<span class="en">Korean rice cakes simmered in a rich, spicy broth</span></td>
                 <td class="price">12,000</td>
               </tr>
               <tr>
+                <td class="thumb"><img src="./images/menu/side-eomuk.jpg" alt="옥돌 매콤어묵볶이 — 떡 없이 어묵만 담은 매콤 국물 요리" width="335" height="225" loading="lazy" decoding="async"></td>
                 <td class="dish">옥돌 매콤어묵볶이 (어묵만)<span class="en">Spicy Fish Cake Stew (No Rice Cake)</span></td>
                 <td class="desc">떡 없이 쫄깃한 어묵만 담은 매콤 국물 요리<span class="en">A comforting, spicy broth filled with fish cakes</span></td>
                 <td class="price">12,000</td>
               </tr>
               <tr>
+                <td class="thumb"><img src="./images/menu/side-cheese-ball.jpg" alt="구운 치즈볼 4개 — 모짜렐라가 들어간 구운 치즈볼" width="335" height="225" loading="lazy" decoding="async"></td>
                 <td class="dish">구운 치즈볼 (4개)<span class="en">Baked Cheese Balls (4 pcs)</span></td>
                 <td class="desc">겉은 바삭하고 속은 모짜렐라로 쫀득한 치즈볼<span class="en">Oven-baked golden pastry balls with mozzarella</span></td>
                 <td class="price">6,900</td>
               </tr>
               <tr>
+                <td class="thumb"><img src="./images/menu/side-pita.jpg" alt="싸먹는 빵 버터·피타브레드 — 고소한 버터 피타 브레드" width="335" height="225" loading="lazy" decoding="async"></td>
                 <td class="dish">싸먹는 빵 버터·피타브레드<span class="en">Warm Butter Pita Bread</span></td>
                 <td class="desc">고소한 버터 풍미의 담백한 피타 브레드 (1개 / 2개)<span class="en">Freshly baked butter-brushed flatbread — 1 pc / 2 pcs</span></td>
                 <td class="price">3,500<br><span style="font-weight:600;color:rgba(239,233,221,.6);font-size:12.5px">2개 5,900</span></td>
