@@ -1,0 +1,44 @@
+# 옥돌 누룽지통닭 홍대연남점 — robots.txt
+# AI 검색(ChatGPT·Bing·Google)과 일반 검색엔진 모두에게 전체 공개합니다.
+
+User-agent: *
+Allow: /
+
+# OpenAI 검색·학습 크롤러
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: OAI-AdsBot
+Allow: /
+
+# Microsoft Bing (ChatGPT 검색 결과의 기반)
+User-agent: Bingbot
+Allow: /
+
+User-agent: msnbot
+Allow: /
+
+# Google
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+# 국내 검색엔진
+User-agent: Yeti
+Allow: /
+
+User-agent: Daum
+Allow: /
+
+Sitemap: https://yg84company.github.io/sitemap.xml

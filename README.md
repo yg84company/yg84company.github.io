@@ -1,0 +1,75 @@
+# 옥돌 누룽지통닭 홍대연남점 — 공식 소개 사이트
+
+ChatGPT 검색·Bing·구글 AI 검색에서 매장 정보(주소·영업시간·메뉴·가격·특징·FAQ)를 정확히 읽고 인용할 수 있도록 만든 정적 소개 페이지입니다. 프레임워크나 빌드 과정 없이 `index.html` 하나로 동작합니다.
+
+## 폴더 구성
+
+```
+okdol-website/
+├── index.html          # 전체 페이지(한국어 본문 + 영어 안내 섹션, CSS 포함)
+├── robots.txt          # OAI-SearchBot·GPTBot·Bingbot·Googlebot 등 Allow: /
+├── sitemap.xml         # 사이트맵(+이미지 정보)
+├── favicon.ico
+├── .nojekyll           # GitHub Pages가 파일을 가공 없이 그대로 서빙하도록
+├── set-origin.sh       # 배포 후 정식 주소(origin) 채우기
+├── check.sh            # 경로·JSON-LD·필수 정보 자체 점검
+└── images/             # 매장·음식 사진, 로고, og 이미지 (모두 상대경로 ./images/...)
+```
+
+## 로컬에서 보기
+
+```bash
+cd okdol-website
+python3 -m http.server 8000
+# 브라우저에서 http://localhost:8000
+```
+
+`bash check.sh` 를 실행하면 이미지·내부 링크 존재 여부, HTML 태그 짝, JSON-LD 구문, 필수 매장 정보, 금지 문구('참나무'·'장작') 포함 여부를 한 번에 검사합니다.
+
+## GitHub Pages에 올리기
+
+1. GitHub에 새 저장소를 만듭니다(예: `okdol-website`, Public).
+2. 이 폴더의 내용을 그대로 올립니다.
+   ```bash
+   cd okdol-website
+   git init -b main
+   git add -A && git commit -m "옥돌 누룽지통닭 홍대연남점 공식 소개 페이지"
+   git remote add origin https://github.com/<아이디>/okdol-website.git
+   git push -u origin main
+   ```
+3. 저장소 → Settings → Pages → Source를 **Deploy from a branch**, Branch를 **main / (root)** 로 저장합니다.
+4. 1~2분 뒤 `https://<아이디>.github.io/okdol-website/` 가 열립니다.
+5. **주소를 사이트에 채웁니다** (og:image·JSON-LD·sitemap이 이 주소를 씁니다).
+   ```bash
+   bash set-origin.sh https://<아이디>.github.io/okdol-website
+   git add -A && git commit -m "정식 주소 반영" && git push
+   ```
+   저장소 이름이 `<아이디>.github.io` 이면 주소는 `https://<아이디>.github.io` 입니다.
+   canonical 은 상대주소(`./`)라 이 단계를 거치지 않아도 색인에는 문제가 없지만, og:image(공유 미리보기)와 sitemap.xml 은 이 주소가 채워져야 제대로 동작합니다.
+
+> **GitHub Pages 하위 경로 배포 시 robots.txt 주의**
+> `https://<아이디>.github.io/okdol-website/` 처럼 하위 경로에 올리면 크롤러는 도메인 루트의 `/robots.txt` 만 읽기 때문에, 이 폴더의 `robots.txt` 는 무시됩니다(사이트가 막히는 것은 아니고, 기본 허용 상태로 수집됩니다).
+> robots.txt 를 실제로 적용하려면 ① 저장소 이름을 `<아이디>.github.io` 로 만들어 루트에 올리거나 ② 사용자 도메인을 연결하세요. 어느 쪽이든 `sitemap.xml` 은 웹마스터 도구에 직접 제출하면 됩니다.
+
+## 배포 후 (검색 등록)
+
+1. **Bing 웹마스터 도구**(https://www.bing.com/webmasters) → 사이트 추가 → `https://<아이디>.github.io/okdol-website/` → URL 검사 후 색인 요청. `sitemap.xml` 제출.
+   - ChatGPT의 검색 결과는 Bing 인덱스를 기반으로 하므로 이 단계가 중요합니다.
+2. **Google Search Console** → URL 접두어 방식으로 등록 → `sitemap.xml` 제출.
+3. **ChatGPT 비즈니스 허브**(Businesses in ChatGPT)의 웹사이트 칸에 이 주소를 넣으면 프로필과 함께 노출됩니다.
+4. 네이버 플레이스 '소개글'이나 인스타그램 프로필 링크에 이 주소를 걸어두면 외부 유입 신호에도 도움이 됩니다.
+
+## 내용을 고칠 때
+
+- **가격·메뉴**: `index.html` 의 메뉴 표(`<tbody>`)와 `<script type="application/ld+json">` 안의 `hasMenu` 를 **같이** 고쳐야 합니다. 표만 고치면 AI가 읽는 구조화 데이터와 어긋납니다. `bash check.sh` 로 누락을 확인하세요.
+- **영업시간·휴무**: 본문 '한눈에 보기' 표, 이용 안내 패널, JSON-LD의 `openingHoursSpecification` 세 곳을 함께 수정합니다.
+- **리뷰 평점**: 상단 문구의 `4.97 · 981건` 과 JSON-LD `aggregateRating` 은 네이버 플레이스 기준으로 주기적으로 갱신해 주세요.
+- **사진 교체**: `images/` 에 같은 파일명으로 덮어쓰면 됩니다. 가로 1200px·JPEG 품질 80 정도를 권장합니다.
+- **새 페이지 추가**: 이 사이트는 한 페이지 구조라 새 페이지를 만들면 `sitemap.xml` 에도 `<url>` 을 추가해야 합니다.
+
+## 사실 확인 메모
+
+- 조리법은 **튀기지 않고 250도 전기구이 오븐에서 90분**입니다. '참나무 장작'·'숯불' 같은 표현은 실제와 달라 쓰지 않습니다(`check.sh` 가 검사).
+- 사업자등록번호는 이 페이지에 넣지 않았습니다. 필요하면 푸터에 추가하세요.
+- 좌표(37.5616, 126.9264)는 카카오·구글 지도 기준이며, 구글 지도의 영업시간(화~일 17:00~24:00, 월 휴무)도 브리프와 일치함을 확인했습니다.
+- 홍대입구역 3번 출구 도보 시간은 매장 안내 기준 '약 8분'(약 700m)입니다. 카카오 도보 경로는 12분으로 계산되므로, 더 보수적으로 안내하려면 '약 10분'으로 바꿔 주세요.

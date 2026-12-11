@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://yg84company.github.io/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://yg84company.github.io/images/hero-dish-spread.jpg</image:loc>
+      <image:title>옥돌 누룽지통닭 한 상 — 도자기팬 누룽지 위의 구운 통닭</image:title>
+      <image:caption>옥돌 누룽지통닭 홍대연남점의 시그니처 누룽지통닭과 사이드 메뉴. Okdol Nurungji Tongdak Hongdae-Yeonam, Seoul.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://yg84company.github.io/images/oven-roasting.jpg</image:loc>
+      <image:title>250도 오븐에서 90분간 구워지는 통닭</image:title>
+      <image:caption>당일 도축 국내산 생닭을 24시간 숙성한 뒤 250도 전기구이 오븐에서 90분간 굽습니다.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://yg84company.github.io/images/exterior-storefront.jpg</image:loc>
+      <image:title>옥돌 누룽지통닭 홍대연남점 외관</image:title>
+      <image:caption>서울 마포구 연희로1길 59-2 1층, 연남동 미로길 안쪽.</image:caption>
+    </image:image>
+  </url>
+</urlset>

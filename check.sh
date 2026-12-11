@@ -1,0 +1,124 @@
+#!/usr/bin/env bash
+# 사이트 자체 점검: 내부 링크·이미지 경로, JSON-LD 구문, 필수 요소, 금지 문구.
+set -euo pipefail
+cd "$(dirname "$0")"
+python3 - <<'PY'
+import json, pathlib, re, sys
+from html.parser import HTMLParser
+
+root = pathlib.Path('.')
+html_path = root / 'index.html'
+html = html_path.read_text(encoding='utf-8')
+errors, warns, oks = [], [], []
+
+# 1) 참조된 로컬 파일 존재 확인
+refs = sorted(set(re.findall(r'(?:src|href)="(\./[^"#?]+)"', html)))
+refs += sorted(set(re.findall(r'__(?:SITE_ORIGIN__)?/?images/[A-Za-z0-9._\-]+', html)))
+missing = []
+for r in refs:
+    rel = r.split('__SITE_ORIGIN__/')[-1] if r.startswith('__SITE_ORIGIN__') else r[2:]
+    if not (root / rel).exists():
+        missing.append(rel)
+if missing:
+    errors.append('없는 파일 참조: ' + ', '.join(missing))
+else:
+    oks.append(f'로컬 참조 {len(refs)}개 모두 존재')
+
+# 2) HTML 태그 짝 검사
+VOID = {'area','base','br','col','embed','hr','img','input','link','meta','param','source','track','wbr'}
+class P(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True); self.stack=[]; self.bad=[]
+    def handle_starttag(self, tag, attrs):
+        if tag not in VOID: self.stack.append(tag)
+    def handle_endtag(self, tag):
+        if tag in VOID: return
+        if not self.stack or self.stack[-1] != tag:
+            self.bad.append((tag, list(self.stack[-3:])))
+            if tag in self.stack:
+                while self.stack and self.stack.pop() != tag: pass
+        else:
+            self.stack.pop()
+p = P(); p.feed(html)
+if p.bad:
+    errors.append(f'태그 짝 이상 {len(p.bad)}건: {p.bad[:3]}')
+elif p.stack:
+    errors.append(f'닫히지 않은 태그: {p.stack}')
+else:
+    oks.append('HTML 태그 짝 정상')
+
+# 3) JSON-LD
+blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+if not blocks:
+    errors.append('JSON-LD 없음')
+else:
+    for i, b in enumerate(blocks):
+        try:
+            data = json.loads(b)
+        except Exception as e:
+            errors.append(f'JSON-LD {i+1} 구문 오류: {e}')
+            continue
+    graph = json.loads(blocks[0]).get('@graph', [])
+    types = [n.get('@type') for n in graph]
+    for need in ('Restaurant', 'FAQPage'):
+        (oks if need in types else errors).append(
+            f'JSON-LD {need} 포함' if need in types else f'JSON-LD {need} 누락')
+    rest = next((n for n in graph if n.get('@type') == 'Restaurant'), {})
+    menu_items = [m for s in rest.get('hasMenu', {}).get('hasMenuSection', []) for m in s.get('hasMenuItem', [])]
+    oks.append(f'구조화 메뉴 {len(menu_items)}개')
+    faq = next((n for n in graph if n.get('@type') == 'FAQPage'), {})
+    oks.append(f'구조화 FAQ {len(faq.get("mainEntity", []))}문항')
+
+# 4) 필수 요소
+checks = {
+    'title 태그': r'<title>[^<]{10,}</title>',
+    'meta description': r'<meta name="description" content="[^"]{50,}"',
+    'canonical': r'<link rel="canonical"',
+    'og:image': r'<meta property="og:image"',
+    'h1 1개': None,
+}
+for name, pat in checks.items():
+    if pat:
+        (oks if re.search(pat, html) else errors).append(f'{name} ' + ('있음' if re.search(pat, html) else '없음'))
+h1s = len(re.findall(r'<h1[\s>]', html))
+(oks if h1s == 1 else errors).append(f'h1 {h1s}개')
+
+# 5) 필수 매장 정보
+must = ['옥돌 누룽지통닭 홍대연남점', '연희로1길 59-2', '070-4012-1670',
+        '17:00', '매주 월요일', '2029685982', 'okdolchicken',
+        '250도 전기구이', '24시간 숙성', '90분', '30마리', '8테이블']
+for m in must:
+    if m not in html:
+        errors.append(f'본문에 "{m}" 없음')
+
+# 6) 금지 문구
+for bad in ['참나무', '장작']:
+    if bad in html:
+        errors.append(f'금지 문구 포함: {bad}')
+
+# 7) 메뉴 11종
+for dish in ['오리지널', '더블치즈폭탄', '치폴레나초', '아라비아따', '치즈크림로제',
+             '크리미어니언치즈', '마크니 치즈카레', '콘·치즈폭탄', '핵치즈불닭',
+             '달콤양념', '매콤양념']:
+    if dish not in html:
+        errors.append(f'메뉴 누락: {dish}')
+else:
+    oks.append('시그니처 메뉴 11종 확인')
+
+# 8) 이미지 파일 크기 경고
+for f in sorted((root / 'images').glob('*')):
+    kb = f.stat().st_size / 1024
+    if kb > 500:
+        warns.append(f'{f.name} {kb:.0f}KB — 최적화 권장')
+
+print('\n[OK]')
+for o in oks: print('  ✓', o)
+if warns:
+    print('\n[WARN]')
+    for w in warns: print('  !', w)
+if errors:
+    print('\n[ERROR]')
+    for e in errors: print('  ✗', e)
+    sys.exit(1)
+print('\n모든 점검 통과')
+PY
