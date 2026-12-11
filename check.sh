@@ -105,7 +105,20 @@ for dish in ['오리지널', '더블치즈폭탄', '치폴레나초', '아라비
 else:
     oks.append('시그니처 메뉴 11종 확인')
 
-# 8) 이미지 파일 크기 경고
+# 8) 배달 직링크(매장 공유 링크) 반영 확인
+links = {'배달의민족 직링크': 'https://s.baemin.com/Tl000y8Rqnvjd',
+         '쿠팡이츠 직링크': 'https://web.coupangeats.com/share?storeId=962581'}
+for name, url in links.items():
+    n = html.count(url)
+    if n == 0:
+        errors.append(f'{name} 없음: {url}')
+    else:
+        oks.append(f'{name} {n}회 반영')
+for old in ['https://www.baemin.com/', 'https://www.coupangeats.com/']:
+    if old in html:
+        errors.append(f'임시 플랫폼 홈 URL 잔존: {old}')
+
+# 9) 이미지 파일 크기 경고
 for f in sorted((root / 'images').glob('*')):
     kb = f.stat().st_size / 1024
     if kb > 500:
