@@ -59,6 +59,17 @@ python3 -m http.server 8000
 3. **ChatGPT 비즈니스 허브**(Businesses in ChatGPT)의 웹사이트 칸에 이 주소를 넣으면 프로필과 함께 노출됩니다.
 4. 네이버 플레이스 '소개글'이나 인스타그램 프로필 링크에 이 주소를 걸어두면 외부 유입 신호에도 도움이 됩니다.
 
+## 방문 통계 (Google Analytics 4)
+
+- 측정 ID: **G-GLLRGKLNG4** (`index.html` `<head>` 의 gtag.js 스니펫에 들어 있음). GA4 속성은 `okdolchicken.mooo.com`, 계정은 `옥돌 누룽지통닭`.
+- 대시보드: https://analytics.google.com/analytics/web/#/a420248034p569423514/reports/intelligenthome · 실시간: 같은 주소 뒤 `/realtime/overview`
+- 전환 이벤트 두 가지(GA4 관리자에서 '주요 이벤트'로 등록됨):
+  - `naver_reserve_click` — 네이버 예약 링크 클릭 (파라미터: `link_url`, `link_text`, `site_language`)
+  - `phone_call_click` — `tel:` 전화 링크 클릭 (파라미터: `phone_number`, `link_text`, `site_language`)
+  - 이벤트 리스너는 `index.html` 맨 끝 `<script>` 에 있습니다. 예약 버튼 링크를 바꿔도 리스너는 그대로 동작합니다.
+- `site_language` 는 '사이트 언어' 커스텀 측정기준(이벤트 범위)으로 등록되어 있어 예약·전화 클릭을 언어별로 나눠 볼 수 있습니다.
+- 푸터의 Google Analytics 안내 문구는 GA 약관상 개인정보 고지입니다. 문구를 지울 경우 대체 고지가 필요합니다.
+
 ## 내용을 고칠 때
 
 - **가격·메뉴**: `index.html` 의 메뉴 표(`<tbody>`)와 `<script type="application/ld+json">` 안의 `hasMenu` 를 **같이** 고쳐야 합니다. 표만 고치면 AI가 읽는 구조화 데이터와 어긋납니다. `bash check.sh` 로 누락을 확인하세요.
