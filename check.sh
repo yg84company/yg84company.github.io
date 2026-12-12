@@ -118,6 +118,27 @@ for old in ['https://www.baemin.com/', 'https://www.coupangeats.com/']:
     if old in html:
         errors.append(f'임시 플랫폼 홈 URL 잔존: {old}')
 
+# 10) 언어별 네이버 예약 직링크·예약 안내 2줄
+if 'place.naver.com/restaurant/2029685982/booking' in html:
+    errors.append('구 예약 링크(place.naver.com/.../booking) 잔존')
+if 'lang=zh-CN' in html:
+    errors.append('lang=zh-CN 사용(네이버에서 영어로 폴백됨): lang=zh 로 바꿔야 함')
+for lang, minimum in (('ko', 6), ('en', 4), ('ja', 4), ('zh', 6)):
+    n = html.count('items/7376415?area=ple&amp;theme=place&amp;lang=' + lang)
+    n += html.count('items/7376415?area=ple&theme=place&lang=' + lang)
+    if n < minimum:
+        errors.append(f'예약 직링크 lang={lang} {n}회(최소 {minimum}회 필요)')
+    else:
+        oks.append(f'예약 직링크 lang={lang} {n}회 반영')
+pol = {'5명 이상': 2, '예약 없이': 1, 'Walk-ins are always welcome': 1,
+       'ウォークイン歓迎': 1, '欢迎Walk-in': 1, '歡迎Walk-in': 1}
+for phrase, minimum in pol.items():
+    n = html.lower().count(phrase.lower())
+    if n < minimum:
+        errors.append(f'예약 안내 문구 누락: "{phrase}" {n}회')
+    else:
+        oks.append(f'예약 안내 "{phrase}" {n}회')
+
 # 9) 이미지 파일 크기 경고
 for f in sorted((root / 'images').glob('*')):
     kb = f.stat().st_size / 1024

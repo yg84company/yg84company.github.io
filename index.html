@@ -72,12 +72,12 @@
       "currenciesAccepted": "KRW",
       "paymentAccepted": "현금, 신용카드",
       "servesCuisine": ["Korean", "Chicken", "Roasted Chicken", "Nurungji Chicken", "치킨", "누룽지통닭"],
-      "acceptsReservations": "https://m.place.naver.com/restaurant/2029685982/booking",
+      "acceptsReservations": "https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&theme=place&lang=ko",
       "potentialAction": {
         "@type": "ReserveAction",
         "target": {
           "@type": "EntryPoint",
-          "urlTemplate": "https://m.place.naver.com/restaurant/2029685982/booking",
+          "urlTemplate": "https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&theme=place&lang=ko",
           "inLanguage": ["ko", "en", "ja", "zh-Hans", "zh-Hant"],
           "actionPlatform": ["http://schema.org/DesktopWebPlatform", "http://schema.org/MobileWebPlatform"]
         },
@@ -179,7 +179,7 @@
         {
           "@type": "Question",
           "name": "예약이 되나요?",
-          "acceptedAnswer": {"@type": "Answer", "text": "네이버 플레이스에서 2~4인 예약을 받습니다. 최소 2시간 전에 예약해 주셔야 하며, 당일 예약 가능 여부는 네이버 플레이스나 전화 070-4012-1670으로 확인해 주세요. 예약 페이지: https://m.place.naver.com/restaurant/2029685982/booking"}
+          "acceptedAnswer": {"@type": "Answer", "text": "네이버 플레이스에서 2~4인 예약을 받습니다. 최소 2시간 전에 예약해 주셔야 하며, 5명 이상 예약은 전화 070-4012-1670으로 문의해 주세요. 예약 없이 방문하셔도 이용 가능합니다(워크인 환영). 당일 예약 가능 여부는 네이버 플레이스나 전화 070-4012-1670으로 확인해 주세요. 예약 페이지: https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&theme=place&lang=ko"}
         },
         {
           "@type": "Question",
@@ -224,7 +224,7 @@
         {
           "@type": "Question",
           "name": "How do I reserve a table at Okdol Nurungji Tongdak Hongdae-Yeonam?",
-          "acceptedAnswer": {"@type": "Answer", "text": "Reserve online on Naver Place: https://m.place.naver.com/restaurant/2029685982/booking — reservations are for 2–4 guests and must be made at least 2 hours ahead. The restaurant is closed every Monday and open Tuesday–Sunday 17:00–24:00; only 30 chickens are prepared each day, so booking ahead is recommended for weekend evenings. You can also call +82 70-4012-1670. Corkage is not allowed, and tables are limited to 90 minutes when there is a wait."}
+          "acceptedAnswer": {"@type": "Answer", "text": "Reserve online on Naver Place: https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&theme=place&lang=en — reservations are for 2–4 guests and must be made at least 2 hours ahead. For 5 or more guests, please call the restaurant at +82 70-4012-1670. No reservation needed — walk-ins are always welcome. The restaurant is closed every Monday and open Tuesday–Sunday 17:00–24:00; only 30 chickens are prepared each day, so booking ahead is recommended for weekend evenings. You can also call +82 70-4012-1670. Corkage is not allowed, and tables are limited to 90 minutes when there is a wait."}
         }
       ]
     },
@@ -753,6 +753,11 @@
   }
   .reserve-sub{margin:0;font-size:clamp(.95rem,2.1vw,1.02rem);line-height:1.72;color:rgba(239,233,221,.82);max-width:34em}
   .reserve-sub strong{color:#f8eed0;font-weight:700}
+  .reserve-policy{list-style:none;margin:14px 0 0;padding:11px 15px 11px 16px;border-left:3px solid var(--gold);background:rgba(200,164,77,.13);border-radius:0 12px 12px 0;display:grid;gap:7px}
+  .reserve-policy li{position:relative;padding-left:17px;font-size:13.2px;line-height:1.55;color:#f4ecd6}
+  .reserve-policy li::before{content:"›";position:absolute;left:2px;top:-1px;color:var(--gold);font-weight:800}
+  .reserve-policy b{color:#fff8e6;font-weight:700}
+  .reserve-policy a{color:#ffe9b0;text-decoration:underline;text-underline-offset:2px}
   .reserve-action{display:grid;gap:11px;justify-items:stretch}
   .reserve-btn{
     position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:11px;
@@ -800,6 +805,9 @@
   .lang-reserve .lr-kicker{display:block;font-family:Georgia,"Times New Roman",serif;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:7px}
   .lang-reserve .lr-title{display:block;font-size:clamp(1.04rem,2.7vw,1.34rem);font-weight:800;line-height:1.36;color:#fdf8ea;text-shadow:0 2px 20px rgba(200,164,77,.3)}
   .lang-reserve .lr-note{display:block;margin-top:7px;font-size:12.8px;line-height:1.6;color:rgba(239,233,221,.68)}
+  .lang-reserve .lr-policy{display:block;margin-top:9px;padding-top:9px;border-top:1px solid rgba(200,164,77,.3);font-size:12.5px;line-height:1.62;color:#f6ecd2}
+  .lang-reserve .lr-policy span{display:block}
+  .lang-reserve .lr-policy b{color:#fff6dc;font-weight:700}
 
   /* 헤더 예약 버튼 */
   .header-actions{display:flex;align-items:center;gap:9px}
@@ -847,6 +855,8 @@
     .reserve-facts{grid-template-columns:1fr;gap:7px}
     .reserve-facts li{font-size:13px}
     .reserve-note{font-size:11.4px}
+    .reserve-policy{padding:10px 13px 10px 14px}
+    .reserve-policy li{font-size:12.4px;line-height:1.5}
     .reserve-btn{font-size:15px;padding:15px 14px;gap:9px}
   }
   @media (prefers-reduced-motion:reduce){
@@ -885,7 +895,7 @@
       <a href="#english">외국어 안내</a>
     </nav>
     <div class="header-actions">
-      <a class="header-book" href="https://m.place.naver.com/restaurant/2029685982/booking" target="_blank" rel="noopener">네이버 예약</a>
+      <a class="header-book" href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=ko" target="_blank" rel="noopener">네이버 예약</a>
     </div>
   </div>
 </header>
@@ -927,7 +937,7 @@
         <li>홍대입구역 3번 출구 도보 8분</li>
       </ul>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://m.place.naver.com/restaurant/2029685982/booking" target="_blank" rel="noopener">네이버 플레이스 예약하기 →</a>
+        <a class="btn btn-primary" href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=ko" target="_blank" rel="noopener">네이버 플레이스 예약하기 →</a>
         <a class="btn btn-ghost" href="tel:+827040121670">전화 070-4012-1670</a>
         <a class="btn btn-ghost" href="https://place.map.kakao.com/494773437" target="_blank" rel="noopener">길찾기</a>
         <a class="btn btn-ghost" href="https://www.google.com/maps?cid=4190936502020843" target="_blank" rel="noopener">구글 지도</a>
@@ -958,16 +968,20 @@
               <p class="reserve-kicker">Reserve a table</p>
               <h2 class="reserve-title">옥돌 누룽지통닭 예약을 원하시면 <em>여기를 클릭</em>해 네이버 플레이스에서 예약하세요</h2>
               <p class="reserve-sub">네이버 플레이스 예약 페이지로 바로 연결됩니다. <strong>2~4명, 최소 2시간 전</strong> 예약이며, 하루 30마리 한정이라 주말 저녁은 미리 예약하시는 편이 좋습니다.</p>
+              <ul class="reserve-policy">
+                <li><b>5명 이상</b> 예약은 가게(<a href="tel:+827040121670">070-4012-1670</a>)로 문의해 주세요.</li>
+                <li><b>예약 없이</b> 방문하셔도 이용 가능합니다 (워크인 환영).</li>
+              </ul>
             </div>
             <div class="reserve-action">
-              <a class="reserve-btn" href="https://m.place.naver.com/restaurant/2029685982/booking" target="_blank" rel="noopener"><span class="rb-ico" aria-hidden="true">N</span>네이버 플레이스 예약하기 →</a>
+              <a class="reserve-btn" href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=ko" target="_blank" rel="noopener"><span class="rb-ico" aria-hidden="true">N</span>네이버 플레이스 예약하기 →</a>
               <a class="reserve-call" href="tel:+827040121670">전화로 문의 070-4012-1670</a>
               <p class="reserve-note">버튼을 누르면 새 창에서 네이버 예약 페이지가 열립니다.</p>
             </div>
           </div>
           <ul class="reserve-facts">
             <li><b>하루 30마리</b> 한정 판매</li>
-            <li><b>네이버 예약</b> 2~4명 · 최소 2시간 전</li>
+            <li><b>네이버 예약</b> 2~4명 · 최소 2시간 전 · 5명 이상은 전화</li>
             <li><b>매주 월요일</b> 휴무</li>
             <li><b>화~일 17:00~24:00</b> 영업</li>
             <li><b>콜키지 불가</b> · 외부 주류 반입 없음</li>
@@ -981,9 +995,13 @@
               <p class="reserve-kicker">Reserve a table</p>
               <h2 class="reserve-title">Want a table at Okdol? <em>Click here</em> to reserve on Naver Place.</h2>
               <p class="reserve-sub">The button opens our Naver Place booking page directly. Reservations are for <strong>2–4 guests, at least 2 hours ahead</strong>. Only 30 chickens are prepared each day, so booking ahead is best for weekend evenings.</p>
+              <ul class="reserve-policy">
+                <li>For <b>5 or more guests</b>, please call the restaurant at <a href="tel:+827040121670">+82 70-4012-1670</a>.</li>
+                <li><b>No reservation needed</b> — walk-ins are always welcome.</li>
+              </ul>
             </div>
             <div class="reserve-action">
-              <a class="reserve-btn" href="https://m.place.naver.com/restaurant/2029685982/booking" target="_blank" rel="noopener"><span class="rb-ico" aria-hidden="true">N</span>Click Here to Reserve on Naver Place →</a>
+              <a class="reserve-btn" href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=en" target="_blank" rel="noopener"><span class="rb-ico" aria-hidden="true">N</span>Click Here to Reserve on Naver Place →</a>
               <a class="reserve-call" href="tel:+827040121670">Call +82 70-4012-1670</a>
               <p class="reserve-note">The Naver booking page opens in a new window.</p>
             </div>
@@ -1004,9 +1022,13 @@
               <p class="reserve-kicker">Reserve a table</p>
               <h2 class="reserve-title">「옥돌 누룽지통닭」をご予約の方は <em>こちらをクリック</em>してNaver Placeでご予約ください</h2>
               <p class="reserve-sub">ボタンを押すとNaver Placeの予約ページが直接開きます。<strong>2〜4名・2時間前まで</strong>のご予約です。1日30羽限定のため、週末の夜はお早めのご予約がおすすめです。</p>
+              <ul class="reserve-policy">
+                <li><b>5名以上</b>のご予約は店舗（<a href="tel:+827040121670">+82 70-4012-1670</a>）へお問い合わせください。</li>
+                <li><b>ご予約なし</b>でもご利用いただけます（ウォークイン歓迎）。</li>
+              </ul>
             </div>
             <div class="reserve-action">
-              <a class="reserve-btn" href="https://m.place.naver.com/restaurant/2029685982/booking" target="_blank" rel="noopener"><span class="rb-ico" aria-hidden="true">N</span>Naver Placeで今すぐ予約する →</a>
+              <a class="reserve-btn" href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=ja" target="_blank" rel="noopener"><span class="rb-ico" aria-hidden="true">N</span>Naver Placeで今すぐ予約する →</a>
               <a class="reserve-call" href="tel:+827040121670">お電話 +82 70-4012-1670</a>
               <p class="reserve-note">新しいウインドウでNaverの予約ページが開きます。</p>
             </div>
@@ -1027,9 +1049,13 @@
               <p class="reserve-kicker">Reserve a table</p>
               <h2 class="reserve-title">想预约「옥돌 누룽지통닭」？ <em>点击这里</em>前往 Naver Place 立即预订</h2>
               <p class="reserve-sub">点击按钮将直接打开我们的 Naver Place 预约页面。预约人数为 <strong>2～4人，需提前2小时</strong>。每日仅准备30只，周末晚上建议提前预订。</p>
+              <ul class="reserve-policy">
+                <li><b>5人以上</b>预约请致电本店（<a href="tel:+827040121670">+82 70-4012-1670</a>）。</li>
+                <li><b>无预约</b>也可直接到店用餐（欢迎Walk-in）。</li>
+              </ul>
             </div>
             <div class="reserve-action">
-              <a class="reserve-btn" href="https://m.place.naver.com/restaurant/2029685982/booking" target="_blank" rel="noopener"><span class="rb-ico" aria-hidden="true">N</span>点击这里前往 Naver Place 立即预订 →</a>
+              <a class="reserve-btn" href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=zh" target="_blank" rel="noopener"><span class="rb-ico" aria-hidden="true">N</span>点击这里前往 Naver Place 立即预订 →</a>
               <a class="reserve-call" href="tel:+827040121670">电话咨询 +82 70-4012-1670</a>
               <p class="reserve-note">将在新窗口中打开 Naver 预约页面。</p>
             </div>
@@ -1050,9 +1076,13 @@
               <p class="reserve-kicker">Reserve a table</p>
               <h2 class="reserve-title">想預約「옥돌 누룽지통닭」？ <em>點擊這裡</em>前往 Naver Place 立即預訂</h2>
               <p class="reserve-sub">點擊按鈕將直接開啟我們的 Naver Place 預約頁面。預約人數為 <strong>2～4人，需提前2小時</strong>。每日僅準備30隻，週末晚上建議提前預訂。</p>
+              <ul class="reserve-policy">
+                <li><b>5人以上</b>預約請來電本店（<a href="tel:+827040121670">+82 70-4012-1670</a>）。</li>
+                <li><b>無預約</b>也可直接到店用餐（歡迎Walk-in）。</li>
+              </ul>
             </div>
             <div class="reserve-action">
-              <a class="reserve-btn" href="https://m.place.naver.com/restaurant/2029685982/booking" target="_blank" rel="noopener"><span class="rb-ico" aria-hidden="true">N</span>點擊這裡前往 Naver Place 立即預訂 →</a>
+              <a class="reserve-btn" href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=zh" target="_blank" rel="noopener"><span class="rb-ico" aria-hidden="true">N</span>點擊這裡前往 Naver Place 立即預訂 →</a>
               <a class="reserve-call" href="tel:+827040121670">電話洽詢 +82 70-4012-1670</a>
               <p class="reserve-note">將在新視窗中開啟 Naver 預約頁面。</p>
             </div>
@@ -1112,7 +1142,7 @@
         </div>
         <div class="fact">
           <dt>예약 <span class="en">Reservation</span></dt>
-          <dd>네이버 예약 (2~4인, 최소 2시간 전) <a href="https://m.place.naver.com/restaurant/2029685982/booking" target="_blank" rel="noopener">바로 예약 →</a> <span class="en">Naver reservation, 2–4 guests, at least 2 hours ahead</span></dd>
+          <dd>네이버 예약 (2~4인, 최소 2시간 전 · 5인 이상은 전화 문의) <a href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=ko" target="_blank" rel="noopener">바로 예약 →</a> <span class="en">Naver reservation, 2–4 guests, at least 2 hours ahead; call for 5 or more</span></dd>
         </div>
         <div class="fact">
           <dt>주차 <span class="en">Parking</span></dt>
@@ -1339,12 +1369,12 @@
         </ul>
         <div class="panel">
           <h3>예약·문의</h3>
-          <div class="row"><span>예약 <span class="en">Reservation</span></span><span><a class="tel-link" href="https://m.place.naver.com/restaurant/2029685982/booking" target="_blank" rel="noopener">네이버 예약 2~4인 →</a><span class="en">at least 2 hours ahead</span></span></div>
+          <div class="row"><span>예약 <span class="en">Reservation</span></span><span><a class="tel-link" href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=ko" target="_blank" rel="noopener">네이버 예약 2~4인 →</a><span class="en">at least 2 hours ahead</span></span></div>
           <div class="row"><span>전화 <span class="en">Phone</span></span><span><a class="tel-link" href="tel:+827040121670">070-4012-1670</a></span></div>
           <div class="row"><span>영업시간 <span class="en">Hours</span></span><span>화~일 17:00~24:00<span class="en">Tue–Sun, 5 PM–midnight</span></span></div>
           <div class="row"><span>휴무 <span class="en">Closed</span></span><span>매주 월요일<span class="en">Every Monday</span></span></div>
           <div class="row"><span>좌석 <span class="en">Seating</span></span><span>8테이블<span class="en">8 tables</span></span></div>
-          <div class="row"><span>단체 <span class="en">Groups</span></span><span>방문 전 전화 문의<span class="en">Please call ahead</span></span></div>
+          <div class="row"><span>단체 <span class="en">Groups</span></span><span>5명 이상은 방문 전 전화 문의<span class="en">For 5 or more, please call ahead</span></span></div>
         </div>
       </div>
     </div>
@@ -1467,7 +1497,7 @@
             <li>주차 — 매장 주차 불가. 도보 3분 거리 동진주차장(유료) 이용.<span class="en">No on-site parking; Dongjin car park is a 3-minute walk (paid).</span></li>
           </ul>
           <div class="visit-links">
-            <a class="btn primary" href="https://m.place.naver.com/restaurant/2029685982/booking" target="_blank" rel="noopener">네이버 예약하기 →</a>
+            <a class="btn primary" href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=ko" target="_blank" rel="noopener">네이버 예약하기 →</a>
             <a class="btn" href="https://place.map.kakao.com/494773437" target="_blank" rel="noopener">카카오맵</a>
             <a class="btn" href="https://www.google.com/maps?cid=4190936502020843" target="_blank" rel="noopener">구글 지도</a>
           </div>
@@ -1535,7 +1565,7 @@
         </article>
         <article class="faq-item">
           <h3><span class="q">Q</span>예약이 되나요?</h3>
-          <p>네이버 플레이스에서 2~4인 예약을 받습니다. 최소 2시간 전에 예약해 주셔야 하며, 당일 예약 가능 여부는 네이버 플레이스나 전화로 확인해 주세요. <a href="https://m.place.naver.com/restaurant/2029685982/booking" target="_blank" rel="noopener">네이버 예약 바로가기 →</a><span class="en">Naver reservations for 2–4 guests, at least 2 hours ahead.</span></p>
+          <p>네이버 플레이스에서 2~4인 예약을 받습니다. 최소 2시간 전에 예약해 주셔야 하며, <strong>5명 이상은 전화(070-4012-1670)로 문의</strong>해 주세요. 예약 없이 방문하셔도 이용 가능합니다. 당일 예약 가능 여부는 네이버 플레이스나 전화로 확인해 주세요. <a href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=ko" target="_blank" rel="noopener">네이버 예약 바로가기 →</a><span class="en">Naver reservations for 2–4 guests, at least 2 hours ahead; for 5 or more, call +82 70-4012-1670. Walk-ins welcome.</span></p>
         </article>
         <article class="faq-item">
           <h3><span class="q">Q</span>주차가 되나요?</h3>
@@ -1624,10 +1654,11 @@
         <a href="#chinese-simplified" lang="zh-Hans">简体中文</a>
         <a href="#chinese-traditional" lang="zh-Hant">繁體中文</a>
       </nav>
-      <a class="lang-reserve" href="https://m.place.naver.com/restaurant/2029685982/booking" target="_blank" rel="noopener">
+      <a class="lang-reserve" href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=en" target="_blank" rel="noopener">
         <span class="lr-kicker">Reserve a table</span>
         <span class="lr-title">Want to eat at Okdol? Click here to reserve on Naver Place →</span>
         <span class="lr-note">2–4 guests, at least 2 hours ahead · only 30 chickens a day · closed Mondays · no corkage</span>
+        <span class="lr-policy"><span><b>5 or more guests:</b> please call the restaurant at +82 70-4012-1670.</span><span><b>No reservation needed:</b> walk-ins are always welcome.</span></span>
       </a>
       <div class="section-head">
         <h2 id="english-title">Okdol for international guests <span class="en" style="color:rgba(239,233,221,.55)">옥돌 누룽지통닭 홍대연남점 — English guide</span></h2>
@@ -1680,7 +1711,7 @@
         <dt>Price range</dt>
         <dd>₩23,000–29,000 per chicken; sides ₩6,900–12,000. Prices include VAT, same for dine-in and takeout.</dd>
         <dt>Reservations</dt>
-        <dd>Naver reservation for 2–4 guests, at least 2 hours ahead. Walk-ins welcome; there may be a wait.</dd>
+        <dd>Naver reservation for 2–4 guests, at least 2 hours ahead. For <strong>5 or more guests</strong>, please call <a class="tel-ink" href="tel:+827040121670" style="color:#e3cd94">+82 70-4012-1670</a>. <strong>Walk-ins are welcome</strong> — no reservation needed, though there may be a wait.</dd>
         <dt>Delivery</dt>
         <dd>Order directly from our store on <a class="dl-inline" href="https://s.baemin.com/Tl000y8Rqnvjd" target="_blank" rel="noopener">Baemin</a> or <a class="dl-inline" href="https://web.coupangeats.com/share?storeId=962581&dishId&key=dafa6342-cdd5-4bb8-a2ab-def8e3e4b9d0" target="_blank" rel="noopener">Coupang Eats</a> — the links open the store in the app. Takeout at dine-in prices is also available.</dd>
         <dt>House rules</dt>
@@ -1689,7 +1720,7 @@
         <dd>Cash and credit cards. English menu available.</dd>
       </dl>
       <div class="lang-links">
-        <a class="primary" href="https://m.place.naver.com/restaurant/2029685982/booking" target="_blank" rel="noopener">Reserve on Naver Place →</a>
+        <a class="primary" href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=en" target="_blank" rel="noopener">Reserve on Naver Place →</a>
         <a href="https://www.google.com/maps?cid=4190936502020843" target="_blank" rel="noopener">Google Maps</a>
         <a href="https://www.instagram.com/okdolchicken/" target="_blank" rel="noopener">Instagram @okdolchicken</a>
         <a href="tel:+827040121670">Call</a>
@@ -1707,10 +1738,11 @@
         <a href="#chinese-simplified" lang="zh-Hans">简体中文</a>
         <a href="#chinese-traditional" lang="zh-Hant">繁體中文</a>
       </nav>
-      <a class="lang-reserve" href="https://m.place.naver.com/restaurant/2029685982/booking" target="_blank" rel="noopener">
+      <a class="lang-reserve" href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=ja" target="_blank" rel="noopener">
         <span class="lr-kicker">Reserve a table</span>
         <span class="lr-title">옥돌をご予約の方はこちら → Naver Placeで今すぐ予約する</span>
         <span class="lr-note">2〜4名・2時間前まで ／ 1日30羽限定 ／ 毎週月曜定休 ／ お酒の持ち込み不可</span>
+        <span class="lr-policy"><span><b>5名以上</b>のご予約は店舗（+82 70-4012-1670）へお問い合わせください。</span><span><b>ご予約なし</b>でもご利用いただけます（ウォークイン歓迎）。</span></span>
       </a>
       <div class="section-head">
         <h2 id="japanese-title">日本語のご案内 <span class="en" style="color:rgba(239,233,221,.55)">옥돌 누룽지통닭 홍대연남점</span></h2>
@@ -1759,7 +1791,7 @@
         <dt>料金</dt>
         <dd>丸鶏1羽 23,000〜29,000ウォン、サイド 6,900〜12,000ウォン（税込・店内とテイクアウト同価格）</dd>
         <dt>予約</dt>
-        <dd>Naverで2〜4名、2時間前まで。当日の空き状況はNaverかお電話でご確認ください。</dd>
+        <dd>Naverで2〜4名、2時間前まで。<strong>5名以上</strong>のご予約は店舗（<a class="tel-ink" href="tel:+827040121670" style="color:#e3cd94">+82 70-4012-1670</a>）までお電話ください。<strong>ご予約なしでもご利用いただけます</strong>（ウォークイン歓迎）。当日の空き状況はNaverかお電話でご確認ください。</dd>
         <dt>お支払い</dt>
         <dd>現金・クレジットカード</dd>
         <dt>店内ルール</dt>
@@ -1768,7 +1800,7 @@
         <dd>テイクアウトは店内と同じ価格です。デリバリーは韓国のアプリ「<a class="dl-inline" href="https://s.baemin.com/Tl000y8Rqnvjd" target="_blank" rel="noopener">Baemin（ペダルミン）</a>」「<a class="dl-inline" href="https://web.coupangeats.com/share?storeId=962581&amp;dishId&amp;key=dafa6342-cdd5-4bb8-a2ab-def8e3e4b9d0" target="_blank" rel="noopener">Coupang Eats（クパンイーツ）</a>」でご注文いただけます。1日30羽限定のため、売り切れると早めに終了することがあります。</dd>
       </dl>
       <div class="lang-links">
-        <a class="primary" href="https://m.place.naver.com/restaurant/2029685982/booking" target="_blank" rel="noopener">Naver Placeで予約する →</a>
+        <a class="primary" href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=ja" target="_blank" rel="noopener">Naver Placeで予約する →</a>
         <a href="https://www.google.com/maps?cid=4190936502020843" target="_blank" rel="noopener">Google マップ</a>
         <a href="https://www.instagram.com/okdolchicken/" target="_blank" rel="noopener">Instagram @okdolchicken</a>
         <a href="tel:+827040121670">電話する</a>
@@ -1786,10 +1818,11 @@
         <a href="#chinese-simplified" aria-current="page">简体中文</a>
         <a href="#chinese-traditional" lang="zh-Hant">繁體中文</a>
       </nav>
-      <a class="lang-reserve" href="https://m.place.naver.com/restaurant/2029685982/booking" target="_blank" rel="noopener">
+      <a class="lang-reserve" href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=zh" target="_blank" rel="noopener">
         <span class="lr-kicker">Reserve a table</span>
         <span class="lr-title">想预约？点击这里前往 Naver Place 立即预订 →</span>
         <span class="lr-note">2～4人，需提前2小时 ／ 每日限量30只 ／ 每周一休息 ／ 不可自带酒水</span>
+        <span class="lr-policy"><span><b>5人以上</b>预约请致电本店（+82 70-4012-1670）。</span><span><b>无预约</b>也可直接到店用餐（欢迎Walk-in）。</span></span>
       </a>
       <div class="section-head">
         <h2 id="chinese-simplified-title">简体中文指南 <span class="en" style="color:rgba(239,233,221,.55)">옥돌 누룽지통닭 홍대연남점</span></h2>
@@ -1838,7 +1871,7 @@
         <dt>价格</dt>
         <dd>整鸡 23,000～29,000韩元，配菜 6,900～12,000韩元（含税，堂食与外带同价）</dd>
         <dt>预约</dt>
-        <dd>可通过Naver预约2～4人，需提前2小时。当天是否有位请通过Naver或电话确认。</dd>
+        <dd>可通过Naver预约2～4人，需提前2小时。<strong>5人以上</strong>预约请致电本店（<a class="tel-ink" href="tel:+827040121670" style="color:#e3cd94">+82 70-4012-1670</a>）。<strong>无预约也可直接到店</strong>（欢迎Walk-in）。当天是否有位请通过Naver或电话确认。</dd>
         <dt>付款</dt>
         <dd>现金、信用卡</dd>
         <dt>店内规则</dt>
@@ -1847,7 +1880,7 @@
         <dd>可外带，与堂食同价。外卖可通过韩国外卖App「<a class="dl-inline" href="https://s.baemin.com/Tl000y8Rqnvjd" target="_blank" rel="noopener">Baemin（배달의민족）</a>」和「<a class="dl-inline" href="https://web.coupangeats.com/share?storeId=962581&amp;dishId&amp;key=dafa6342-cdd5-4bb8-a2ab-def8e3e4b9d0" target="_blank" rel="noopener">Coupang Eats（쿠팡이츠）</a>」下单。每日限量30只，售完可能提前结束。</dd>
       </dl>
       <div class="lang-links">
-        <a class="primary" href="https://m.place.naver.com/restaurant/2029685982/booking" target="_blank" rel="noopener">前往 Naver Place 预订 →</a>
+        <a class="primary" href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=zh" target="_blank" rel="noopener">前往 Naver Place 预订 →</a>
         <a href="https://www.google.com/maps?cid=4190936502020843" target="_blank" rel="noopener">谷歌地图</a>
         <a href="https://www.instagram.com/okdolchicken/" target="_blank" rel="noopener">Instagram @okdolchicken</a>
         <a href="tel:+827040121670">拨打电话</a>
@@ -1865,10 +1898,11 @@
         <a href="#chinese-simplified" lang="zh-Hans">简体中文</a>
         <a href="#chinese-traditional" aria-current="page">繁體中文</a>
       </nav>
-      <a class="lang-reserve" href="https://m.place.naver.com/restaurant/2029685982/booking" target="_blank" rel="noopener">
+      <a class="lang-reserve" href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=zh" target="_blank" rel="noopener">
         <span class="lr-kicker">Reserve a table</span>
         <span class="lr-title">想預約？點擊這裡前往 Naver Place 立即預訂 →</span>
         <span class="lr-note">2～4人，需提前2小時 ／ 每日限量30隻 ／ 每週一公休 ／ 不可自帶酒水</span>
+        <span class="lr-policy"><span><b>5人以上</b>預約請來電本店（+82 70-4012-1670）。</span><span><b>無預約</b>也可直接到店用餐（歡迎Walk-in）。</span></span>
       </a>
       <div class="section-head">
         <h2 id="chinese-traditional-title">繁體中文指南 <span class="en" style="color:rgba(239,233,221,.55)">옥돌 누룽지통닭 홍대연남점</span></h2>
@@ -1917,7 +1951,7 @@
         <dt>價格</dt>
         <dd>全雞 23,000～29,000韓元，配菜 6,900～12,000韓元（含稅，內用與外帶同價）</dd>
         <dt>預約</dt>
-        <dd>可透過Naver預約2～4人，需提前2小時。當天是否有位請以Naver或電話確認。</dd>
+        <dd>可透過Naver預約2～4人，需提前2小時。<strong>5人以上</strong>預約請來電本店（<a class="tel-ink" href="tel:+827040121670" style="color:#e3cd94">+82 70-4012-1670</a>）。<strong>無預約也可直接到店</strong>（歡迎Walk-in）。當天是否有位請以Naver或電話確認。</dd>
         <dt>付款</dt>
         <dd>現金、信用卡</dd>
         <dt>店內規則</dt>
@@ -1926,7 +1960,7 @@
         <dd>可外帶，與內用同價。外送可透過韓國外送App「<a class="dl-inline" href="https://s.baemin.com/Tl000y8Rqnvjd" target="_blank" rel="noopener">Baemin（배달의민족）</a>」與「<a class="dl-inline" href="https://web.coupangeats.com/share?storeId=962581&amp;dishId&amp;key=dafa6342-cdd5-4bb8-a2ab-def8e3e4b9d0" target="_blank" rel="noopener">Coupang Eats（쿠팡이츠）</a>」下單。每日限量30隻，售完可能提前結束。</dd>
       </dl>
       <div class="lang-links">
-        <a class="primary" href="https://m.place.naver.com/restaurant/2029685982/booking" target="_blank" rel="noopener">前往 Naver Place 預訂 →</a>
+        <a class="primary" href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=zh" target="_blank" rel="noopener">前往 Naver Place 預訂 →</a>
         <a href="https://www.google.com/maps?cid=4190936502020843" target="_blank" rel="noopener">Google 地圖</a>
         <a href="https://www.instagram.com/okdolchicken/" target="_blank" rel="noopener">Instagram @okdolchicken</a>
         <a href="tel:+827040121670">撥打電話</a>
@@ -1949,7 +1983,7 @@
           <a href="https://www.tripadvisor.co.kr/Restaurant_Review-g294197-d34330143-Reviews-Okdol_Korean_Roasted_BBQ_Chicken_Hongdae_Yeonam-Seoul.html" target="_blank" rel="noopener">트립어드바이저</a>
           <a href="#menu">메뉴</a>
           <a href="#faq">FAQ</a>
-          <a href="https://m.place.naver.com/restaurant/2029685982/booking" target="_blank" rel="noopener">네이버 예약</a>
+          <a href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=ko" target="_blank" rel="noopener">네이버 예약</a>
           <a href="#franchise">프랜차이즈·전수창업</a>
         </div>
       </div>
@@ -1965,7 +1999,7 @@
 
 <div class="reserve-bar" role="complementary" aria-label="네이버 예약 바로가기">
   <span class="rb-note" data-bar-note>하루 30마리 한정 · 네이버 예약 2~4명</span>
-  <a class="rb-cta" href="https://m.place.naver.com/restaurant/2029685982/booking" target="_blank" rel="noopener"><span class="rb-ico" aria-hidden="true">N</span><span data-bar-cta>네이버 예약하기 →</span></a>
+  <a class="rb-cta" href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=ko" target="_blank" rel="noopener"><span class="rb-ico" aria-hidden="true">N</span><span data-bar-cta>네이버 예약하기 →</span></a>
 </div>
 
 <script>
@@ -1976,6 +2010,14 @@
   var tabs=[].slice.call(card.querySelectorAll('[data-lang-btn]'));
   var barNote=document.querySelector('[data-bar-note]');
   var barCta=document.querySelector('[data-bar-cta]');
+  var barLink=document.querySelector('.reserve-bar .rb-cta');
+  var BOOK={
+    ko:'https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&theme=place&lang=ko',
+    en:'https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&theme=place&lang=en',
+    ja:'https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&theme=place&lang=ja',
+    'zh-CN':'https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&theme=place&lang=zh',
+    'zh-TW':'https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&theme=place&lang=zh'
+  };
   var BAR={
     ko:['하루 30마리 한정 · 네이버 예약 2~4명','네이버 예약하기 →'],
     en:['Only 30 chickens a day · 2–4 guests','Reserve on Naver →'],
@@ -1993,6 +2035,7 @@
     });
     if(barNote) barNote.textContent=BAR[code][0];
     if(barCta) barCta.textContent=BAR[code][1];
+    if(barLink) barLink.href=BOOK[code];
     card.setAttribute('data-lang',code);
   }
   tabs.forEach(function(b){
