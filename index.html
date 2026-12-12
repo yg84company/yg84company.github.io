@@ -3,6 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- Google tag (gtag.js) — GA4 방문·전환 통계 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GLLRGKLNG4"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-GLLRGKLNG4');
+</script>
+
 <title>옥돌 누룽지통닭 홍대연남점 | 연남동 구운 통닭·누룽지치킨 맛집 (Okdol Nurungji Tongdak Hongdae-Yeonam)</title>
 <meta name="description" content="서울 연남동 홍대입구역 3번 출구 도보 8분, 옥돌 누룽지통닭 홍대연남점. 당일 도축 국내산 생닭을 24시간 숙성해 250도 전기구이 오븐에서 90분간 구워 도자기팬 누룽지 위에 내는 구운 통닭 전문점입니다. 누룽지통닭 11종 23,000~29,000원, 하루 30마리 한정. 화~일 17:00~24:00, 월요일 휴무, 070-4012-1670. Okdol Nurungji Tongdak Hongdae-Yeonam serves oven-roasted (never fried) whole chicken on crispy nurungji in Yeonnam-dong, Seoul — 8 minutes on foot from Hongik Univ. Station Exit 3.">
 <link rel="canonical" href="https://okdolchicken.mooo.com/">
@@ -1994,6 +2004,7 @@
       </div>
     </div>
     <small>© 2026 옥돌 누룽지통닭 홍대연남점. 매장 정보 최종 확인 2026년 12월 11일. 영업시간·메뉴·가격은 매장 사정에 따라 달라질 수 있으니 방문 전 네이버 플레이스에서 최신 정보를 확인해 주세요.</small>
+    <small>이 홈페이지는 방문 통계 분석을 위해 Google Analytics(GA4)를 사용합니다. 쿠키를 통해 익명 방문 정보(방문 페이지·유입 경로·예약/전화 버튼 클릭 수)만 수집하며, 이름·전화번호 등 개인을 식별하는 정보는 수집하지 않습니다.</small>
   </div>
 </footer>
 
@@ -2048,6 +2059,39 @@
   else if(nav.indexOf('ja')===0){ guess='ja'; }
   else if(nav.indexOf('ko')!==0){ guess='en'; }
   setLang(guess);
+})();
+</script>
+
+<script>
+/* GA4 전환 이벤트: 네이버 예약 클릭·전화 클릭 */
+(function(){
+  function ga(name, params){
+    if(typeof window.gtag === 'function'){ window.gtag('event', name, params); }
+  }
+  function siteLang(){
+    var b = document.querySelector('[data-lang-btn].is-active');
+    return (b && b.getAttribute('data-lang-btn')) || document.documentElement.lang || 'ko';
+  }
+  document.addEventListener('click', function(ev){
+    var el = ev.target;
+    var a = el && el.closest ? el.closest('a[href]') : null;
+    if(!a) return;
+    var href = a.getAttribute('href') || '';
+    var url = a.href || '';
+    if(/^https?:\/\/(m\.booking\.naver\.com|m\.place\.naver\.com|booking\.naver\.com|place\.naver\.com)\//i.test(url)){
+      ga('naver_reserve_click', {
+        link_url: url,
+        link_text: (a.textContent || '').trim().slice(0, 80),
+        site_language: siteLang()
+      });
+    } else if(/^tel:/i.test(href)){
+      ga('phone_call_click', {
+        phone_number: href.replace(/^tel:/i, ''),
+        link_text: (a.textContent || '').trim().slice(0, 80),
+        site_language: siteLang()
+      });
+    }
+  }, true);
 })();
 </script>
 </body>
