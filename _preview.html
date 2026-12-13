@@ -7,6 +7,7 @@
   iframe{border:1px solid #444;background:#000;display:block}
 </style></head>
 <body>
-  <figure><figcaption>390 x 844 (mobile)</figcaption><iframe src="/?v=p1" width="390" height="844" title="mobile"></iframe></figure>
-  <figure><figcaption>768 x 900 (tablet)</figcaption><iframe src="/?v=p1" width="768" height="900" title="tablet"></iframe></figure>
+  <figure><figcaption>390 x 844 (mobile)</figcaption><iframe id="m" width="390" height="844" title="mobile"></iframe></figure>
+  <figure><figcaption>768 x 900 (tablet)</figcaption><iframe id="t" width="768" height="900" title="tablet"></iframe></figure>
+<script>var v="?v="+Date.now();document.getElementById("m").src="/"+v;document.getElementById("t").src="/"+v;</script>
 </body></html>
