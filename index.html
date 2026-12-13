@@ -125,8 +125,8 @@ gtag('config', 'G-GLLRGKLNG4');
         "@type": "AggregateRating",
         "ratingValue": "4.97",
         "bestRating": "5",
-        "ratingCount": "981",
-        "reviewCount": "981"
+        "ratingCount": "994",
+        "reviewCount": "994"
       },
       "amenityFeature": [
         {"@type": "LocationFeatureSpecification", "name": "예약 가능 (네이버 예약)", "value": true},
@@ -883,6 +883,115 @@ gtag('config', 'G-GLLRGKLNG4');
   footer .f-links a{color:var(--gold-soft);text-decoration:none;border-bottom:1px solid rgba(200,164,77,.35)}
   footer .f-links a:hover{color:#fff}
   footer small{display:block;margin-top:14px;color:rgba(239,233,221,.42);font-size:12.4px}
+
+  /* ===== 5-star crown rating hero ===== */
+  .rating-hero{
+    position:relative;overflow:hidden;isolation:isolate;
+    background:radial-gradient(120% 95% at 50% -12%, #2b2216 0%, #17130f 44%, #0a0908 100%);
+    color:#f8f2e4
+  }
+  .rating-hero .hero-media img{opacity:.28;filter:saturate(.92)}
+  .rating-hero .hero-media::after{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(72% 52% at 50% 0%, rgba(200,164,77,.30), rgba(10,9,8,0) 64%),
+      linear-gradient(180deg, rgba(10,9,8,.80), rgba(10,9,8,.64) 38%, #0a0908 100%)
+  }
+  .rating-hero .hero-inner{padding-top:clamp(16px,3vw,32px);padding-bottom:clamp(40px,6vw,64px)}
+  .rating-glow{
+    position:absolute;left:50%;top:-130px;width:min(780px,120vw);height:440px;transform:translateX(-50%);
+    background:radial-gradient(closest-side, rgba(232,200,120,.28), rgba(232,200,120,0));
+    pointer-events:none;z-index:0
+  }
+  .rating-banner{position:relative;z-index:1;text-align:center}
+  .crown{width:clamp(56px,7.2vw,82px);margin:0 auto 8px;filter:drop-shadow(0 9px 24px rgba(200,164,77,.55)) drop-shadow(0 0 1px rgba(255,240,200,.9))}
+  .crown svg{display:block;width:100%;height:auto}
+  .rating-kicker{
+    display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 10px;
+    font-size:11.2px;letter-spacing:.2em;text-transform:uppercase;color:#e9d6a4;font-weight:600
+  }
+  .rating-kicker::before,.rating-kicker::after{content:"";width:24px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+  .rating-kicker::after{background:linear-gradient(90deg,var(--gold),transparent)}
+  .rating-hero h1{
+    margin:0;font-weight:800;letter-spacing:-.01em;line-height:1.16;
+    font-size:clamp(1.8rem,4.5vw,2.95rem);color:#fdf7e6;text-shadow:0 2px 26px rgba(200,164,77,.35)
+  }
+  .rating-hero h1 .t2{
+    display:block;margin-top:9px;font-size:.56em;letter-spacing:.015em;line-height:1.28;
+    background:linear-gradient(180deg,#fff8dd 6%,#e8c97e 46%,#b98f34 78%,#f0dda6 100%);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent
+  }
+  .rating-stars{display:flex;justify-content:center;gap:7px;margin:13px 0 0;list-style:none;padding:0}
+  .rating-stars li{width:clamp(23px,3.5vw,33px)}
+  .rating-stars svg{display:block;width:100%;height:auto;filter:drop-shadow(0 0 9px rgba(255,214,120,.8))}
+  .rating-stars li:nth-child(2) svg{animation:starTwinkle 3.9s ease-in-out .35s infinite}
+  .rating-stars li:nth-child(3) svg{animation:starTwinkle 3.4s ease-in-out .7s infinite}
+  .rating-stars li:nth-child(4) svg{animation:starTwinkle 4.2s ease-in-out .2s infinite}
+  .rating-stars li:nth-child(5) svg{animation:starTwinkle 3.7s ease-in-out .55s infinite}
+  @keyframes starTwinkle{0%,100%{opacity:.85;transform:translateY(0)}50%{opacity:1;transform:translateY(-2px)}}
+  .rating-lead{margin:14px auto 0;max-width:40em;font-size:clamp(.95rem,1.9vw,1.06rem);line-height:1.62;color:rgba(248,242,228,.88)}
+  .rating-lead b{color:#ffe9b0;font-weight:700}
+  .hero-langs{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:16px 0 0}
+  .hero-langs button{
+    font-family:inherit;font-size:12.3px;line-height:1.5;cursor:pointer;padding:6px 13px;border-radius:999px;
+    color:#e6d3a2;border:1px solid rgba(200,164,77,.5);background:rgba(20,17,13,.55);transition:.16s
+  }
+  .hero-langs button:hover{border-color:var(--gold);color:#fff}
+  .hero-langs button[aria-pressed="true"]{background:linear-gradient(180deg,#f0dda6,#c8a44d);border-color:#e8cd8e;color:#1a1510;font-weight:800}
+  .rating-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:920px;margin:clamp(16px,2.6vw,24px) auto 0}
+  .rc{
+    display:flex;flex-direction:column;gap:6px;text-align:left;text-decoration:none;color:#f8f2e4;
+    padding:14px 14px 12px;border-radius:15px;
+    background:linear-gradient(180deg, rgba(45,37,26,.94), rgba(18,15,12,.96));
+    border:1px solid rgba(200,164,77,.42);
+    box-shadow:0 22px 44px -28px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,238,196,.16);
+    transition:transform .18s, border-color .18s, box-shadow .18s
+  }
+  .rc:hover,.rc:focus-visible{transform:translateY(-3px);border-color:rgba(232,205,142,.78);box-shadow:0 26px 48px -26px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,238,196,.3)}
+  .rc-main{display:flex;flex-direction:column;gap:5px;min-width:0}
+  .rc-brand{display:flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#e3cd94;font-weight:700}
+  .rc-brand .pin{width:7px;height:7px;border-radius:50%;background:#c8a44d;box-shadow:0 0 8px rgba(200,164,77,.9);flex:0 0 auto}
+  .rc-score{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .rc-num{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.6rem,3.4vw,2.05rem);line-height:1.05;color:#ffeab6;font-variant-numeric:tabular-nums}
+  .rc-star5{width:62px;height:12px;margin-top:2px}
+  .rc-meta{font-size:12.3px;line-height:1.4;color:rgba(248,242,228,.74)}
+  .rc-shot{margin-top:8px;border-radius:9px;overflow:hidden;border:1px solid rgba(200,164,77,.35);background:#fff;line-height:0}
+  .rc-shot img{width:100%;height:auto}
+  .rc-app{
+    margin-top:8px;display:flex;flex:1 1 auto;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:66px;
+    border-radius:9px;border:1px dashed rgba(200,164,77,.5);background:rgba(255,255,255,.04);
+    padding:10px 10px;text-align:center;color:#ead7a8;font-size:12.1px;line-height:1.45
+  }
+  .rc-app b{color:#ffe9b0;font-size:12.4px}
+  .rating-note{margin:14px auto 0;max-width:46em;font-size:11.7px;line-height:1.6;color:rgba(248,242,228,.5)}
+  .hero-store{margin-top:clamp(28px,4.6vw,50px);padding-top:clamp(20px,3vw,30px);border-top:1px solid rgba(200,164,77,.26);position:relative;z-index:1}
+  .hero-store-name{margin:0 0 12px;font-size:clamp(1.15rem,2.5vw,1.5rem);font-weight:800;line-height:1.3;color:#f7f1e2}
+  .hero-store-name .en{display:block;margin-top:9px;font-size:clamp(.8rem,1.6vw,.95rem);font-weight:500;letter-spacing:.05em;line-height:1.5;color:rgba(246,241,230,.68)}
+  .rating-strip{
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 18px;padding:11px 14px;border-radius:12px;
+    border:1px solid rgba(200,164,77,.45);background:linear-gradient(100deg, rgba(200,164,77,.15), rgba(200,164,77,.03));
+    font-size:13.2px;color:#f4e6c4
+  }
+  .rating-strip .rs-badge{font-weight:800;color:#ffe9b0;letter-spacing:.03em;white-space:nowrap}
+  .rating-strip .rs-text{color:rgba(248,242,228,.8)}
+  @media (max-width:820px){
+    .rating-cards{grid-template-columns:1fr;gap:10px;max-width:470px}
+    .rc{flex-direction:row;align-items:center;gap:12px;padding:11px 12px}
+    .rc-main{flex:1 1 auto}
+    .rc-shot,.rc-app{flex:0 0 40%;width:40%;margin-top:0;min-height:0}
+    .rc-app{min-height:54px;font-size:11.4px}
+    .rc-num{font-size:1.55rem}
+  }
+  @media (max-width:430px){
+    .rating-kicker{font-size:10.4px;letter-spacing:.16em}
+    .hero-langs button{font-size:11.6px;padding:5px 10px}
+    .rating-store-name{font-size:1.1rem}
+    .rating-strip{font-size:12.2px;padding:10px 12px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .rating-stars svg{animation:none!important}
+    .rc:hover,.rc:focus-visible{transform:none}
+  }
 </style>
 </head>
 <body>
@@ -923,37 +1032,140 @@ gtag('config', 'G-GLLRGKLNG4');
 <main id="main">
   <div id="top"></div>
 
-  <!-- HERO -->
-  <section class="hero" aria-labelledby="hero-title">
+  <!-- HERO · 5-star crown rating banner -->
+  <section class="hero rating-hero" aria-labelledby="hero-title">
     <div class="hero-media">
       <img src="./images/hero-dish-spread.jpg" alt="옥돌 누룽지통닭 홍대연남점의 한 상 — 도자기팬 누룽지 위에 담긴 여러 가지 구운 통닭과 떡볶이, 치킨무" width="1400" height="1000" fetchpriority="high">
     </div>
+    <div class="rating-glow" aria-hidden="true"></div>
+
+    <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;overflow:hidden">
+      <defs>
+        <linearGradient id="okStarGold" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fffbe6"/><stop offset=".48" stop-color="#f7dd9d"/><stop offset="1" stop-color="#c8a44d"/>
+        </linearGradient>
+      </defs>
+    </svg>
+
     <div class="wrap hero-inner">
-      <p class="eyebrow">Seoul · Yeonnam-dong · since 2025</p>
-      <h1 id="hero-title">
-        옥돌 누룽지통닭 홍대연남점
-        <span class="en">Okdol Nurungji Tongdak Hongdae-Yeonam<br>Oven-roasted Korean chicken on crispy nurungji</span>
-      </h1>
-      <p class="hero-lead">
-        튀기지 않고, 250도 전기구이 오븐에서 90분.<br>
-        도자기팬에 눌러 담은 누룽지 위에서 찹쌀밥·누룽지·리조또 세 가지 식감을 함께 즐기는 연남동 구운 통닭.
-        <span class="en">Never fried — whole chicken roasted for 90 minutes at 250°C, served on a ceramic pan of scorched rice (nurungji).</span>
-      </p>
-      <ul class="chips">
-        <li>하루 30마리 한정</li>
-        <li>250℃ 전기구이 90분</li>
-        <li>24시간 숙성 생닭</li>
-        <li>8테이블</li>
-        <li>홍대입구역 3번 출구 도보 8분</li>
-      </ul>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=ko" target="_blank" rel="noopener">네이버 플레이스 예약하기 →</a>
-        <a class="btn btn-ghost" href="tel:+827040121670">전화 070-4012-1670</a>
-        <a class="btn btn-ghost" href="https://place.map.kakao.com/494773437" target="_blank" rel="noopener">길찾기</a>
-        <a class="btn btn-ghost" href="https://www.google.com/maps?cid=4190936502020843" target="_blank" rel="noopener">구글 지도</a>
-        <a class="btn btn-ghost" href="https://www.instagram.com/okdolchicken/" target="_blank" rel="noopener">인스타그램</a>
+      <div class="rating-banner">
+        <div class="crown" aria-hidden="true">
+          <svg viewBox="0 0 120 88" role="presentation">
+            <defs>
+              <linearGradient id="okCrownGold" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fffbe8"/><stop offset=".34" stop-color="#f2dc9f"/>
+                <stop offset=".62" stop-color="#c8a44d"/><stop offset=".86" stop-color="#94711f"/><stop offset="1" stop-color="#dcc07c"/>
+              </linearGradient>
+            </defs>
+            <path d="M10 70 L6 26 L34 44 L60 12 L86 44 L114 26 L110 70 Z" fill="url(#okCrownGold)" stroke="#ffeec2" stroke-width="1.5" stroke-linejoin="round"/>
+            <rect x="8" y="69" width="104" height="15" rx="4" fill="url(#okCrownGold)" stroke="#ffeec2" stroke-width="1.3"/>
+            <circle cx="6" cy="24" r="5.6" fill="#fff6d8" stroke="#c8a44d" stroke-width="1.1"/>
+            <circle cx="60" cy="10" r="6.4" fill="#fff6d8" stroke="#c8a44d" stroke-width="1.1"/>
+            <circle cx="114" cy="24" r="5.6" fill="#fff6d8" stroke="#c8a44d" stroke-width="1.1"/>
+            <circle cx="60" cy="76.5" r="3.3" fill="#b3342b" stroke="#fff6d8" stroke-width="1"/>
+            <circle cx="37" cy="76.5" r="2.3" fill="#8a2f24" opacity=".9"/>
+            <circle cx="83" cy="76.5" r="2.3" fill="#8a2f24" opacity=".9"/>
+          </svg>
+        </div>
+
+        <p class="rating-kicker"><span data-h="kicker">실제 평점 · REAL REVIEWS</span></p>
+
+        <h1 id="hero-title"><span data-h="title1">평점 5점의 신화</span><span class="t2" data-h="title2">치킨맛집 옥돌 누룽지통닭</span></h1>
+
+        <ul class="rating-stars" role="img" aria-label="별 다섯 개">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.9l3.08 6.24 6.9 1-4.99 4.86 1.18 6.87L12 17.63l-6.17 3.24 1.18-6.87-4.99-4.86 6.9-1z" fill="url(#okStarGold)"/></svg></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.9l3.08 6.24 6.9 1-4.99 4.86 1.18 6.87L12 17.63l-6.17 3.24 1.18-6.87-4.99-4.86 6.9-1z" fill="url(#okStarGold)"/></svg></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.9l3.08 6.24 6.9 1-4.99 4.86 1.18 6.87L12 17.63l-6.17 3.24 1.18-6.87-4.99-4.86 6.9-1z" fill="url(#okStarGold)"/></svg></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.9l3.08 6.24 6.9 1-4.99 4.86 1.18 6.87L12 17.63l-6.17 3.24 1.18-6.87-4.99-4.86 6.9-1z" fill="url(#okStarGold)"/></svg></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.9l3.08 6.24 6.9 1-4.99 4.86 1.18 6.87L12 17.63l-6.17 3.24 1.18-6.87-4.99-4.86 6.9-1z" fill="url(#okStarGold)"/></svg></li>
+        </ul>
+
+        <p class="rating-lead" data-h="lead">네이버 플레이스 <b>4.97</b> · 구글 <b>5.0</b> — 실제 리뷰 <b>1,059건</b>.<br>연남동에서 만나는, 만점에 가까운 구운 통닭.</p>
+
+        <div class="hero-langs" role="group" aria-label="평점 배너 언어 · Language">
+          <button type="button" data-hero-lang="ko" aria-pressed="true">한국어</button>
+          <button type="button" data-hero-lang="en" aria-pressed="false">English</button>
+          <button type="button" data-hero-lang="ja" aria-pressed="false" lang="ja">日本語</button>
+          <button type="button" data-hero-lang="zh-CN" aria-pressed="false" lang="zh-Hans">简体中文</button>
+          <button type="button" data-hero-lang="zh-TW" aria-pressed="false" lang="zh-Hant">繁體中文</button>
+        </div>
+
+        <div class="rating-cards">
+          <a class="rc" href="https://m.place.naver.com/restaurant/2029685982/home" target="_blank" rel="noopener">
+            <span class="rc-main">
+              <span class="rc-brand"><span class="pin" aria-hidden="true"></span><span data-h="brand1">네이버 플레이스</span></span>
+              <span class="rc-score"><span class="rc-num">4.97</span>
+                <svg class="rc-star5" viewBox="0 0 100 20" aria-hidden="true">
+                  <g fill="url(#okStarGold)">
+                    <path d="M10 1.4l2.6 5.3 5.8.85-4.2 4.1 1 5.75L10 14.7l-5.2 2.7 1-5.75-4.2-4.1 5.8-.85z"/>
+                    <path transform="translate(20 0)" d="M10 1.4l2.6 5.3 5.8.85-4.2 4.1 1 5.75L10 14.7l-5.2 2.7 1-5.75-4.2-4.1 5.8-.85z"/>
+                    <path transform="translate(40 0)" d="M10 1.4l2.6 5.3 5.8.85-4.2 4.1 1 5.75L10 14.7l-5.2 2.7 1-5.75-4.2-4.1 5.8-.85z"/>
+                    <path transform="translate(60 0)" d="M10 1.4l2.6 5.3 5.8.85-4.2 4.1 1 5.75L10 14.7l-5.2 2.7 1-5.75-4.2-4.1 5.8-.85z"/>
+                    <path transform="translate(80 0)" d="M10 1.4l2.6 5.3 5.8.85-4.2 4.1 1 5.75L10 14.7l-5.2 2.7 1-5.75-4.2-4.1 5.8-.85z"/>
+                  </g>
+                </svg>
+              </span>
+              <span class="rc-meta" data-h="meta1">리뷰 994건 · 실제 화면 캡처</span>
+            </span>
+            <span class="rc-shot"><img src="./images/rating-naver.png" alt="네이버 플레이스 옥돌누룽지통닭 홍대연남점 화면 — 별점 4.97, 리뷰 994건 (2026년 12월 13일 캡처)" width="664" height="184" decoding="async"></span>
+          </a>
+
+          <a class="rc" href="https://www.google.com/maps?cid=4190936502020843" target="_blank" rel="noopener">
+            <span class="rc-main">
+              <span class="rc-brand"><span class="pin" aria-hidden="true"></span><span data-h="brand2">구글 지도</span></span>
+              <span class="rc-score"><span class="rc-num">5.0</span>
+                <svg class="rc-star5" viewBox="0 0 100 20" aria-hidden="true">
+                  <g fill="url(#okStarGold)">
+                    <path d="M10 1.4l2.6 5.3 5.8.85-4.2 4.1 1 5.75L10 14.7l-5.2 2.7 1-5.75-4.2-4.1 5.8-.85z"/>
+                    <path transform="translate(20 0)" d="M10 1.4l2.6 5.3 5.8.85-4.2 4.1 1 5.75L10 14.7l-5.2 2.7 1-5.75-4.2-4.1 5.8-.85z"/>
+                    <path transform="translate(40 0)" d="M10 1.4l2.6 5.3 5.8.85-4.2 4.1 1 5.75L10 14.7l-5.2 2.7 1-5.75-4.2-4.1 5.8-.85z"/>
+                    <path transform="translate(60 0)" d="M10 1.4l2.6 5.3 5.8.85-4.2 4.1 1 5.75L10 14.7l-5.2 2.7 1-5.75-4.2-4.1 5.8-.85z"/>
+                    <path transform="translate(80 0)" d="M10 1.4l2.6 5.3 5.8.85-4.2 4.1 1 5.75L10 14.7l-5.2 2.7 1-5.75-4.2-4.1 5.8-.85z"/>
+                  </g>
+                </svg>
+              </span>
+              <span class="rc-meta" data-h="meta2">리뷰 65건 · 실제 화면 캡처</span>
+            </span>
+            <span class="rc-shot"><img src="./images/rating-google.png" alt="구글 지도 옥돌 누룽지통닭 홍대연남점 화면 — 별점 5.0, 리뷰 65개 (2026년 12월 13일 캡처)" width="608" height="224" decoding="async"></span>
+          </a>
+
+          <a class="rc" href="https://s.baemin.com/Tl000y8Rqnvjd" target="_blank" rel="noopener">
+            <span class="rc-main">
+              <span class="rc-brand"><span class="pin" aria-hidden="true"></span><span data-h="brand3">배달의민족</span></span>
+              <span class="rc-meta" data-h="meta3">배달 주문 가능 · 매장 링크</span>
+            </span>
+            <span class="rc-app"><b data-h="app1">배달의민족 앱에서 확인</b><span data-h="app2">별점·리뷰는 배달의민족 앱 매장 화면에서 볼 수 있습니다.</span></span>
+          </a>
+        </div>
+
+        <p class="rating-note" data-h="note">평점·리뷰 수는 2026년 12월 13일 직접 확인한 값입니다. 리뷰가 쌓이면 수치는 조금씩 달라질 수 있습니다.</p>
       </div>
-      <p class="hero-note">네이버 리뷰 평점 4.97 · 리뷰 981건 (2026년 12월 10일 기준) · 최신 정보는 네이버 플레이스에서 확인</p>
+
+      <div class="hero-store">
+        <p class="hero-store-name">옥돌 누룽지통닭 홍대연남점
+          <span class="en">Okdol Nurungji Tongdak Hongdae-Yeonam<br>Oven-roasted Korean chicken on crispy nurungji</span>
+        </p>
+        <p class="hero-lead">
+          튀기지 않고, 250도 전기구이 오븐에서 90분.<br>
+          도자기팬에 눌러 담은 누룽지 위에서 찹쌀밥·누룽지·리조또 세 가지 식감을 함께 즐기는 연남동 구운 통닭.
+          <span class="en">Never fried — whole chicken roasted for 90 minutes at 250°C, served on a ceramic pan of scorched rice (nurungji).</span>
+        </p>
+        <ul class="chips">
+          <li>하루 30마리 한정</li>
+          <li>250℃ 전기구이 90분</li>
+          <li>24시간 숙성 생닭</li>
+          <li>8테이블</li>
+          <li>홍대입구역 3번 출구 도보 8분</li>
+        </ul>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=ko" target="_blank" rel="noopener">네이버 플레이스 예약하기 →</a>
+          <a class="btn btn-ghost" href="tel:+827040121670">전화 070-4012-1670</a>
+          <a class="btn btn-ghost" href="https://place.map.kakao.com/494773437" target="_blank" rel="noopener">길찾기</a>
+          <a class="btn btn-ghost" href="https://www.google.com/maps?cid=4190936502020843" target="_blank" rel="noopener">구글 지도</a>
+          <a class="btn btn-ghost" href="https://www.instagram.com/okdolchicken/" target="_blank" rel="noopener">인스타그램</a>
+        </div>
+        <p class="hero-note">네이버 플레이스 평점 4.97 · 리뷰 994건 / 구글 평점 5.0 · 리뷰 65건 (2026년 12월 13일 확인) · 최신 정보는 각 플랫폼에서 확인</p>
+      </div>
     </div>
   </section>
 
@@ -1664,6 +1876,11 @@ gtag('config', 'G-GLLRGKLNG4');
         <a href="#chinese-simplified" lang="zh-Hans">简体中文</a>
         <a href="#chinese-traditional" lang="zh-Hant">繁體中文</a>
       </nav>
+      <div class="rating-strip" lang="en">
+        <span class="rs-badge">★★★★★ 4.97 · 5.0</span>
+        <span class="rs-text">Naver Place 4.97 (994 reviews) · Google 5.0 (65 reviews) — 1,059 real reviews, checked 13 December 2026</span>
+      </div>
+
       <a class="lang-reserve" href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=en" target="_blank" rel="noopener">
         <span class="lr-kicker">Reserve a table</span>
         <span class="lr-title">Want to eat at Okdol? Click here to reserve on Naver Place →</span>
@@ -1748,6 +1965,11 @@ gtag('config', 'G-GLLRGKLNG4');
         <a href="#chinese-simplified" lang="zh-Hans">简体中文</a>
         <a href="#chinese-traditional" lang="zh-Hant">繁體中文</a>
       </nav>
+      <div class="rating-strip" lang="ja">
+        <span class="rs-badge">★★★★★ 4.97・5.0</span>
+        <span class="rs-text">Naver Place 4.97（レビュー994件）・Google 5.0（レビュー65件）— 実際のレビュー1,059件（2026年12月13日確認）</span>
+      </div>
+
       <a class="lang-reserve" href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=ja" target="_blank" rel="noopener">
         <span class="lr-kicker">Reserve a table</span>
         <span class="lr-title">옥돌をご予約の方はこちら → Naver Placeで今すぐ予約する</span>
@@ -1828,6 +2050,11 @@ gtag('config', 'G-GLLRGKLNG4');
         <a href="#chinese-simplified" aria-current="page">简体中文</a>
         <a href="#chinese-traditional" lang="zh-Hant">繁體中文</a>
       </nav>
+      <div class="rating-strip" lang="zh-Hans">
+        <span class="rs-badge">★★★★★ 4.97 · 5.0</span>
+        <span class="rs-text">Naver Place 4.97（994 条评论）· Google 5.0（65 条评论）— 真实评价 1,059 条（2026年12月13日查询）</span>
+      </div>
+
       <a class="lang-reserve" href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=zh" target="_blank" rel="noopener">
         <span class="lr-kicker">Reserve a table</span>
         <span class="lr-title">想预约？点击这里前往 Naver Place 立即预订 →</span>
@@ -1908,6 +2135,11 @@ gtag('config', 'G-GLLRGKLNG4');
         <a href="#chinese-simplified" lang="zh-Hans">简体中文</a>
         <a href="#chinese-traditional" aria-current="page">繁體中文</a>
       </nav>
+      <div class="rating-strip" lang="zh-Hant">
+        <span class="rs-badge">★★★★★ 4.97 · 5.0</span>
+        <span class="rs-text">Naver Place 4.97（994 則評論）· Google 5.0（65 則評論）— 真實評論 1,059 則（2026年12月13日查詢）</span>
+      </div>
+
       <a class="lang-reserve" href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=zh" target="_blank" rel="noopener">
         <span class="lr-kicker">Reserve a table</span>
         <span class="lr-title">想預約？點擊這裡前往 Naver Place 立即預訂 →</span>
@@ -2003,7 +2235,7 @@ gtag('config', 'G-GLLRGKLNG4');
         문의: <a href="tel:+827040121670" style="color:#e3cd94;text-decoration:none">070-4012-1670</a>
       </div>
     </div>
-    <small>© 2026 옥돌 누룽지통닭 홍대연남점. 매장 정보 최종 확인 2026년 12월 11일. 영업시간·메뉴·가격은 매장 사정에 따라 달라질 수 있으니 방문 전 네이버 플레이스에서 최신 정보를 확인해 주세요.</small>
+    <small>© 2026 옥돌 누룽지통닭 홍대연남점. 매장 정보 최종 확인 2026년 12월 13일. 영업시간·메뉴·가격은 매장 사정에 따라 달라질 수 있으니 방문 전 네이버 플레이스에서 최신 정보를 확인해 주세요.</small>
     <small>이 홈페이지는 방문 통계 분석을 위해 Google Analytics(GA4)를 사용합니다. 쿠키를 통해 익명 방문 정보(방문 페이지·유입 경로·예약/전화 버튼 클릭 수)만 수집하며, 이름·전화번호 등 개인을 식별하는 정보는 수집하지 않습니다.</small>
   </div>
 </footer>
@@ -2092,6 +2324,85 @@ gtag('config', 'G-GLLRGKLNG4');
       });
     }
   }, true);
+})();
+</script>
+<script>
+/* 상단 평점 히어로 다국어 (한국어·영어·일본어·중국어 간체·번체) */
+(function(){
+  var root = document.querySelector('.rating-hero');
+  if(!root) return;
+  var T = {
+    ko:{
+      kicker:'실제 평점 · REAL REVIEWS', title1:'평점 5점의 신화', title2:'치킨맛집 옥돌 누룽지통닭',
+      lead:'네이버 플레이스 <b>4.97</b> · 구글 <b>5.0</b> — 실제 리뷰 <b>1,059건</b>.<br>연남동에서 만나는, 만점에 가까운 구운 통닭.',
+      brand1:'네이버 플레이스', brand2:'구글 지도', brand3:'배달의민족',
+      meta1:'리뷰 994건 · 실제 화면 캡처', meta2:'리뷰 65건 · 실제 화면 캡처', meta3:'배달 주문 가능 · 매장 링크',
+      app1:'배달의민족 앱에서 확인', app2:'별점·리뷰는 배달의민족 앱 매장 화면에서 볼 수 있습니다.',
+      note:'평점·리뷰 수는 2026년 12월 13일 직접 확인한 값입니다. 리뷰가 쌓이면 수치는 조금씩 달라질 수 있습니다.'
+    },
+    en:{
+      kicker:'REAL REVIEWS · 5-STAR RATED', title1:'The 5-Star Legend', title2:'Okdol Nurungji Tongdak — Korean Roast Chicken',
+      lead:'Naver Place <b>4.97</b> · Google <b>5.0</b> — <b>1,059</b> real reviews.<br>Oven-roasted Korean chicken in Yeonnam-dong, Seoul.',
+      brand1:'Naver Place', brand2:'Google Maps', brand3:'Baemin',
+      meta1:'994 reviews · real screenshot', meta2:'65 reviews · real screenshot', meta3:'Delivery · store link',
+      app1:'Rating shown in the Baemin app', app2:'The star rating and reviews appear on our store page inside the Baemin app.',
+      note:'Ratings checked on 13 December 2026. The numbers change as new reviews arrive.'
+    },
+    ja:{
+      kicker:'実際の評価 · REAL REVIEWS', title1:'5つ星の伝説', title2:'チキン専門店 オクトル・ヌルンジタク',
+      lead:'Naver Place <b>4.97</b>・Google <b>5.0</b> — 実際のレビュー<b>1,059件</b>。<br>延南洞で味わう、満点に近い焼きチキン。',
+      brand1:'Naver Place', brand2:'Google マップ', brand3:'Baemin',
+      meta1:'レビュー994件・実際の画面キャプチャ', meta2:'レビュー65件・実際の画面キャプチャ', meta3:'配達可・店舗リンク',
+      app1:'Baeminアプリでご確認ください', app2:'星評価とレビューはBaeminアプリの店舗画面で見られます。',
+      note:'評価は2026年12月13日時点で確認した値です。レビューが増えると数値は変わります。'
+    },
+    'zh-CN':{
+      kicker:'真实评价 · REAL REVIEWS', title1:'五星神话', title2:'炸鸡名店 옥돌 누룽지통닭 弘大延南店',
+      lead:'Naver Place <b>4.97</b> · Google <b>5.0</b> — 真实评价 <b>1,059</b> 条。<br>在延南洞品尝近乎满分的烤鸡。',
+      brand1:'Naver Place', brand2:'Google 地图', brand3:'Baemin',
+      meta1:'994 条评论 · 实际页面截图', meta2:'65 条评论 · 实际页面截图', meta3:'可配送 · 门店链接',
+      app1:'请在 Baemin App 中查看', app2:'星级与评论显示在 Baemin App 的门店页面。',
+      note:'评分为 2026 年 12 月 13 日实际查询结果，评论增加后数字会变化。'
+    },
+    'zh-TW':{
+      kicker:'真實評價 · REAL REVIEWS', title1:'五星神話', title2:'炸雞名店 옥돌 누룽지통닭 弘大延南店',
+      lead:'Naver Place <b>4.97</b> · Google <b>5.0</b> — 真實評論 <b>1,059</b> 則。<br>在延南洞品嚐近乎滿分的烤雞。',
+      brand1:'Naver Place', brand2:'Google 地圖', brand3:'Baemin',
+      meta1:'994 則評論 · 實際頁面截圖', meta2:'65 則評論 · 實際頁面截圖', meta3:'可外送 · 門店連結',
+      app1:'請在 Baemin App 中查看', app2:'星級與評論顯示在 Baemin App 的門店頁面。',
+      note:'評分為 2026 年 12 月 13 日實際查詢結果，評論增加後數字會變化。'
+    }
+  };
+  var btns = [].slice.call(root.querySelectorAll('[data-hero-lang]'));
+  var fields = [].slice.call(root.querySelectorAll('[data-h]'));
+  function apply(code){
+    var t = T[code] || T.ko;
+    fields.forEach(function(el){
+      var k = el.getAttribute('data-h');
+      if(t[k] == null) return;
+      if(k === 'lead'){ el.innerHTML = t[k]; } else { el.textContent = t[k]; }
+    });
+    btns.forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-hero-lang') === code ? 'true' : 'false');
+    });
+    try{ localStorage.setItem('okdolHeroLang', code); }catch(e){}
+    var rb = document.querySelector('[data-lang-btn="' + code + '"]');
+    if(rb && !rb.classList.contains('is-active')){ rb.click(); }
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){ apply(b.getAttribute('data-hero-lang')); });
+  });
+  var saved = null;
+  try{ saved = localStorage.getItem('okdolHeroLang'); }catch(e){}
+  var code = T[saved] ? saved : null;
+  if(!code){
+    var nav = (((navigator.languages && navigator.languages[0]) || navigator.language || 'ko') + '').toLowerCase();
+    code = 'ko';
+    if(nav.indexOf('zh') === 0){ code = /(tw|hk|mo|hant)/.test(nav) ? 'zh-TW' : 'zh-CN'; }
+    else if(nav.indexOf('ja') === 0){ code = 'ja'; }
+    else if(nav.indexOf('ko') !== 0){ code = 'en'; }
+  }
+  apply(code);
 })();
 </script>
 </body>
