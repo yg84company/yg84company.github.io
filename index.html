@@ -2075,7 +2075,10 @@ gtag('config', 'G-GLLRGKLNG4');
   var KO={};
   nodes.forEach(function(el){
     var k=el.getAttribute('data-i18n');
-    if(KO[k]==null) KO[k]=el.innerHTML;
+    if(KO[k]==null){
+      var h=el.innerHTML;
+      KO[k]=(h==null)?el.textContent:h;
+    }
   });
   DATA.ko=DATA.ko||KO;
   var cur=new Array(nodes.length);
@@ -2096,10 +2099,16 @@ gtag('config', 'G-GLLRGKLNG4');
   function apply(code){
     if(SUP.indexOf(code)<0) code='ko';
     var d=DATA[code]||{};
+    var SVGNS='http://www.w3.org/2000/svg';
     for(var i=0;i<nodes.length;i++){
       var el=nodes[i], k=el.getAttribute('data-i18n');
       var v=(d[k]!=null)?d[k]:KO[k];
-      if(v!=null && cur[i]!==v){ el.innerHTML=v; cur[i]=v; }
+      if(v==null || cur[i]===v) continue;
+      try{
+        if(el.namespaceURI===SVGNS && v.indexOf('<')<0){ el.textContent=v; }
+        else{ el.innerHTML=v; }
+      }catch(e){ try{ el.textContent=v.replace(/<[^>]*>/g,''); }catch(e2){} }
+      cur[i]=v;
     }
     var htmlLang = code==='zh-CN' ? 'zh-Hans' : (code==='zh-TW' ? 'zh-Hant' : code);
     document.documentElement.setAttribute('lang', htmlLang);
