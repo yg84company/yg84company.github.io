@@ -304,7 +304,10 @@ gtag('config', 'G-GLLRGKLNG4');
     background:transparent;
     border-bottom:1px solid var(--line-dark);
   }
+  /* 상단 바는 언어별 메뉴 이름이 길어도 한 줄에 놓이도록 조금 넓게 씁니다. */
+  .site-top .wrap{max-width:1240px}
   .header-inner{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;justify-content:space-between;min-height:64px}
+  .header-actions{margin-left:auto;flex:0 0 auto}
   .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--gold-soft)}
   .brand img{width:34px;height:34px;border-radius:9px}
   .brand span{font-weight:700;letter-spacing:.02em;font-size:15px;line-height:1.25}
@@ -1155,7 +1158,7 @@ gtag('config', 'G-GLLRGKLNG4');
         </p>
         <p class="hero-lead" data-i18n="hero.lead2">
           튀기지 않고, 250도 전기구이 오븐에서 90분.<br>
-          도자기팬에 눌러 담은 누룽지 위에서 찹쌀밥·누룽지·리조도 세 가지 식감을 함께 즐기는 연남동 구운 통닭.
+          도자기팬에 눌러 담은 누룽지 위에서 찹쌀밥·누룽지·리조또 세 가지 식감을 함께 즐기는 연남동 구운 통닭.
           <span class="en">Never fried — whole chicken roasted for 90 minutes at 250°C, served on a ceramic pan of scorched rice (nurungji).</span>
         </p>
         <ul class="chips">
@@ -1510,7 +1513,7 @@ gtag('config', 'G-GLLRGKLNG4');
               </tr>
               <tr>
                 <td class="thumb"><img src="./images/menu/buldak-cheese.jpg" alt="핵치즈불닭 누룽지통닭 — 매운 불닭 소스와 피자치즈" width="335" height="225" loading="lazy" decoding="async"></td>
-                <td class="dish" data-i18n="menu.m9.n">핵치즈불닭 누룽지통닭<span class="en">Fiery Buldak Cheese Chicken</span></td>
+                <td class="dish" data-i18n="menu.m9.n">핵치즈불닭 누룽지통닭<span class="badge spicy">매운맛</span><span class="en">Fiery Buldak Cheese Chicken</span></td>
                 <td class="desc" data-i18n="menu.m9.d">화끈한 불닭 소스에 고소한 피자치즈의 조화<span class="en">Intensely spicy Korean fire-chicken with cheese</span></td>
                 <td class="price">28,000</td>
               </tr>
@@ -1522,7 +1525,7 @@ gtag('config', 'G-GLLRGKLNG4');
               </tr>
               <tr>
                 <td class="thumb"><img src="./images/menu/spicy-glazed.jpg" alt="매콤양념 누룽지통닭 — 매콤한 양념 소스와 땅콩 청크" width="335" height="225" loading="lazy" decoding="async"></td>
-                <td class="dish" data-i18n="menu.m11.n">매콤양념 누룽지통닭<span class="en">Spicy Korean Glazed Chicken</span></td>
+                <td class="dish" data-i18n="menu.m11.n">매콤양념 누룽지통닭<span class="badge spicy">매운맛</span><span class="en">Spicy Korean Glazed Chicken</span></td>
                 <td class="desc" data-i18n="menu.m11.d">칼칼한 매콤 양념 소스와 바삭한 땅콩 청크<span class="en">Bold &amp; spicy yangnyeom glaze with roasted peanuts</span></td>
                 <td class="price">25,000</td>
               </tr>
