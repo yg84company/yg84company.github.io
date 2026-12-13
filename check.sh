@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 python3 - <<'PY'
-import json, pathlib, re, sys
+import glob, json, pathlib, re, sys
 from html.parser import HTMLParser
 
 root = pathlib.Path('.')
@@ -118,18 +118,49 @@ for old in ['https://www.baemin.com/', 'https://www.coupangeats.com/']:
     if old in html:
         errors.append(f'임시 플랫폼 홈 URL 잔존: {old}')
 
-# 10) 언어별 네이버 예약 직링크·예약 안내 2줄
+# 10) 다국어 통합 전환 구조
 if 'place.naver.com/restaurant/2029685982/booking' in html:
     errors.append('구 예약 링크(place.naver.com/.../booking) 잔존')
-if 'lang=zh-CN' in html:
-    errors.append('lang=zh-CN 사용(네이버에서 영어로 폴백됨): lang=zh 로 바꿔야 함')
-for lang, minimum in (('ko', 6), ('en', 4), ('ja', 4), ('zh', 6)):
+if re.search(r'items/7376415[^"\']*lang=zh-CN', html):
+    errors.append('예약 직링크에 lang=zh-CN 사용(네이버에서 영어로 폴백됨): lang=zh 로 바꿔야 함')
+# 예약 버튼은 data-book 으로 표시해 두고, 현재 언어에 맞는 lang= 링크로 JS가 바꿉니다.
+nbook = html.count('data-book')
+if nbook < 8:
+    errors.append(f'예약 버튼 data-book {nbook}개(최소 8개 필요)')
+else:
+    oks.append(f'예약 버튼 data-book {nbook}개')
+for lang in ('ko', 'en', 'ja', 'zh'):
     n = html.count('items/7376415?area=ple&amp;theme=place&amp;lang=' + lang)
     n += html.count('items/7376415?area=ple&theme=place&lang=' + lang)
-    if n < minimum:
-        errors.append(f'예약 직링크 lang={lang} {n}회(최소 {minimum}회 필요)')
+    if n < 1:
+        errors.append(f'예약 직링크 lang={lang} 없음')
     else:
-        oks.append(f'예약 직링크 lang={lang} {n}회 반영')
+        oks.append(f'예약 직링크 lang={lang} {n}회')
+missing_panes = [p for p in ('ko', 'en', 'ja', 'zh-CN', 'zh-TW') if f'data-pane="{p}"' not in html]
+if missing_panes:
+    errors.append('예약 안내 패널 누락: ' + ', '.join(missing_panes))
+else:
+    oks.append('예약 안내 5개 언어 패널 확인')
+# 언어 사전(lang/*.js)이 본문의 모든 data-i18n 키를 갖고 있는지
+keys = []
+for m in re.finditer(r'data-i18n="([^"]+)"', html):
+    if m.group(1) not in keys:
+        keys.append(m.group(1))
+for path in sorted(glob.glob('lang/*.js')):
+    src = pathlib.Path(path).read_text(encoding='utf-8')
+    body = src[src.rindex('= {') + 2:].rstrip()
+    if body.endswith(';'):
+        body = body[:-1]
+    try:
+        data = json.loads(body)
+    except Exception as e:
+        errors.append(f'{path} 구문 오류: {e}')
+        continue
+    missing = [k for k in keys if k not in data]
+    if missing:
+        errors.append(f'{path} 번역 누락 {len(missing)}개: {missing[:5]}')
+    else:
+        oks.append(f'{path} 키 {len(keys)}개 번역 완료')
 pol = {'5명 이상': 2, '예약 없이': 1, 'Walk-ins are always welcome': 1,
        'ウォークイン歓迎': 1, '欢迎Walk-in': 1, '歡迎Walk-in': 1}
 for phrase, minimum in pol.items():

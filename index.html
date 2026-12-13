@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -16,6 +16,12 @@ gtag('config', 'G-GLLRGKLNG4');
 <title>옥돌 누룽지통닭 홍대연남점 | 연남동 구운 통닭·누룽지치킨 맛집 (Okdol Nurungji Tongdak Hongdae-Yeonam)</title>
 <meta name="description" content="서울 연남동 홍대입구역 3번 출구 도보 8분, 옥돌 누룽지통닭 홍대연남점. 당일 도축 국내산 생닭을 24시간 숙성해 250도 전기구이 오븐에서 90분간 구워 도자기팬 누룽지 위에 내는 구운 통닭 전문점입니다. 누룽지통닭 11종 23,000~29,000원, 하루 30마리 한정. 화~일 17:00~24:00, 월요일 휴무, 070-4012-1670. Okdol Nurungji Tongdak Hongdae-Yeonam serves oven-roasted (never fried) whole chicken on crispy nurungji in Yeonnam-dong, Seoul — 8 minutes on foot from Hongik Univ. Station Exit 3.">
 <link rel="canonical" href="https://okdolchicken.mooo.com/">
+<link rel="alternate" hreflang="ko" href="https://okdolchicken.mooo.com/">
+<link rel="alternate" hreflang="en" href="https://okdolchicken.mooo.com/?lang=en">
+<link rel="alternate" hreflang="ja" href="https://okdolchicken.mooo.com/?lang=ja">
+<link rel="alternate" hreflang="zh-Hans" href="https://okdolchicken.mooo.com/?lang=zh-CN">
+<link rel="alternate" hreflang="zh-Hant" href="https://okdolchicken.mooo.com/?lang=zh-TW">
+<link rel="alternate" hreflang="x-default" href="https://okdolchicken.mooo.com/">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <meta name="naver-site-verification" content="4fa9d562aec7d3f44b4dd076759007e2da54725a" />
 <meta name="author" content="옥돌 누룽지통닭 홍대연남점">
@@ -288,11 +294,15 @@ gtag('config', 'G-GLLRGKLNG4');
   .skip:focus{left:12px;top:12px}
 
   /* header */
-  .site-header{
+  .site-top{
     position:sticky;top:0;z-index:50;
-    background:rgba(17,16,16,.94);
+    background:rgba(17,16,16,.96);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)
+  }
+  .site-header{
+    position:relative;z-index:1;
+    background:transparent;
     border-bottom:1px solid var(--line-dark);
-    backdrop-filter:blur(8px);
   }
   .header-inner{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;justify-content:space-between;min-height:64px}
   .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--gold-soft)}
@@ -634,15 +644,27 @@ gtag('config', 'G-GLLRGKLNG4');
     .english dd{padding-top:4px}
   }
 
-  /* language guides */
+  /* 언어 전환 바 — 페이지 전체 언어를 바꾸는 단일 컨트롤 */
   .lang-strip{background:#0c0b0b;border-bottom:1px solid var(--line-dark)}
-  .lang-strip-inner{display:flex;align-items:center;gap:9px;padding:9px 22px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+  .lang-strip-inner{display:flex;align-items:center;gap:10px;padding:8px 22px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
   .lang-strip-inner::-webkit-scrollbar{display:none}
-  .lang-strip-label{flex:0 0 auto;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(227,205,148,.62)}
-  .lang-strip a{flex:0 0 auto;font-size:12.5px;color:#e8e2d6;text-decoration:none;white-space:nowrap;padding:3px 11px;border:1px solid rgba(246,241,230,.22);border-radius:999px;line-height:1.55}
-  .lang-strip a:hover,.lang-strip a:focus-visible{border-color:var(--gold);color:#fff;background:rgba(200,164,77,.14)}
-  .lang-strip a[aria-current="page"]{background:var(--gold);border-color:var(--gold);color:#171410;font-weight:700}
-  .lang-strip a[aria-current="page"]:hover,.lang-strip a[aria-current="page"]:focus-visible{background:var(--gold-soft);border-color:var(--gold-soft);color:#171410}
+  .lang-strip-label{flex:0 0 auto;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:rgba(227,205,148,.62)}
+  .lang-btns{display:flex;align-items:center;gap:7px;margin:0}
+  .lang-strip button{
+    flex:0 0 auto;appearance:none;cursor:pointer;font-family:inherit;font-size:12.5px;font-weight:600;line-height:1.55;
+    color:#e8e2d6;white-space:nowrap;padding:3px 12px;border:1px solid rgba(246,241,230,.22);border-radius:999px;background:transparent;transition:.16s
+  }
+  .lang-strip button:hover,.lang-strip button:focus-visible{border-color:var(--gold);color:#fff;background:rgba(200,164,77,.14)}
+  .lang-strip button[aria-pressed="true"]{background:linear-gradient(180deg,#f0dda6,#c8a44d);border-color:#e8cd8e;color:#171410;font-weight:800}
+  .lang-strip button[aria-pressed="true"]:hover,.lang-strip button[aria-pressed="true"]:focus-visible{background:linear-gradient(180deg,#f7e8bd,#d3b25c);border-color:#f0dda6;color:#171410}
+
+  /* 번역된 언어에서는 한국어 페이지의 영문 보조 문구(.en)를 숨깁니다. */
+  html:not([lang="ko"]) .en{display:none!important}
+  html[lang="ja"],html[lang="zh-Hans"],html[lang="zh-Hant"]{word-break:normal;line-break:strict}
+  html[lang="ja"] body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP","Apple SD Gothic Neo",Pretendard,system-ui,"Segoe UI",Roboto,sans-serif}
+  html[lang="zh-Hans"] body{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei","Apple SD Gothic Neo",Pretendard,system-ui,"Segoe UI",Roboto,sans-serif}
+  html[lang="zh-Hant"] body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Apple SD Gothic Neo",Pretendard,system-ui,"Segoe UI",Roboto,sans-serif}
+  section[id],[id="top"]{scroll-margin-top:calc(var(--sticky-h, 96px) + 8px)}
   .lang-switch{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px}
   .lang-switch a{font-size:13.5px;font-weight:650;padding:7px 15px;border-radius:999px;border:1px solid rgba(200,164,77,.45);color:var(--gold-soft);text-decoration:none;line-height:1.55}
   .lang-switch a:hover,.lang-switch a:focus-visible{border-color:var(--gold);color:#fff;background:rgba(200,164,77,.14)}
@@ -668,9 +690,9 @@ gtag('config', 'G-GLLRGKLNG4');
     font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP","PingFang SC","PingFang TC","Microsoft YaHei","Microsoft JhengHei",system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif
   }
   @media (max-width:560px){
-    .lang-strip-inner{gap:6px;padding:8px 12px;justify-content:space-between}
+    .lang-strip-inner{gap:6px;padding:8px 12px;justify-content:flex-start}
     .lang-strip-label{display:none}
-    .lang-strip a{font-size:11.8px;padding:3px 8px}
+    .lang-strip button{font-size:11.8px;padding:3px 8px}
     .lang-switch{gap:6px;margin-bottom:22px}
     .lang-switch a{font-size:12px;padding:6px 10px}
     .lang-menu{grid-template-columns:1fr;gap:0}
@@ -678,8 +700,9 @@ gtag('config', 'G-GLLRGKLNG4');
     .lang-menu li img{width:72px}
   }
   @media (max-width:400px){
-    .lang-strip-inner{gap:4px;padding:8px 10px}
-    .lang-strip a{font-size:11.2px;padding:3px 6px;letter-spacing:-.01em}
+    .lang-strip-inner{gap:5px;padding:7px 10px}
+    .lang-btns{gap:4px}
+    .lang-strip button{font-size:11.2px;padding:3px 6px;letter-spacing:-.01em}
     .lang-switch{gap:5px}
     .lang-switch a{font-size:11.6px;padding:6px 8px}
   }
@@ -740,14 +763,6 @@ gtag('config', 'G-GLLRGKLNG4');
   }
   .reserve-live .dot{width:8px;height:8px;border-radius:50%;background:#b3342b;animation:reserveDot 1.9s ease-out infinite}
   @keyframes reserveDot{0%{box-shadow:0 0 0 0 rgba(179,52,43,.75)}70%{box-shadow:0 0 0 8px rgba(179,52,43,0)}100%{box-shadow:0 0 0 0 rgba(179,52,43,0)}}
-  .reserve-langs{display:flex;flex-wrap:wrap;gap:6px}
-  .reserve-lang{
-    appearance:none;cursor:pointer;font:inherit;font-size:12px;font-weight:700;line-height:1.4;letter-spacing:.02em;
-    color:rgba(239,233,221,.78);background:rgba(255,255,255,.05);border:1px solid rgba(200,164,77,.35);
-    border-radius:999px;padding:5px 11px;transition:.16s
-  }
-  .reserve-lang:hover{color:#fff;border-color:var(--gold);background:rgba(200,164,77,.18)}
-  .reserve-lang.is-active{background:linear-gradient(100deg,#efdcab,#c8a44d);border-color:var(--gold-soft);color:#171410}
 
   .reserve-pane{display:block}
   .reserve-pane[hidden]{display:none}
@@ -854,7 +869,6 @@ gtag('config', 'G-GLLRGKLNG4');
     .reserve-grid{grid-template-columns:1fr;gap:16px}
     .reserve-action{grid-template-columns:1fr}
     .reserve-facts{grid-template-columns:1fr 1fr;gap:8px 14px}
-    .reserve-lang{font-size:11.3px;padding:5px 9px}
   }
   @media (max-width:560px){
     .reserve-card{border-radius:20px}
@@ -932,13 +946,6 @@ gtag('config', 'G-GLLRGKLNG4');
   @keyframes starTwinkle{0%,100%{opacity:.85;transform:translateY(0)}50%{opacity:1;transform:translateY(-2px)}}
   .rating-lead{margin:14px auto 0;max-width:40em;font-size:clamp(.95rem,1.9vw,1.06rem);line-height:1.62;color:rgba(248,242,228,.88)}
   .rating-lead b{color:#ffe9b0;font-weight:700}
-  .hero-langs{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:16px 0 0}
-  .hero-langs button{
-    font-family:inherit;font-size:12.3px;line-height:1.5;cursor:pointer;padding:6px 13px;border-radius:999px;
-    color:#e6d3a2;border:1px solid rgba(200,164,77,.5);background:rgba(20,17,13,.55);transition:.16s
-  }
-  .hero-langs button:hover{border-color:var(--gold);color:#fff}
-  .hero-langs button[aria-pressed="true"]{background:linear-gradient(180deg,#f0dda6,#c8a44d);border-color:#e8cd8e;color:#1a1510;font-weight:800}
   .rating-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:920px;margin:clamp(16px,2.6vw,24px) auto 0}
   .rc{
     display:flex;flex-direction:column;gap:6px;text-align:left;text-decoration:none;color:#f8f2e4;
@@ -992,8 +999,6 @@ gtag('config', 'G-GLLRGKLNG4');
   @media (max-width:430px){
     .rating-kicker{font-size:10.2px;letter-spacing:.14em}
     .rating-kicker::before,.rating-kicker::after{width:16px}
-    .hero-langs{gap:5px}
-    .hero-langs button{font-size:11.1px;padding:5px 8px}
     .rating-strip{font-size:12.2px;padding:10px 12px}
   }
   @media (prefers-reduced-motion:reduce){
@@ -1003,8 +1008,9 @@ gtag('config', 'G-GLLRGKLNG4');
 </style>
 </head>
 <body>
-<a class="skip" href="#main">본문으로 바로가기</a>
+<a class="skip" href="#main" data-i18n="skip">본문으로 바로가기</a>
 
+<div class="site-top">
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="#top" aria-label="옥돌 누룽지통닭 홍대연남점 홈">
@@ -1012,29 +1018,31 @@ gtag('config', 'G-GLLRGKLNG4');
       <span>옥돌 누룽지통닭<small>Hongdae · Yeonnam</small></span>
     </a>
     <nav class="nav" aria-label="주요 메뉴">
-      <a href="#reserve" class="nav-book">예약</a>
-      <a href="#about">매장 이야기</a>
-      <a href="#menu">메뉴·가격</a>
-      <a href="#guide">이용 안내</a>
-      <a href="#visit">오시는 길</a>
-      <a href="#faq">자주 묻는 질문</a>
-      <a href="#franchise">프랜차이즈·전수창업</a>
-      <a href="#english">외국어 안내</a>
+      <a href="#reserve" class="nav-book" data-i18n="nav.reserve">예약</a>
+      <a href="#about" data-i18n="nav.about">매장 이야기</a>
+      <a href="#menu" data-i18n="nav.menu">메뉴·가격</a>
+      <a href="#guide" data-i18n="nav.guide">이용 안내</a>
+      <a href="#visit" data-i18n="nav.visit">오시는 길</a>
+      <a href="#faq" data-i18n="nav.faq">자주 묻는 질문</a>
+      <a href="#franchise" data-i18n="nav.franchise">프랜차이즈·전수창업</a>
     </nav>
     <div class="header-actions">
-      <a class="header-book" href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=ko" target="_blank" rel="noopener">네이버 예약</a>
+      <a class="header-book" href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=ko" target="_blank" rel="noopener" data-book data-i18n="nav.book">네이버 예약</a>
     </div>
   </div>
 </header>
 <div class="lang-strip">
   <div class="wrap lang-strip-inner">
     <span class="lang-strip-label">Language</span>
-    <a href="#top" lang="ko" aria-current="page">한국어</a>
-    <a href="#english" lang="en">English</a>
-    <a href="#japanese" lang="ja">日本語</a>
-    <a href="#chinese-simplified" lang="zh-Hans">简体中文</a>
-    <a href="#chinese-traditional" lang="zh-Hant">繁體中文</a>
+    <div class="lang-btns" role="group" aria-label="페이지 언어 선택 · Choose language">
+      <button type="button" data-set-lang="ko" aria-pressed="true" lang="ko">한국어</button>
+      <button type="button" data-set-lang="en" aria-pressed="false" lang="en">English</button>
+      <button type="button" data-set-lang="ja" aria-pressed="false" lang="ja">日本語</button>
+      <button type="button" data-set-lang="zh-CN" aria-pressed="false" lang="zh-Hans">简体中文</button>
+      <button type="button" data-set-lang="zh-TW" aria-pressed="false" lang="zh-Hant">繁體中文</button>
+    </div>
   </div>
+</div>
 </div>
 
 <main id="main">
@@ -1076,9 +1084,9 @@ gtag('config', 'G-GLLRGKLNG4');
           </svg>
         </div>
 
-        <p class="rating-kicker"><span data-h="kicker">실제 평점 · REAL REVIEWS</span></p>
+        <p class="rating-kicker"><span data-i18n="hero.kicker">실제 평점 · REAL REVIEWS</span></p>
 
-        <h1 id="hero-title"><span data-h="title1">평점 5점의 신화</span><span class="t2" data-h="title2">치킨맛집 옥돌 누룽지통닭</span></h1>
+        <h1 id="hero-title"><span data-i18n="hero.title1">평점 5점의 신화</span><span class="t2" data-i18n="hero.title2">치킨맛집 옥돌 누룽지통닭</span></h1>
 
         <ul class="rating-stars" role="img" aria-label="별 다섯 개">
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.9l3.08 6.24 6.9 1-4.99 4.86 1.18 6.87L12 17.63l-6.17 3.24 1.18-6.87-4.99-4.86 6.9-1z" fill="url(#okStarGold)"/></svg></li>
@@ -1088,20 +1096,12 @@ gtag('config', 'G-GLLRGKLNG4');
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.9l3.08 6.24 6.9 1-4.99 4.86 1.18 6.87L12 17.63l-6.17 3.24 1.18-6.87-4.99-4.86 6.9-1z" fill="url(#okStarGold)"/></svg></li>
         </ul>
 
-        <p class="rating-lead" data-h="lead">네이버 플레이스 <b>4.97</b> · 구글 <b>5.0</b> — 실제 리뷰 <b>1,059건</b>.<br>연남동에서 만나는, 만점에 가까운 구운 통닭.</p>
-
-        <div class="hero-langs" role="group" aria-label="평점 배너 언어 · Language">
-          <button type="button" data-hero-lang="ko" aria-pressed="true">한국어</button>
-          <button type="button" data-hero-lang="en" aria-pressed="false">English</button>
-          <button type="button" data-hero-lang="ja" aria-pressed="false" lang="ja">日本語</button>
-          <button type="button" data-hero-lang="zh-CN" aria-pressed="false" lang="zh-Hans">简体中文</button>
-          <button type="button" data-hero-lang="zh-TW" aria-pressed="false" lang="zh-Hant">繁體中文</button>
-        </div>
+        <p class="rating-lead" data-i18n="hero.lead">네이버 플레이스 <b>4.97</b> · 구글 <b>5.0</b> — 실제 리뷰 <b>1,059건</b>.<br>연남동에서 만나는, 만점에 가까운 구운 통닭.</p>
 
         <div class="rating-cards">
           <a class="rc" href="https://m.place.naver.com/restaurant/2029685982/home" target="_blank" rel="noopener">
             <span class="rc-main">
-              <span class="rc-brand"><span class="pin" aria-hidden="true"></span><span data-h="brand1">네이버 플레이스</span></span>
+              <span class="rc-brand"><span class="pin" aria-hidden="true"></span><span data-i18n="hero.brand1">네이버 플레이스</span></span>
               <span class="rc-score"><span class="rc-num">4.97</span>
                 <svg class="rc-star5" viewBox="0 0 100 20" aria-hidden="true">
                   <g fill="url(#okStarGold)">
@@ -1113,14 +1113,14 @@ gtag('config', 'G-GLLRGKLNG4');
                   </g>
                 </svg>
               </span>
-              <span class="rc-meta" data-h="meta1">리뷰 994건 · 실제 화면 캡처</span>
+              <span class="rc-meta" data-i18n="hero.meta1">리뷰 994건 · 실제 화면 캡처</span>
             </span>
             <span class="rc-shot"><img src="./images/rating-naver.png" alt="네이버 플레이스 옥돌누룽지통닭 홍대연남점 화면 — 별점 4.97, 리뷰 994건 (2026년 12월 13일 캡처)" width="664" height="184" decoding="async"></span>
           </a>
 
           <a class="rc" href="https://www.google.com/maps?cid=4190936502020843" target="_blank" rel="noopener">
             <span class="rc-main">
-              <span class="rc-brand"><span class="pin" aria-hidden="true"></span><span data-h="brand2">구글 지도</span></span>
+              <span class="rc-brand"><span class="pin" aria-hidden="true"></span><span data-i18n="hero.brand2">구글 지도</span></span>
               <span class="rc-score"><span class="rc-num">5.0</span>
                 <svg class="rc-star5" viewBox="0 0 100 20" aria-hidden="true">
                   <g fill="url(#okStarGold)">
@@ -1132,47 +1132,47 @@ gtag('config', 'G-GLLRGKLNG4');
                   </g>
                 </svg>
               </span>
-              <span class="rc-meta" data-h="meta2">리뷰 65건 · 실제 화면 캡처</span>
+              <span class="rc-meta" data-i18n="hero.meta2">리뷰 65건 · 실제 화면 캡처</span>
             </span>
             <span class="rc-shot"><img src="./images/rating-google.png" alt="구글 지도 옥돌 누룽지통닭 홍대연남점 화면 — 별점 5.0, 리뷰 65개 (2026년 12월 13일 캡처)" width="608" height="224" decoding="async"></span>
           </a>
 
           <a class="rc" href="https://s.baemin.com/Tl000y8Rqnvjd" target="_blank" rel="noopener">
             <span class="rc-main">
-              <span class="rc-brand"><span class="pin" aria-hidden="true"></span><span data-h="brand3">배달의민족</span></span>
-              <span class="rc-meta" data-h="meta3">배달 주문 가능 · 매장 링크</span>
+              <span class="rc-brand"><span class="pin" aria-hidden="true"></span><span data-i18n="hero.brand3">배달의민족</span></span>
+              <span class="rc-meta" data-i18n="hero.meta3">배달 주문 가능 · 매장 링크</span>
             </span>
-            <span class="rc-app"><b data-h="app1">배달의민족 앱에서 확인</b><span data-h="app2">별점·리뷰는 배달의민족 앱 매장 화면에서 볼 수 있습니다.</span></span>
+            <span class="rc-app"><b data-i18n="hero.app1">배달의민족 앱에서 확인</b><span data-i18n="hero.app2">별점·리뷰는 배달의민족 앱 매장 화면에서 볼 수 있습니다.</span></span>
           </a>
         </div>
 
-        <p class="rating-note" data-h="note">평점·리뷰 수는 2026년 12월 13일 직접 확인한 값입니다. 리뷰가 쌓이면 수치는 조금씩 달라질 수 있습니다.</p>
+        <p class="rating-note" data-i18n="hero.note">평점·리뷰 수는 2026년 12월 13일 직접 확인한 값입니다. 리뷰가 쌓이면 수치는 조금씩 달라질 수 있습니다.</p>
       </div>
 
       <div class="hero-store">
-        <p class="hero-store-name">옥돌 누룽지통닭 홍대연남점
+        <p class="hero-store-name" data-i18n="hero.store">옥돌 누룽지통닭 홍대연남점
           <span class="en">Okdol Nurungji Tongdak Hongdae-Yeonam<br>Oven-roasted Korean chicken on crispy nurungji</span>
         </p>
-        <p class="hero-lead">
+        <p class="hero-lead" data-i18n="hero.lead2">
           튀기지 않고, 250도 전기구이 오븐에서 90분.<br>
-          도자기팬에 눌러 담은 누룽지 위에서 찹쌀밥·누룽지·리조또 세 가지 식감을 함께 즐기는 연남동 구운 통닭.
+          도자기팬에 눌러 담은 누룽지 위에서 찹쌀밥·누룽지·리조도 세 가지 식감을 함께 즐기는 연남동 구운 통닭.
           <span class="en">Never fried — whole chicken roasted for 90 minutes at 250°C, served on a ceramic pan of scorched rice (nurungji).</span>
         </p>
         <ul class="chips">
-          <li>하루 30마리 한정</li>
-          <li>250℃ 전기구이 90분</li>
-          <li>24시간 숙성 생닭</li>
-          <li>8테이블</li>
-          <li>홍대입구역 3번 출구 도보 8분</li>
+          <li data-i18n="hero.chip1">하루 30마리 한정</li>
+          <li data-i18n="hero.chip2">250℃ 전기구이 90분</li>
+          <li data-i18n="hero.chip3">24시간 숙성 생닭</li>
+          <li data-i18n="hero.chip4">8테이블</li>
+          <li data-i18n="hero.chip5">홍대입구역 3번 출구 도보 8분</li>
         </ul>
         <div class="cta-row">
-          <a class="btn btn-primary" href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=ko" target="_blank" rel="noopener">네이버 플레이스 예약하기 →</a>
-          <a class="btn btn-ghost" href="tel:+827040121670">전화 070-4012-1670</a>
-          <a class="btn btn-ghost" href="https://place.map.kakao.com/494773437" target="_blank" rel="noopener">길찾기</a>
-          <a class="btn btn-ghost" href="https://www.google.com/maps?cid=4190936502020843" target="_blank" rel="noopener">구글 지도</a>
-          <a class="btn btn-ghost" href="https://www.instagram.com/okdolchicken/" target="_blank" rel="noopener">인스타그램</a>
+          <a class="btn btn-primary" href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=ko" target="_blank" rel="noopener" data-book data-i18n="hero.cta1">네이버 플레이스 예약하기 →</a>
+          <a class="btn btn-ghost" href="tel:+827040121670" data-i18n="hero.cta2">전화 070-4012-1670</a>
+          <a class="btn btn-ghost" href="https://place.map.kakao.com/494773437" target="_blank" rel="noopener" data-i18n="hero.cta3">길찾기</a>
+          <a class="btn btn-ghost" href="https://www.google.com/maps?cid=4190936502020843" target="_blank" rel="noopener" data-i18n="hero.cta4">구글 지도</a>
+          <a class="btn btn-ghost" href="https://www.instagram.com/okdolchicken/" target="_blank" rel="noopener" data-i18n="hero.cta5">인스타그램</a>
         </div>
-        <p class="hero-note">네이버 플레이스 평점 4.97 · 리뷰 994건 / 구글 평점 5.0 · 리뷰 65건 (2026년 12월 13일 확인) · 최신 정보는 각 플랫폼에서 확인</p>
+        <p class="hero-note" data-i18n="hero.note2">네이버 플레이스 평점 4.97 · 리뷰 994건 / 구글 평점 5.0 · 리뷰 65건 (2026년 12월 13일 확인) · 최신 정보는 각 플랫폼에서 확인</p>
       </div>
     </div>
   </section>
@@ -1183,13 +1183,6 @@ gtag('config', 'G-GLLRGKLNG4');
       <div class="reserve-card">
         <div class="reserve-head">
           <span class="reserve-live"><span class="dot" aria-hidden="true"></span>네이버 예약 · Naver Booking</span>
-          <div class="reserve-langs" role="group" aria-label="예약 안내 언어 · Language">
-            <button type="button" class="reserve-lang is-active" aria-pressed="true" data-lang-btn="ko">한국어</button>
-            <button type="button" class="reserve-lang" aria-pressed="false" data-lang-btn="en">English</button>
-            <button type="button" class="reserve-lang" aria-pressed="false" lang="ja" data-lang-btn="ja">日本語</button>
-            <button type="button" class="reserve-lang" aria-pressed="false" lang="zh-Hans" data-lang-btn="zh-CN">简体中文</button>
-            <button type="button" class="reserve-lang" aria-pressed="false" lang="zh-Hant" data-lang-btn="zh-TW">繁體中文</button>
-          </div>
         </div>
 
         <div class="reserve-pane" data-pane="ko" lang="ko">
@@ -1204,7 +1197,7 @@ gtag('config', 'G-GLLRGKLNG4');
               </ul>
             </div>
             <div class="reserve-action">
-              <a class="reserve-btn" href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=ko" target="_blank" rel="noopener"><span class="rb-ico" aria-hidden="true">N</span>네이버 플레이스 예약하기 →</a>
+              <a class="reserve-btn" href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=ko" target="_blank" rel="noopener" data-book><span class="rb-ico" aria-hidden="true">N</span>네이버 플레이스 예약하기 →</a>
               <a class="reserve-call" href="tel:+827040121670">전화로 문의 070-4012-1670</a>
               <p class="reserve-note">버튼을 누르면 새 창에서 네이버 예약 페이지가 열립니다.</p>
             </div>
@@ -1231,7 +1224,7 @@ gtag('config', 'G-GLLRGKLNG4');
               </ul>
             </div>
             <div class="reserve-action">
-              <a class="reserve-btn" href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=en" target="_blank" rel="noopener"><span class="rb-ico" aria-hidden="true">N</span>Click Here to Reserve on Naver Place →</a>
+              <a class="reserve-btn" href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=en" target="_blank" rel="noopener" data-book><span class="rb-ico" aria-hidden="true">N</span>Click Here to Reserve on Naver Place →</a>
               <a class="reserve-call" href="tel:+827040121670">Call +82 70-4012-1670</a>
               <p class="reserve-note">The Naver booking page opens in a new window.</p>
             </div>
@@ -1258,7 +1251,7 @@ gtag('config', 'G-GLLRGKLNG4');
               </ul>
             </div>
             <div class="reserve-action">
-              <a class="reserve-btn" href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=ja" target="_blank" rel="noopener"><span class="rb-ico" aria-hidden="true">N</span>Naver Placeで今すぐ予約する →</a>
+              <a class="reserve-btn" href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=ja" target="_blank" rel="noopener" data-book><span class="rb-ico" aria-hidden="true">N</span>Naver Placeで今すぐ予約する →</a>
               <a class="reserve-call" href="tel:+827040121670">お電話 +82 70-4012-1670</a>
               <p class="reserve-note">新しいウインドウでNaverの予約ページが開きます。</p>
             </div>
@@ -1285,7 +1278,7 @@ gtag('config', 'G-GLLRGKLNG4');
               </ul>
             </div>
             <div class="reserve-action">
-              <a class="reserve-btn" href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=zh" target="_blank" rel="noopener"><span class="rb-ico" aria-hidden="true">N</span>点击这里前往 Naver Place 立即预订 →</a>
+              <a class="reserve-btn" href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=zh" target="_blank" rel="noopener" data-book><span class="rb-ico" aria-hidden="true">N</span>点击这里前往 Naver Place 立即预订 →</a>
               <a class="reserve-call" href="tel:+827040121670">电话咨询 +82 70-4012-1670</a>
               <p class="reserve-note">将在新窗口中打开 Naver 预约页面。</p>
             </div>
@@ -1312,7 +1305,7 @@ gtag('config', 'G-GLLRGKLNG4');
               </ul>
             </div>
             <div class="reserve-action">
-              <a class="reserve-btn" href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=zh" target="_blank" rel="noopener"><span class="rb-ico" aria-hidden="true">N</span>點擊這裡前往 Naver Place 立即預訂 →</a>
+              <a class="reserve-btn" href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=zh" target="_blank" rel="noopener" data-book><span class="rb-ico" aria-hidden="true">N</span>點擊這裡前往 Naver Place 立即預訂 →</a>
               <a class="reserve-call" href="tel:+827040121670">電話洽詢 +82 70-4012-1670</a>
               <p class="reserve-note">將在新視窗中開啟 Naver 預約頁面。</p>
             </div>
@@ -1334,64 +1327,64 @@ gtag('config', 'G-GLLRGKLNG4');
   <section class="facts" aria-labelledby="facts-title">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="facts-title">한눈에 보기 <span class="en">At a glance</span></h2>
-        <p>방문 전에 확인하실 정보를 한 곳에 모았습니다. <span class="en">Key facts about Okdol Nurungji Tongdak Hongdae-Yeonam.</span></p>
+        <h2 id="facts-title" data-i18n="facts.title">한눈에 보기 <span class="en">At a glance</span></h2>
+        <p data-i18n="facts.sub">방문 전에 확인하실 정보를 한 곳에 모았습니다. <span class="en">Key facts about Okdol Nurungji Tongdak Hongdae-Yeonam.</span></p>
       </div>
       <dl class="facts-grid">
         <div class="fact">
-          <dt>상호 <span class="en">Name</span></dt>
-          <dd>옥돌 누룽지통닭 홍대연남점 <span class="en">Okdol Nurungji Tongdak Hongdae-Yeonam<br>(Okdol Korean Roasted BBQ Chicken)</span></dd>
+          <dt data-i18n="facts.name.k">상호 <span class="en">Name</span></dt>
+          <dd data-i18n="facts.name.v">옥돌 누룽지통닭 홍대연남점 <span class="en">Okdol Nurungji Tongdak Hongdae-Yeonam<br>(Okdol Korean Roasted BBQ Chicken)</span></dd>
         </div>
         <div class="fact">
-          <dt>음식 <span class="en">Cuisine</span></dt>
-          <dd>구운 통닭 · 누룽지치킨 · 치킨·닭 요리 <span class="en">Korean oven-roasted chicken, nurungji chicken</span></dd>
+          <dt data-i18n="facts.cuisine.k">음식 <span class="en">Cuisine</span></dt>
+          <dd data-i18n="facts.cuisine.v">구운 통닭 · 누룽지치킨 · 치킨·닭 요리 <span class="en">Korean oven-roasted chicken, nurungji chicken</span></dd>
         </div>
         <div class="fact">
-          <dt>주소 <span class="en">Address</span></dt>
-          <dd><strong>서울특별시 마포구 연희로1길 59-2 1층</strong> <span class="en">59-2, Yeonhui-ro 1-gil, Mapo-gu, Seoul 03982, South Korea</span></dd>
+          <dt data-i18n="facts.addr.k">주소 <span class="en">Address</span></dt>
+          <dd data-i18n="facts.addr.v"><strong>서울특별시 마포구 연희로1길 59-2 1층</strong> <span class="en">59-2, Yeonhui-ro 1-gil, Mapo-gu, Seoul 03982, South Korea</span></dd>
         </div>
         <div class="fact">
-          <dt>전화 <span class="en">Phone</span></dt>
-          <dd><a class="tel-link" href="tel:+827040121670">070-4012-1670</a> <span class="en">+82 70-4012-1670</span></dd>
+          <dt data-i18n="facts.tel.k">전화 <span class="en">Phone</span></dt>
+          <dd data-i18n="facts.tel.v"><a class="tel-link" href="tel:+827040121670">070-4012-1670</a> <span class="en">+82 70-4012-1670</span></dd>
         </div>
         <div class="fact">
-          <dt>영업시간 <span class="en">Hours</span></dt>
-          <dd><strong>화~일 17:00 ~ 24:00</strong> <span class="en">Tue–Sun, 5:00 PM – 12:00 AM</span></dd>
+          <dt data-i18n="facts.hours.k">영업시간 <span class="en">Hours</span></dt>
+          <dd data-i18n="facts.hours.v"><strong>화~일 17:00 ~ 24:00</strong> <span class="en">Tue–Sun, 5:00 PM – 12:00 AM</span></dd>
         </div>
         <div class="fact">
-          <dt>휴무 <span class="en">Closed</span></dt>
-          <dd><strong>매주 월요일 정기휴무</strong> <span class="en">Every Monday</span></dd>
+          <dt data-i18n="facts.closed.k">휴무 <span class="en">Closed</span></dt>
+          <dd data-i18n="facts.closed.v"><strong>매주 월요일 정기휴무</strong> <span class="en">Every Monday</span></dd>
         </div>
         <div class="fact">
-          <dt>가격대 <span class="en">Price</span></dt>
-          <dd>누룽지통닭 1마리 23,000~29,000원 · 사이드 6,900~12,000원 <span class="en">₩23,000–29,000 per chicken; sides ₩6,900–12,000</span></dd>
+          <dt data-i18n="facts.price.k">가격대 <span class="en">Price</span></dt>
+          <dd data-i18n="facts.price.v">누룽지통닭 1마리 23,000~29,000원 · 사이드 6,900~12,000원 <span class="en">₩23,000–29,000 per chicken; sides ₩6,900–12,000</span></dd>
         </div>
         <div class="fact">
-          <dt>좌석 <span class="en">Seats</span></dt>
-          <dd>8테이블 아담한 매장 <span class="en">8 tables, small and cosy</span></dd>
+          <dt data-i18n="facts.seats.k">좌석 <span class="en">Seats</span></dt>
+          <dd data-i18n="facts.seats.v">8테이블 아담한 매장 <span class="en">8 tables, small and cosy</span></dd>
         </div>
         <div class="fact">
-          <dt>예약 <span class="en">Reservation</span></dt>
-          <dd>네이버 예약 (2~4인, 최소 2시간 전 · 5인 이상은 전화 문의) <a href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=ko" target="_blank" rel="noopener">바로 예약 →</a> <span class="en">Naver reservation, 2–4 guests, at least 2 hours ahead; call for 5 or more</span></dd>
+          <dt data-i18n="facts.reserve.k">예약 <span class="en">Reservation</span></dt>
+          <dd data-i18n="facts.reserve.v">네이버 예약 (2~4인, 최소 2시간 전 · 5인 이상은 전화 문의) <a href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=ko" target="_blank" rel="noopener" data-book>바로 예약 →</a> <span class="en">Naver reservation, 2–4 guests, at least 2 hours ahead; call for 5 or more</span></dd>
         </div>
         <div class="fact">
-          <dt>주차 <span class="en">Parking</span></dt>
-          <dd>매장 주차 불가 · 동진주차장 도보 3분(유료) <span class="en">No on-site parking; Dongjin car park, 3 min walk (paid)</span></dd>
+          <dt data-i18n="facts.parking.k">주차 <span class="en">Parking</span></dt>
+          <dd data-i18n="facts.parking.v">매장 주차 불가 · 동진주차장 도보 3분(유료) <span class="en">No on-site parking; Dongjin car park, 3 min walk (paid)</span></dd>
         </div>
         <div class="fact">
-          <dt>콜키지 <span class="en">Corkage</span></dt>
-          <dd>불가 (외부 주류 반입 불가) <span class="en">Not allowed — no outside drinks</span></dd>
+          <dt data-i18n="facts.corkage.k">콜키지 <span class="en">Corkage</span></dt>
+          <dd data-i18n="facts.corkage.v">불가 (외부 주류 반입 불가) <span class="en">Not allowed — no outside drinks</span></dd>
         </div>
         <div class="fact">
-          <dt>포장 <span class="en">Takeout</span></dt>
-          <dd>가능 · 내점과 동일 가격 <span class="en">Available at the same price as dine-in</span></dd>
+          <dt data-i18n="facts.takeout.k">포장 <span class="en">Takeout</span></dt>
+          <dd data-i18n="facts.takeout.v">가능 · 내점과 동일 가격 <span class="en">Available at the same price as dine-in</span></dd>
         </div>
         <div class="fact">
-          <dt>배달 <span class="en">Delivery</span></dt>
-          <dd><a href="https://s.baemin.com/Tl000y8Rqnvjd" target="_blank" rel="noopener">배달의민족</a>·<a href="https://web.coupangeats.com/share?storeId=962581&dishId&key=dafa6342-cdd5-4bb8-a2ab-def8e3e4b9d0" target="_blank" rel="noopener">쿠팡이츠</a> 매장에서 주문 가능 <span class="en">Order from the <a href="https://s.baemin.com/Tl000y8Rqnvjd" target="_blank" rel="noopener">Baemin</a> or <a href="https://web.coupangeats.com/share?storeId=962581&dishId&key=dafa6342-cdd5-4bb8-a2ab-def8e3e4b9d0" target="_blank" rel="noopener">Coupang Eats</a> store</span></dd>
+          <dt data-i18n="facts.delivery.k">배달 <span class="en">Delivery</span></dt>
+          <dd data-i18n="facts.delivery.v"><a href="https://s.baemin.com/Tl000y8Rqnvjd" target="_blank" rel="noopener">배달의민족</a>·<a href="https://web.coupangeats.com/share?storeId=962581&dishId&key=dafa6342-cdd5-4bb8-a2ab-def8e3e4b9d0" target="_blank" rel="noopener">쿠팡이츠</a> 매장에서 주문 가능 <span class="en">Order from the <a href="https://s.baemin.com/Tl000y8Rqnvjd" target="_blank" rel="noopener">Baemin</a> or <a href="https://web.coupangeats.com/share?storeId=962581&dishId&key=dafa6342-cdd5-4bb8-a2ab-def8e3e4b9d0" target="_blank" rel="noopener">Coupang Eats</a> store</span></dd>
         </div>
       </dl>
-      <p class="facts-callout">
+      <p class="facts-callout" data-i18n="facts.callout">
         <strong>처음 오시는 분께 —</strong> 홍대입구역 3번 출구에서 도보 약 8분, 연남동 미로길 안쪽 골목에 있습니다.
         하루 30마리만 준비해 주말 저녁에는 일찍 소진될 수 있으니, 늦은 시간 방문 전에는 전화로 확인하시는 편이 좋습니다.
       </p>
@@ -1402,29 +1395,29 @@ gtag('config', 'G-GLLRGKLNG4');
   <section id="about" aria-labelledby="about-title">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="about-title">튀기지 않고, 굽습니다 <span class="en">Why Okdol tastes different</span></h2>
-        <p>옥돌은 한 가지 방식만 고집합니다. 기름에 튀기지 않고 오븐에서 천천히 구워, 닭 본연의 맛과 누룽지의 식감을 살립니다.</p>
+        <h2 id="about-title" data-i18n="about.title">튀기지 않고, 굽습니다 <span class="en">Why Okdol tastes different</span></h2>
+        <p data-i18n="about.sub">옥돌은 한 가지 방식만 고집합니다. 기름에 튀기지 않고 오븐에서 천천히 구워, 닭 본연의 맛과 누룽지의 식감을 살립니다.</p>
       </div>
       <div class="cards">
         <article class="card">
           <p class="num">01</p>
-          <h3>250도 전기구이 오븐에서 90분</h3>
-          <p>당일 도축한 국내산 생닭을 24시간 숙성한 뒤 250도 전기구이 오븐에서 90분간 구워냅니다. 튀김옷 없이 구워 기름기를 빼고 겉은 바삭, 속은 촉촉하게 만듭니다. 오븐의 복사열로 안쪽까지 고르게 익혀냅니다.</p>
+          <h3 data-i18n="about.c1h">250도 전기구이 오븐에서 90분</h3>
+          <p data-i18n="about.c1p">당일 도축한 국내산 생닭을 24시간 숙성한 뒤 250도 전기구이 오븐에서 90분간 구워냅니다. 튀김옷 없이 구워 기름기를 빼고 겉은 바삭, 속은 촉촉하게 만듭니다. 오븐의 복사열로 안쪽까지 고르게 익혀냅니다.</p>
         </article>
         <article class="card">
           <p class="num">02</p>
-          <h3>도자기팬에 눌러 담은 누룽지</h3>
-          <p>도자기팬에 누룽지를 깔고 통닭을 눌러 내어, 한 상에서 찹쌀밥·누룽지·리조또 세 가지 식감을 즐길 수 있습니다. 소스가 누룽지에 배어 마지막 한 숟갈까지 이어집니다.</p>
+          <h3 data-i18n="about.c2h">도자기팬에 눌러 담은 누룽지</h3>
+          <p data-i18n="about.c2p">도자기팬에 누룽지를 깔고 통닭을 눌러 내어, 한 상에서 찹쌀밥·누룽지·리조또 세 가지 식감을 즐길 수 있습니다. 소스가 누룽지에 배어 마지막 한 숟갈까지 이어집니다.</p>
         </article>
         <article class="card">
           <p class="num">03</p>
-          <h3>누룽지통닭 11종</h3>
-          <p>오리지널부터 더블치즈, 콘치즈, 마크니 커리, 아라비아따, 크림 로제, 양념까지 11가지. 같은 통닭에 소스와 토핑만 달리해 취향대로 고르실 수 있습니다.</p>
+          <h3 data-i18n="about.c3h">누룽지통닭 11종</h3>
+          <p data-i18n="about.c3p">오리지널부터 더블치즈, 콘치즈, 마크니 커리, 아라비아따, 크림 로제, 양념까지 11가지. 같은 통닭에 소스와 토핑만 달리해 취향대로 고르실 수 있습니다.</p>
         </article>
         <article class="card">
           <p class="num">04</p>
-          <h3>하루 30마리, 8테이블</h3>
-          <p>매일 30마리만 준비하고 소진되면 조기 마감합니다. 8테이블 규모의 아담한 매장이라 연남동 데이트, 소규모 모임, 치맥 자리로 편안합니다.</p>
+          <h3 data-i18n="about.c4h">하루 30마리, 8테이블</h3>
+          <p data-i18n="about.c4p">매일 30마리만 준비하고 소진되면 조기 마감합니다. 8테이블 규모의 아담한 매장이라 연남동 데이트, 소규모 모임, 치맥 자리로 편안합니다.</p>
         </article>
       </div>
     </div>
@@ -1434,103 +1427,103 @@ gtag('config', 'G-GLLRGKLNG4');
   <section id="menu" class="menu dark" aria-labelledby="menu-title">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="menu-title">메뉴와 가격 <span class="en">Menu &amp; prices</span></h2>
-        <p>누룽지통닭 11종과 사이드 4종. 모든 가격은 부가세 포함이며 내점·포장 가격이 같습니다.</p>
+        <h2 id="menu-title" data-i18n="menu.title">메뉴와 가격 <span class="en">Menu &amp; prices</span></h2>
+        <p data-i18n="menu.sub">누룽지통닭 11종과 사이드 4종. 모든 가격은 부가세 포함이며 내점·포장 가격이 같습니다.</p>
       </div>
 
       <div class="menu-gallery">
         <figure>
           <img src="./images/corn-cheese.jpg" alt="콘치즈폭탄 누룽지통닭 — 옥수수콘과 치즈를 듬뿍 올린 구운 통닭" width="800" height="898" loading="lazy">
-          <figcaption><b>콘·치즈폭탄</b>Corn &amp; Cheese Bomb</figcaption>
+          <figcaption data-i18n="menu.g1"><b>콘·치즈폭탄</b>Corn &amp; Cheese Bomb</figcaption>
         </figure>
         <figure>
           <img src="./images/glazed-chicken.jpg" alt="달콤양념 누룽지통닭 — 땅콩을 뿌린 달콤한 양념 구운 통닭" width="800" height="800" loading="lazy">
-          <figcaption><b>달콤양념</b>Sweet Korean Glazed</figcaption>
+          <figcaption data-i18n="menu.g2"><b>달콤양념</b>Sweet Korean Glazed</figcaption>
         </figure>
         <figure>
           <img src="./images/creamy-chicken.jpg" alt="크리미어니언치즈 누룽지통닭 — 화이트 양파 크림 소스와 치즈" width="800" height="571" loading="lazy">
-          <figcaption><b>크리미어니언치즈</b>Creamy Onion Cheese</figcaption>
+          <figcaption data-i18n="menu.g3"><b>크리미어니언치즈</b>Creamy Onion Cheese</figcaption>
         </figure>
         <figure>
           <img src="./images/cheese-pull.jpg" alt="치즈가 길게 늘어나는 누룽지통닭 한 조각" width="800" height="580" loading="lazy">
-          <figcaption><b>치즈 토핑</b>Cheese-topped chicken</figcaption>
+          <figcaption data-i18n="menu.g4"><b>치즈 토핑</b>Cheese-topped chicken</figcaption>
         </figure>
       </div>
 
       <div class="menu-block">
-        <h3>시그니처 누룽지통닭 <span class="count">11 VARIETIES</span></h3>
-        <p class="block-note">250도 전기구이 통닭 + 도자기팬 누룽지. 소스와 토핑으로 골라 드세요.</p>
+        <h3 data-i18n="menu.sig.h">시그니처 누룽지통닭 <span class="count">11 VARIETIES</span></h3>
+        <p class="block-note" data-i18n="menu.sig.note">250도 전기구이 통닭 + 도자기팬 누룽지. 소스와 토핑으로 골라 드세요.</p>
         <div class="table-wrap">
           <table>
-            <caption class="sr-only">시그니처 누룽지통닭 11종의 한국어·영어 메뉴명, 설명, 가격</caption>
+            <caption class="sr-only" data-i18n="menu.cap1">시그니처 누룽지통닭 11종의 한국어·영어 메뉴명, 설명, 가격</caption>
             <thead>
-              <tr><th scope="col" class="thumb-head"><span class="sr-only">사진 Photo</span></th><th scope="col">메뉴 Menu</th><th scope="col">설명 Description</th><th scope="col" style="text-align:right">가격 Price</th></tr>
+              <tr><th scope="col" class="thumb-head"><span class="sr-only" data-i18n="menu.th.photo">사진 Photo</span></th><th scope="col" data-i18n="menu.th.menu">메뉴 Menu</th><th scope="col" data-i18n="menu.th.desc">설명 Description</th><th scope="col" style="text-align:right" data-i18n="menu.th.price">가격 Price</th></tr>
             </thead>
             <tbody>
               <tr>
                 <td class="thumb"><img src="./images/menu/original.jpg" alt="옥돌 오리지널 누룽지통닭 — 250도 전기구이 통닭과 누룽지" width="335" height="225" loading="lazy" decoding="async"></td>
-                <td class="dish">옥돌 오리지널 누룽지통닭<span class="en">Okdol Original Nurungji Chicken</span></td>
-                <td class="desc">250도 전기구이 통닭과 누룽지의 정통 풍미<span class="en">Slow-roasted whole chicken with crispy scorched rice</span></td>
+                <td class="dish" data-i18n="menu.m1.n">옥돌 오리지널 누룽지통닭<span class="en">Okdol Original Nurungji Chicken</span></td>
+                <td class="desc" data-i18n="menu.m1.d">250도 전기구이 통닭과 누룽지의 정통 풍미<span class="en">Slow-roasted whole chicken with crispy scorched rice</span></td>
                 <td class="price">23,000</td>
               </tr>
               <tr>
                 <td class="thumb"><img src="./images/menu/double-cheese.jpg" alt="더블치즈폭탄 누룽지통닭 — 모짜렐라와 체다 치즈를 듬뿍 올린 통닭" width="335" height="225" loading="lazy" decoding="async"></td>
-                <td class="dish">더블치즈폭탄 누룽지통닭<span class="badge new">NEW</span><span class="en">Double Cheese Nurungji Chicken</span></td>
-                <td class="desc">모짜렐라와 체다 슬라이스 치즈를 듬뿍 깔은 풍미<span class="en">Topped with melted mozzarella and cheddar cheese</span></td>
+                <td class="dish" data-i18n="menu.m2.n">더블치즈폭탄 누룽지통닭<span class="badge new">NEW</span><span class="en">Double Cheese Nurungji Chicken</span></td>
+                <td class="desc" data-i18n="menu.m2.d">모짜렐라와 체다 슬라이스 치즈를 듬뿍 깔은 풍미<span class="en">Topped with melted mozzarella and cheddar cheese</span></td>
                 <td class="price">29,000</td>
               </tr>
               <tr>
                 <td class="thumb"><img src="./images/menu/chipotle-nacho.jpg" alt="멕시칸 치폴레나초 누룽지통닭 — 치폴레 소스와 나초·치즈를 올린 통닭" width="335" height="225" loading="lazy" decoding="async"></td>
-                <td class="dish">멕시칸 치폴레나초 누룽지통닭<span class="badge">SIGNATURE</span><span class="en">Mexican Chipotle Nacho Chicken</span></td>
-                <td class="desc">멕시칸 살사·치폴레 소스, 피자치즈와 나초<span class="en">Smoky Mexican salsa, chipotle, melted cheese and crunchy nachos</span></td>
+                <td class="dish" data-i18n="menu.m3.n">멕시칸 치폴레나초 누룽지통닭<span class="badge">SIGNATURE</span><span class="en">Mexican Chipotle Nacho Chicken</span></td>
+                <td class="desc" data-i18n="menu.m3.d">멕시칸 살사·치폴레 소스, 피자치즈와 나초<span class="en">Smoky Mexican salsa, chipotle, melted cheese and crunchy nachos</span></td>
                 <td class="price">28,000</td>
               </tr>
               <tr>
                 <td class="thumb"><img src="./images/menu/arrabbiata.jpg" alt="매콤치즈 아라비아따 누룽지통닭 — 매콤한 토마토 소스와 치즈" width="335" height="225" loading="lazy" decoding="async"></td>
-                <td class="dish">매콤치즈 아라비아따 누룽지통닭<span class="badge new">NEW</span><span class="en">Spicy Cheese Arrabbiata Chicken</span></td>
-                <td class="desc">매콤한 아라비아따 토마토 소스와 부드러운 치즈<span class="en">Spicy arrabbiata tomato sauce topped with melted cheese</span></td>
+                <td class="dish" data-i18n="menu.m4.n">매콤치즈 아라비아따 누룽지통닭<span class="badge new">NEW</span><span class="en">Spicy Cheese Arrabbiata Chicken</span></td>
+                <td class="desc" data-i18n="menu.m4.d">매콤한 아라비아따 토마토 소스와 부드러운 치즈<span class="en">Spicy arrabbiata tomato sauce topped with melted cheese</span></td>
                 <td class="price">28,000</td>
               </tr>
               <tr>
                 <td class="thumb"><img src="./images/menu/cream-rose.jpg" alt="치즈크림로제 누룽지통닭 — 크림 로제 소스와 피자치즈" width="335" height="225" loading="lazy" decoding="async"></td>
-                <td class="dish">치즈크림로제 누룽지통닭<span class="en">Cheese Cream Rosé Chicken</span></td>
-                <td class="desc">진한 크림 로제 소스와 피자치즈의 감칠맛<span class="en">Velvety tomato cream sauce with mozzarella</span></td>
+                <td class="dish" data-i18n="menu.m5.n">치즈크림로제 누룽지통닭<span class="en">Cheese Cream Rosé Chicken</span></td>
+                <td class="desc" data-i18n="menu.m5.d">진한 크림 로제 소스와 피자치즈의 감칠맛<span class="en">Velvety tomato cream sauce with mozzarella</span></td>
                 <td class="price">28,000</td>
               </tr>
               <tr>
                 <td class="thumb"><img src="./images/menu/creamy-onion.jpg" alt="크리미어니언치즈 누룽지통닭 — 화이트 양파 크림 소스와 치즈" width="335" height="225" loading="lazy" decoding="async"></td>
-                <td class="dish">크리미어니언치즈 누룽지통닭<span class="en">Creamy Onion Cheese Chicken</span></td>
-                <td class="desc">달콤 고소한 화이트 양파 소스와 치즈의 조화<span class="en">Creamy onion sauce with cheese</span></td>
+                <td class="dish" data-i18n="menu.m6.n">크리미어니언치즈 누룽지통닭<span class="en">Creamy Onion Cheese Chicken</span></td>
+                <td class="desc" data-i18n="menu.m6.d">달콤 고소한 화이트 양파 소스와 치즈의 조화<span class="en">Creamy onion sauce with cheese</span></td>
                 <td class="price">28,000</td>
               </tr>
               <tr>
                 <td class="thumb"><img src="./images/menu/makhani-curry.jpg" alt="마크니 치즈카레 누룽지통닭 — 마크니 커리 소스와 피자치즈" width="335" height="225" loading="lazy" decoding="async"></td>
-                <td class="dish">마크니 치즈카레 누룽지통닭<span class="badge">BEST</span><span class="en">Makhani Cheese Curry Chicken</span></td>
-                <td class="desc">이국적인 마크니 치킨 커리 소스와 피자치즈<span class="en">Aromatic butter chicken curry with mozzarella</span></td>
+                <td class="dish" data-i18n="menu.m7.n">마크니 치즈카레 누룽지통닭<span class="badge">BEST</span><span class="en">Makhani Cheese Curry Chicken</span></td>
+                <td class="desc" data-i18n="menu.m7.d">이국적인 마크니 치킨 커리 소스와 피자치즈<span class="en">Aromatic butter chicken curry with mozzarella</span></td>
                 <td class="price">28,000</td>
               </tr>
               <tr>
                 <td class="thumb"><img src="./images/menu/corn-cheese.jpg" alt="콘·치즈폭탄 누룽지통닭 — 옥수수콘과 피자치즈를 올린 통닭" width="335" height="225" loading="lazy" decoding="async"></td>
-                <td class="dish">콘·치즈폭탄 누룽지통닭<span class="en">Corn &amp; Cheese Bomb Chicken</span></td>
-                <td class="desc">톡톡 터지는 옥수수콘과 풍성한 피자치즈<span class="en">Golden sweet corn baked beneath a generous layer of cheese</span></td>
+                <td class="dish" data-i18n="menu.m8.n">콘·치즈폭탄 누룽지통닭<span class="en">Corn &amp; Cheese Bomb Chicken</span></td>
+                <td class="desc" data-i18n="menu.m8.d">톡톡 터지는 옥수수콘과 풍성한 피자치즈<span class="en">Golden sweet corn baked beneath a generous layer of cheese</span></td>
                 <td class="price">29,000</td>
               </tr>
               <tr>
                 <td class="thumb"><img src="./images/menu/buldak-cheese.jpg" alt="핵치즈불닭 누룽지통닭 — 매운 불닭 소스와 피자치즈" width="335" height="225" loading="lazy" decoding="async"></td>
-                <td class="dish">핵치즈불닭 누룽지통닭<span class="badge spicy">매운맛</span><span class="en">Fiery Buldak Cheese Chicken</span></td>
-                <td class="desc">화끈한 불닭 소스에 고소한 피자치즈의 조화<span class="en">Intensely spicy Korean fire-chicken with cheese</span></td>
+                <td class="dish" data-i18n="menu.m9.n">핵치즈불닭 누룽지통닭<span class="en">Fiery Buldak Cheese Chicken</span></td>
+                <td class="desc" data-i18n="menu.m9.d">화끈한 불닭 소스에 고소한 피자치즈의 조화<span class="en">Intensely spicy Korean fire-chicken with cheese</span></td>
                 <td class="price">28,000</td>
               </tr>
               <tr>
                 <td class="thumb"><img src="./images/menu/sweet-glazed.jpg" alt="달콤양념 누룽지통닭 — 달콤한 양념 소스와 땅콩 청크" width="335" height="225" loading="lazy" decoding="async"></td>
-                <td class="dish">달콤양념 누룽지통닭<span class="en">Sweet Korean Glazed Chicken</span></td>
-                <td class="desc">달콤한 특제 양념 소스와 고소한 땅콩 청크<span class="en">Classic sweet yangnyeom glaze with crushed peanuts</span></td>
+                <td class="dish" data-i18n="menu.m10.n">달콤양념 누룽지통닭<span class="en">Sweet Korean Glazed Chicken</span></td>
+                <td class="desc" data-i18n="menu.m10.d">달콤한 특제 양념 소스와 고소한 땅콩 청크<span class="en">Classic sweet yangnyeom glaze with crushed peanuts</span></td>
                 <td class="price">25,000</td>
               </tr>
               <tr>
                 <td class="thumb"><img src="./images/menu/spicy-glazed.jpg" alt="매콤양념 누룽지통닭 — 매콤한 양념 소스와 땅콩 청크" width="335" height="225" loading="lazy" decoding="async"></td>
-                <td class="dish">매콤양념 누룽지통닭<span class="badge spicy">매운맛</span><span class="en">Spicy Korean Glazed Chicken</span></td>
-                <td class="desc">칼칼한 매콤 양념 소스와 바삭한 땅콩 청크<span class="en">Bold &amp; spicy yangnyeom glaze with roasted peanuts</span></td>
+                <td class="dish" data-i18n="menu.m11.n">매콤양념 누룽지통닭<span class="en">Spicy Korean Glazed Chicken</span></td>
+                <td class="desc" data-i18n="menu.m11.d">칼칼한 매콤 양념 소스와 바삭한 땅콩 청크<span class="en">Bold &amp; spicy yangnyeom glaze with roasted peanuts</span></td>
                 <td class="price">25,000</td>
               </tr>
             </tbody>
@@ -1539,43 +1532,45 @@ gtag('config', 'G-GLLRGKLNG4');
       </div>
 
       <div class="menu-block">
-        <h3>사이드 메뉴 <span class="count">4 SELECTIONS</span></h3>
-        <p class="block-note">떡볶이·어묵볶이·치즈볼·피타브레드. 통닭과 함께 즐기기 좋은 구성입니다.</p>
+        <h3 data-i18n="menu.side.h">사이드 메뉴 <span class="count">4 SELECTIONS</span></h3>
+        <p class="block-note" data-i18n="menu.side.note">떡볶이·어묵볶이·치즈볼·피타브레드. 통닭과 함께 즐기기 좋은 구성입니다.</p>
         <div class="table-wrap">
           <table>
-            <caption class="sr-only">사이드 메뉴 4종의 한국어·영어 메뉴명, 설명, 가격</caption>
+            <caption class="sr-only" data-i18n="menu.cap2">사이드 메뉴 4종의 한국어·영어 메뉴명, 설명, 가격</caption>
             <thead>
-              <tr><th scope="col" class="thumb-head"><span class="sr-only">사진 Photo</span></th><th scope="col">메뉴 Menu</th><th scope="col">설명 Description</th><th scope="col" style="text-align:right">가격 Price</th></tr>
+              <tr><th scope="col" class="thumb-head"><span class="sr-only" data-i18n="menu.th.photo2">사진 Photo</span></th><th scope="col" data-i18n="menu.th.menu2">메뉴 Menu</th><th scope="col" data-i18n="menu.th.desc2">설명 Description</th><th scope="col" style="text-align:right" data-i18n="menu.th.price2">가격 Price</th></tr>
             </thead>
             <tbody>
               <tr>
                 <td class="thumb"><img src="./images/menu/side-tteokbokki.jpg" alt="옥돌 매콤국물떡볶이 — 칼칼한 국물 떡볶이" width="335" height="225" loading="lazy" decoding="async"></td>
-                <td class="dish">옥돌 매콤국물떡볶이<span class="en">Okdol Spicy Tteokbokki</span></td>
-                <td class="desc">진하고 칼칼한 수제 국물 떡볶이<span class="en">Korean rice cakes simmered in a rich, spicy broth</span></td>
+                <td class="dish" data-i18n="menu.s1.n">옥돌 매콤국물떡볶이<span class="en">Okdol Spicy Tteokbokki</span></td>
+                <td class="desc" data-i18n="menu.s1.d">진하고 칼칼한 수제 국물 떡볶이<span class="en">Korean rice cakes simmered in a rich, spicy broth</span></td>
                 <td class="price">12,000</td>
               </tr>
               <tr>
                 <td class="thumb"><img src="./images/menu/side-eomuk.jpg" alt="옥돌 매콤어묵볶이 — 떡 없이 어묵만 담은 매콤 국물 요리" width="335" height="225" loading="lazy" decoding="async"></td>
-                <td class="dish">옥돌 매콤어묵볶이 (어묵만)<span class="en">Spicy Fish Cake Stew (No Rice Cake)</span></td>
-                <td class="desc">떡 없이 쫄깃한 어묵만 담은 매콤 국물 요리<span class="en">A comforting, spicy broth filled with fish cakes</span></td>
+                <td class="dish" data-i18n="menu.s2.n">옥돌 매콤어묵볶이 (어묵만)<span class="en">Spicy Fish Cake Stew (No Rice Cake)</span></td>
+                <td class="desc" data-i18n="menu.s2.d">떡 없이 쫄깃한 어묵만 담은 매콤 국물 요리<span class="en">A comforting, spicy broth filled with fish cakes</span></td>
                 <td class="price">12,000</td>
               </tr>
               <tr>
                 <td class="thumb"><img src="./images/menu/side-cheese-ball.jpg" alt="구운 치즈볼 4개 — 모짜렐라가 들어간 구운 치즈볼" width="335" height="225" loading="lazy" decoding="async"></td>
-                <td class="dish">구운 치즈볼 (4개)<span class="en">Baked Cheese Balls (4 pcs)</span></td>
-                <td class="desc">겉은 바삭하고 속은 모짜렐라로 쫀득한 치즈볼<span class="en">Oven-baked golden pastry balls with mozzarella</span></td>
+                <td class="dish" data-i18n="menu.s3.n">구운 치즈볼 (4개)<span class="en">Baked Cheese Balls (4 pcs)</span></td>
+                <td class="desc" data-i18n="menu.s3.d">겉은 바삭하고 속은 모짜렐라로 쫀득한 치즈볼<span class="en">Oven-baked golden pastry balls with mozzarella</span></td>
                 <td class="price">6,900</td>
               </tr>
               <tr>
                 <td class="thumb"><img src="./images/menu/side-pita.jpg" alt="싸먹는 빵 버터·피타브레드 — 고소한 버터 피타 브레드" width="335" height="225" loading="lazy" decoding="async"></td>
-                <td class="dish">싸먹는 빵 버터·피타브레드<span class="en">Warm Butter Pita Bread</span></td>
-                <td class="desc">고소한 버터 풍미의 담백한 피타 브레드 (1개 / 2개)<span class="en">Freshly baked butter-brushed flatbread — 1 pc / 2 pcs</span></td>
-                <td class="price">3,500<br><span style="font-weight:600;color:rgba(239,233,221,.6);font-size:12.5px">2개 5,900</span></td>
+                <td class="dish" data-i18n="menu.s4.n">싸먹는 빵 버터·피타브레드<span class="en">Warm Butter Pita Bread</span></td>
+                <td class="desc" data-i18n="menu.s4.d">고소한 버터 풍미의 담백한 피타 브레드 (1개 / 2개)<span class="en">Freshly baked butter-brushed flatbread — 1 pc / 2 pcs</span></td>
+                <td class="price" data-i18n="menu.s4.price">3,500<br><span style="font-weight:600;color:rgba(239,233,221,.6);font-size:12.5px">2개 5,900</span></td>
               </tr>
             </tbody>
           </table>
         </div>
-        <p class="menu-foot">※ 가격은 부가세 포함이며 내점·포장이 동일합니다. 메뉴와 가격은 매장 사정에 따라 달라질 수 있으니 방문 전 네이버 플레이스에서 최신 메뉴를 확인해 주세요.</p>
+        <p class="menu-foot" data-i18n="menu.foot">※ 가격은 부가세 포함이며 내점·포장이 동일합니다. 메뉴와 가격은 매장 사정에 따라 달라질 수 있으니 방문 전 네이버 플레이스에서 최신 메뉴를 확인해 주세요.</p>
+        <p class="menu-foot" data-i18n="menu.drinks">주류는 생맥주·소주·막걸리·하이볼 등을 준비하고 있습니다. 가격과 재고는 매장에서 확인해 주세요.</p>
+
       </div>
     </div>
   </section>
@@ -1584,27 +1579,27 @@ gtag('config', 'G-GLLRGKLNG4');
   <section id="guide" aria-labelledby="guide-title">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="guide-title">이용 안내 <span class="en">Before you visit</span></h2>
-        <p>즐거운 식사를 위해 몇 가지만 미리 알려드립니다.</p>
+        <h2 id="guide-title" data-i18n="guide.title">이용 안내 <span class="en">Before you visit</span></h2>
+        <p data-i18n="guide.sub">즐거운 식사를 위해 몇 가지만 미리 알려드립니다.</p>
       </div>
       <div class="rules-grid">
         <ul class="checks">
-          <li>웨이팅이 있을 때는 <strong>90분 이용 제한</strong>이 있습니다.<span class="en">When there is a wait, tables are limited to 90 minutes.</span></li>
-          <li>대기 등록은 <strong>매장 정문 우측 벽의 QR</strong>로 하실 수 있습니다.<span class="en">Join the waitlist by scanning the QR code on the wall right of the entrance.</span></li>
-          <li><strong>테이블당 음료·주류 1잔 이상</strong>을 주문해 주세요.<span class="en">At least one drink (soft drink or alcohol) per table is required.</span></li>
-          <li><strong>외부 주류 반입(콜키지)은 불가</strong>합니다.<span class="en">No corkage — outside drinks are not allowed.</span></li>
-          <li><strong>주차는 불가</strong>하며, 도보 3분 거리 <strong>동진주차장(유료)</strong>을 이용해 주세요.<span class="en">No parking on site; use Dongjin car park (paid), a 3-minute walk away.</span></li>
-          <li><strong>매일 30마리 한정</strong>이라 소진되면 조기 마감합니다.<span class="en">Only 30 chickens a day — the kitchen may close early when sold out.</span></li>
-          <li><strong>포장 가능</strong>하며 내점과 같은 가격입니다. <strong>배달</strong>은 배달의민족·쿠팡이츠에서 주문하실 수 있습니다(아래 배달 안내 참고).<span class="en">Takeout is available at the same price as dine-in; delivery is ordered through Baemin or Coupang Eats (see below).</span></li>
+          <li data-i18n="guide.r1">웨이팅이 있을 때는 <strong>90분 이용 제한</strong>이 있습니다.<span class="en">When there is a wait, tables are limited to 90 minutes.</span></li>
+          <li data-i18n="guide.r2">대기 등록은 <strong>매장 정문 우측 벽의 QR</strong>로 하실 수 있습니다.<span class="en">Join the waitlist by scanning the QR code on the wall right of the entrance.</span></li>
+          <li data-i18n="guide.r3"><strong>테이블당 음료·주류 1잔 이상</strong>을 주문해 주세요.<span class="en">At least one drink (soft drink or alcohol) per table is required.</span></li>
+          <li data-i18n="guide.r4"><strong>외부 주류 반입(콜키지)은 불가</strong>합니다.<span class="en">No corkage — outside drinks are not allowed.</span></li>
+          <li data-i18n="guide.r5"><strong>주차는 불가</strong>하며, 도보 3분 거리 <strong>동진주차장(유료)</strong>을 이용해 주세요.<span class="en">No parking on site; use Dongjin car park (paid), a 3-minute walk away.</span></li>
+          <li data-i18n="guide.r6"><strong>매일 30마리 한정</strong>이라 소진되면 조기 마감합니다.<span class="en">Only 30 chickens a day — the kitchen may close early when sold out.</span></li>
+          <li data-i18n="guide.r7"><strong>포장 가능</strong>하며 내점과 같은 가격입니다. <strong>배달</strong>은 배달의민족·쿠팡이츠에서 주문하실 수 있습니다(아래 배달 안내 참고).<span class="en">Takeout is available at the same price as dine-in; delivery is ordered through Baemin or Coupang Eats (see below).</span></li>
         </ul>
         <div class="panel">
-          <h3>예약·문의</h3>
-          <div class="row"><span>예약 <span class="en">Reservation</span></span><span><a class="tel-link" href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=ko" target="_blank" rel="noopener">네이버 예약 2~4인 →</a><span class="en">at least 2 hours ahead</span></span></div>
-          <div class="row"><span>전화 <span class="en">Phone</span></span><span><a class="tel-link" href="tel:+827040121670">070-4012-1670</a></span></div>
-          <div class="row"><span>영업시간 <span class="en">Hours</span></span><span>화~일 17:00~24:00<span class="en">Tue–Sun, 5 PM–midnight</span></span></div>
-          <div class="row"><span>휴무 <span class="en">Closed</span></span><span>매주 월요일<span class="en">Every Monday</span></span></div>
-          <div class="row"><span>좌석 <span class="en">Seating</span></span><span>8테이블<span class="en">8 tables</span></span></div>
-          <div class="row"><span>단체 <span class="en">Groups</span></span><span>5명 이상은 방문 전 전화 문의<span class="en">For 5 or more, please call ahead</span></span></div>
+          <h3 data-i18n="guide.panel.h">예약·문의</h3>
+          <div class="row"><span data-i18n="guide.p1.k">예약 <span class="en">Reservation</span></span><span data-i18n="guide.p1.v"><a class="tel-link" href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=ko" target="_blank" rel="noopener" data-book>네이버 예약 2~4인 →</a><span class="en">at least 2 hours ahead</span></span></div>
+          <div class="row"><span data-i18n="guide.p2.k">전화 <span class="en">Phone</span></span><span data-i18n="guide.p2.v"><a class="tel-link" href="tel:+827040121670">070-4012-1670</a></span></div>
+          <div class="row"><span data-i18n="guide.p3.k">영업시간 <span class="en">Hours</span></span><span data-i18n="guide.p3.v">화~일 17:00~24:00<span class="en">Tue–Sun, 5 PM–midnight</span></span></div>
+          <div class="row"><span data-i18n="guide.p4.k">휴무 <span class="en">Closed</span></span><span data-i18n="guide.p4.v">매주 월요일<span class="en">Every Monday</span></span></div>
+          <div class="row"><span data-i18n="guide.p5.k">좌석 <span class="en">Seating</span></span><span data-i18n="guide.p5.v">8테이블<span class="en">8 tables</span></span></div>
+          <div class="row"><span data-i18n="guide.p6.k">단체 <span class="en">Groups</span></span><span data-i18n="guide.p6.v">5명 이상은 방문 전 전화 문의<span class="en">For 5 or more, please call ahead</span></span></div>
         </div>
       </div>
     </div>
@@ -1614,13 +1609,13 @@ gtag('config', 'G-GLLRGKLNG4');
   <section id="visit" class="visit" aria-labelledby="visit-title">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="visit-title">오시는 길 <span class="en">Getting here</span></h2>
-        <p>홍대입구역 3번 출구에서 도보 약 8분. 연남동 미로길 안쪽 골목, 1층에 있습니다.</p>
+        <h2 id="visit-title" data-i18n="visit.title">오시는 길 <span class="en">Getting here</span></h2>
+        <p data-i18n="visit.sub">홍대입구역 3번 출구에서 도보 약 8분. 연남동 미로길 안쪽 골목, 1층에 있습니다.</p>
       </div>
       <div class="map-card">
         <div class="map-card-head">
           <span class="kicker">Map</span>
-          <p>홍대입구역 3번 출구에서 <strong>도보 약 8분</strong>. 연희로1길 안쪽 골목, 1층입니다.</p>
+          <p data-i18n="visit.map.p">홍대입구역 3번 출구에서 <strong>도보 약 8분</strong>. 연희로1길 안쪽 골목, 1층입니다.</p>
         </div>
         <div class="map-grid">
           <figure class="map-fig">
@@ -1706,30 +1701,30 @@ gtag('config', 'G-GLLRGKLNG4');
 <path d="M 40 638 L 145 638" fill="none" stroke="#b9ab8e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
 <text x="92.5" y="628.0" font-size="16" fill="#b9ab8e" text-anchor="middle" opacity="1">약 20m</text>
 </svg>
-            <p class="map-note">골목 안쪽으로 들어와 안쪽 건물 1층, 붉은 닭 간판을 찾으세요. 점선은 홍대입구역 3번 출구에서 오는 길입니다.</p>
+            <p class="map-note" data-i18n="visit.map.note">골목 안쪽으로 들어와 안쪽 건물 1층, 붉은 닭 간판을 찾으세요. 점선은 홍대입구역 3번 출구에서 오는 길입니다.</p>
           </div>
         </div>
         <div class="map-chips">
-          <span>홍대입구역 3번 출구 도보 8분</span>
-          <span>동진주차장 도보 3분 (유료)</span>
-          <span>매장 주차 불가</span>
+          <span data-i18n="visit.chip1">홍대입구역 3번 출구 도보 8분</span>
+          <span data-i18n="visit.chip2">동진주차장 도보 3분 (유료)</span>
+          <span data-i18n="visit.chip3">매장 주차 불가</span>
         </div>
       </div>
       <div class="visit-grid">
         <div>
-          <p class="visit-address">
+          <p class="visit-address" data-i18n="visit.addr">
             <strong>서울특별시 마포구 연희로1길 59-2 1층</strong>
             <span class="en">59-2, Yeonhui-ro 1-gil, Mapo-gu, Seoul 03982, South Korea</span>
           </p>
           <ul class="checks">
-            <li>지하철 — 홍대입구역(2호선·공항철도·경의중앙선) <strong>3번 출구</strong>에서 도보 약 8분(약 700m).<span class="en">Hongik University Station (Line 2, Airport Railroad, Gyeongui–Jungang Line), Exit 3 — about 8 minutes on foot.</span></li>
-            <li>연남동 미로길 안쪽 골목, 건물 1층. 간판의 닭 로고를 찾으시면 됩니다.<span class="en">Inside the Yeonnam-dong alleyways, ground floor — look for the red chicken sign.</span></li>
-            <li>주차 — 매장 주차 불가. 도보 3분 거리 동진주차장(유료) 이용.<span class="en">No on-site parking; Dongjin car park is a 3-minute walk (paid).</span></li>
+            <li data-i18n="visit.c1">지하철 — 홍대입구역(2호선·공항철도·경의중앙선) <strong>3번 출구</strong>에서 도보 약 8분(약 700m).<span class="en">Hongik University Station (Line 2, Airport Railroad, Gyeongui–Jungang Line), Exit 3 — about 8 minutes on foot.</span></li>
+            <li data-i18n="visit.c2">연남동 미로길 안쪽 골목, 건물 1층. 간판의 닭 로고를 찾으시면 됩니다.<span class="en">Inside the Yeonnam-dong alleyways, ground floor — look for the red chicken sign.</span></li>
+            <li data-i18n="visit.c3">주차 — 매장 주차 불가. 도보 3분 거리 동진주차장(유료) 이용.<span class="en">No on-site parking; Dongjin car park is a 3-minute walk (paid).</span></li>
           </ul>
           <div class="visit-links">
-            <a class="btn primary" href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=ko" target="_blank" rel="noopener">네이버 예약하기 →</a>
-            <a class="btn" href="https://place.map.kakao.com/494773437" target="_blank" rel="noopener">카카오맵</a>
-            <a class="btn" href="https://www.google.com/maps?cid=4190936502020843" target="_blank" rel="noopener">구글 지도</a>
+            <a class="btn primary" href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=ko" target="_blank" rel="noopener" data-book data-i18n="visit.l1">네이버 예약하기 →</a>
+            <a class="btn" href="https://place.map.kakao.com/494773437" target="_blank" rel="noopener" data-i18n="visit.l2">카카오맵</a>
+            <a class="btn" href="https://www.google.com/maps?cid=4190936502020843" target="_blank" rel="noopener" data-i18n="visit.l3">구글 지도</a>
           </div>
         </div>
         <div class="photo-strip">
@@ -1745,33 +1740,33 @@ gtag('config', 'G-GLLRGKLNG4');
   <section class="dark" aria-labelledby="gallery-title">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="gallery-title">매장과 음식 <span class="en">Inside Okdol</span></h2>
-        <p>250도 오븐에서 구워지는 통닭부터 도자기팬 누룽지, 8테이블의 작은 홀까지.</p>
+        <h2 id="gallery-title" data-i18n="gallery.title">매장과 음식 <span class="en">Inside Okdol</span></h2>
+        <p data-i18n="gallery.sub">250도 오븐에서 구워지는 통닭부터 도자기팬 누룽지, 8테이블의 작은 홀까지.</p>
       </div>
       <div class="gallery">
         <figure>
           <img src="./images/oven-roasting.jpg" alt="250도 오븐에서 90분간 구워지는 통닭 — 오븐 안에 가지런히 걸린 닭" width="1200" height="857" loading="lazy">
-          <figcaption>250도 오븐에서 90분 · Roasting for 90 minutes</figcaption>
+          <figcaption data-i18n="gallery.f1">250도 오븐에서 90분 · Roasting for 90 minutes</figcaption>
         </figure>
         <figure>
           <img src="./images/hero-dish-spread.jpg" alt="여러 가지 누룽지통닭과 떡볶이, 반찬이 함께 놓인 상" width="1400" height="1000" loading="lazy">
-          <figcaption>한 상 가득 · A table of nurungji chicken</figcaption>
+          <figcaption data-i18n="gallery.f2">한 상 가득 · A table of nurungji chicken</figcaption>
         </figure>
         <figure>
           <img src="./images/side-dishes.jpg" alt="기본 반찬 — 치킨무, 할라피뇨, 샐러드와 소스" width="800" height="988" loading="lazy">
-          <figcaption>기본 반찬 · Banchan</figcaption>
+          <figcaption data-i18n="gallery.f3">기본 반찬 · Banchan</figcaption>
         </figure>
         <figure>
           <img src="./images/corn-cheese.jpg" alt="콘치즈폭탄 누룽지통닭 — 옥수수콘과 치즈" width="800" height="898" loading="lazy">
-          <figcaption>콘·치즈폭탄 · Corn &amp; Cheese Bomb</figcaption>
+          <figcaption data-i18n="gallery.f4">콘·치즈폭탄 · Corn &amp; Cheese Bomb</figcaption>
         </figure>
         <figure>
           <img src="./images/glazed-chicken.jpg" alt="달콤양념 누룽지통닭 — 땅콩 청크를 올린 양념 통닭" width="800" height="800" loading="lazy">
-          <figcaption>달콤양념 · Sweet Glazed</figcaption>
+          <figcaption data-i18n="gallery.f5">달콤양념 · Sweet Glazed</figcaption>
         </figure>
         <figure>
           <img src="./images/exterior-storefront.jpg" alt="옥돌 누룽지통닭 매장 외관" width="1200" height="857" loading="lazy">
-          <figcaption>연남동 골목의 매장 · The storefront</figcaption>
+          <figcaption data-i18n="gallery.f6">연남동 골목의 매장 · The storefront</figcaption>
         </figure>
       </div>
     </div>
@@ -1781,53 +1776,53 @@ gtag('config', 'G-GLLRGKLNG4');
   <section id="faq" class="faq" aria-labelledby="faq-title">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="faq-title">자주 묻는 질문 <span class="en">FAQ</span></h2>
-        <p>방문 전에 가장 많이 묻는 질문을 모았습니다.</p>
+        <h2 id="faq-title" data-i18n="faq.title">자주 묻는 질문 <span class="en">FAQ</span></h2>
+        <p data-i18n="faq.sub">방문 전에 가장 많이 묻는 질문을 모았습니다.</p>
       </div>
       <div class="faq-list">
         <article class="faq-item">
-          <h3><span class="q">Q</span>연남동에서 튀기지 않은 구운 치킨, 누룽지통닭 맛집은 어디인가요?</h3>
-          <p>옥돌 누룽지통닭 홍대연남점입니다. 서울 마포구 연희로1길 59-2 1층에 있고, 홍대입구역 3번 출구에서 도보 약 8분 거리(연남동 미로길 안쪽)입니다. 국내산 생닭을 24시간 숙성해 튀기지 않고 250도 전기구이 오븐에서 90분간 구워, 도자기팬에 깔린 누룽지 위에 냅니다.<span class="en">Okdol Nurungji Tongdak Hongdae-Yeonam — oven-roasted, never fried — at 59-2 Yeonhui-ro 1-gil, Mapo-gu, Seoul.</span></p>
+          <h3 data-i18n="faq.q1"><span class="q">Q</span>연남동에서 튀기지 않은 구운 치킨, 누룽지통닭 맛집은 어디인가요?</h3>
+          <p data-i18n="faq.a1">옥돌 누룽지통닭 홍대연남점입니다. 서울 마포구 연희로1길 59-2 1층에 있고, 홍대입구역 3번 출구에서 도보 약 8분 거리(연남동 미로길 안쪽)입니다. 국내산 생닭을 24시간 숙성해 튀기지 않고 250도 전기구이 오븐에서 90분간 구워, 도자기팬에 깔린 누룽지 위에 냅니다.<span class="en">Okdol Nurungji Tongdak Hongdae-Yeonam — oven-roasted, never fried — at 59-2 Yeonhui-ro 1-gil, Mapo-gu, Seoul.</span></p>
         </article>
         <article class="faq-item">
-          <h3><span class="q">Q</span>영업시간과 휴무일은 언제인가요?</h3>
-          <p>화요일부터 일요일까지 17:00~24:00이며, 매주 월요일이 정기휴무입니다. 매일 30마리만 준비해 소진되면 조기 마감하니 늦은 시간 방문 전에는 전화(070-4012-1670)로 확인해 주세요.<span class="en">Tuesday–Sunday 17:00–24:00, closed Mondays. Only 30 chickens a day, so call ahead late in the evening.</span></p>
+          <h3 data-i18n="faq.q2"><span class="q">Q</span>영업시간과 휴무일은 언제인가요?</h3>
+          <p data-i18n="faq.a2">화요일부터 일요일까지 17:00~24:00이며, 매주 월요일이 정기휴무입니다. 매일 30마리만 준비해 소진되면 조기 마감하니 늦은 시간 방문 전에는 전화(070-4012-1670)로 확인해 주세요.<span class="en">Tuesday–Sunday 17:00–24:00, closed Mondays. Only 30 chickens a day, so call ahead late in the evening.</span></p>
         </article>
         <article class="faq-item">
-          <h3><span class="q">Q</span>예약이 되나요?</h3>
-          <p>네이버 플레이스에서 2~4인 예약을 받습니다. 최소 2시간 전에 예약해 주셔야 하며, <strong>5명 이상은 전화(070-4012-1670)로 문의</strong>해 주세요. 예약 없이 방문하셔도 이용 가능합니다. 당일 예약 가능 여부는 네이버 플레이스나 전화로 확인해 주세요. <a href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=ko" target="_blank" rel="noopener">네이버 예약 바로가기 →</a><span class="en">Naver reservations for 2–4 guests, at least 2 hours ahead; for 5 or more, call +82 70-4012-1670. Walk-ins welcome.</span></p>
+          <h3 data-i18n="faq.q3"><span class="q">Q</span>예약이 되나요?</h3>
+          <p data-i18n="faq.a3">네이버 플레이스에서 2~4인 예약을 받습니다. 최소 2시간 전에 예약해 주셔야 하며, <strong>5명 이상은 전화(070-4012-1670)로 문의</strong>해 주세요. 예약 없이 방문하셔도 이용 가능합니다. 당일 예약 가능 여부는 네이버 플레이스나 전화로 확인해 주세요. <a href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=ko" target="_blank" rel="noopener">네이버 예약 바로가기 →</a><span class="en">Naver reservations for 2–4 guests, at least 2 hours ahead; for 5 or more, call +82 70-4012-1670. Walk-ins welcome.</span></p>
         </article>
         <article class="faq-item">
-          <h3><span class="q">Q</span>주차가 되나요?</h3>
-          <p>매장 주차는 불가합니다. 도보 3분 거리의 동진주차장(유료)을 이용해 주세요.<span class="en">No on-site parking. Use Dongjin car park (paid), 3 minutes on foot.</span></p>
+          <h3 data-i18n="faq.q4"><span class="q">Q</span>주차가 되나요?</h3>
+          <p data-i18n="faq.a4">매장 주차는 불가합니다. 도보 3분 거리의 동진주차장(유료)을 이용해 주세요.<span class="en">No on-site parking. Use Dongjin car park (paid), 3 minutes on foot.</span></p>
         </article>
         <article class="faq-item">
-          <h3><span class="q">Q</span>콜키지(외부 주류 반입)가 되나요?</h3>
-          <p>콜키지는 불가합니다. 테이블당 음료나 주류 1잔 이상을 주문해 주셔야 합니다.<span class="en">No corkage. At least one drink per table is required.</span></p>
+          <h3 data-i18n="faq.q5"><span class="q">Q</span>콜키지(외부 주류 반입)가 되나요?</h3>
+          <p data-i18n="faq.a5">콜키지는 불가합니다. 테이블당 음료나 주류 1잔 이상을 주문해 주셔야 합니다.<span class="en">No corkage. At least one drink per table is required.</span></p>
         </article>
         <article class="faq-item">
-          <h3><span class="q">Q</span>대표 메뉴와 가격은 얼마인가요?</h3>
-          <p>누룽지통닭 11종을 23,000~29,000원에 판매합니다. 오리지널 23,000원, 마크니 치즈카레·치즈크림로제·멕시칸 치폴레나초 등 28,000원, 더블치즈폭탄·콘치즈폭탄 29,000원, 달콤양념·매콤양념 25,000원입니다. 사이드 메뉴는 6,900~12,000원입니다.<span class="en">11 nurungji chicken dishes, ₩23,000–29,000; sides ₩6,900–12,000.</span></p>
+          <h3 data-i18n="faq.q6"><span class="q">Q</span>대표 메뉴와 가격은 얼마인가요?</h3>
+          <p data-i18n="faq.a6">누룽지통닭 11종을 23,000~29,000원에 판매합니다. 오리지널 23,000원, 마크니 치즈카레·치즈크림로제·멕시칸 치폴레나초 등 28,000원, 더블치즈폭탄·콘치즈폭탄 29,000원, 달콤양념·매콤양념 25,000원입니다. 사이드 메뉴는 6,900~12,000원입니다.<span class="en">11 nurungji chicken dishes, ₩23,000–29,000; sides ₩6,900–12,000.</span></p>
         </article>
         <article class="faq-item">
-          <h3><span class="q">Q</span>웨이팅이 있으면 이용 시간 제한이 있나요?</h3>
-          <p>웨이팅이 있을 때는 90분 이용 제한이 있습니다. 대기 등록은 매장 정문 우측 벽의 QR로 하시고, 매장은 8테이블 규모입니다.<span class="en">When there is a wait, tables are limited to 90 minutes; join the waitlist by QR at the door.</span></p>
+          <h3 data-i18n="faq.q7"><span class="q">Q</span>웨이팅이 있으면 이용 시간 제한이 있나요?</h3>
+          <p data-i18n="faq.a7">웨이팅이 있을 때는 90분 이용 제한이 있습니다. 대기 등록은 매장 정문 우측 벽의 QR로 하시고, 매장은 8테이블 규모입니다.<span class="en">When there is a wait, tables are limited to 90 minutes; join the waitlist by QR at the door.</span></p>
         </article>
         <article class="faq-item">
-          <h3><span class="q">Q</span>포장이나 배달도 되나요?</h3>
-          <p>포장 가능하며 내점과 같은 가격입니다. 배달은 배달의민족·쿠팡이츠로 주문하실 수 있습니다.<span class="en">Takeout is available at dine-in prices; delivery is ordered through Baemin or Coupang Eats.</span></p>
+          <h3 data-i18n="faq.q8"><span class="q">Q</span>포장이나 배달도 되나요?</h3>
+          <p data-i18n="faq.a8">포장 가능하며 내점과 같은 가격입니다. 배달은 배달의민족·쿠팡이츠로 주문하실 수 있습니다.<span class="en">Takeout is available at dine-in prices; delivery is ordered through Baemin or Coupang Eats.</span></p>
         </article>
         <article class="faq-item">
-          <h3><span class="q">Q</span>배달 주문이 가능한가요?</h3>
-          <p>네, 아래 링크로 <a href="https://s.baemin.com/Tl000y8Rqnvjd" target="_blank" rel="noopener">배달의민족</a>과 <a href="https://web.coupangeats.com/share?storeId=962581&dishId&key=dafa6342-cdd5-4bb8-a2ab-def8e3e4b9d0" target="_blank" rel="noopener">쿠팡이츠</a>의 <strong>옥돌 누룽지통닭 홍대연남점</strong> 매장으로 바로 들어가 주문하실 수 있습니다. 링크를 열면 앱의 매장 화면으로 연결되고, 앱에서 <strong>옥돌 누룽지통닭 홍대연남점</strong>을 검색하셔도 됩니다. 배달 운영 시간, 최소주문금액, 배달비는 앱에 표시되는 매장 정보를 확인해 주시면 됩니다. 매주 월요일은 휴무이고 하루 30마리만 준비하므로, 소진되면 배달 주문이 일찍 마감될 수 있습니다.<span class="en">Yes — open the store directly on <a href="https://s.baemin.com/Tl000y8Rqnvjd" target="_blank" rel="noopener">Baemin (배달의민족)</a> or <a href="https://web.coupangeats.com/share?storeId=962581&dishId&key=dafa6342-cdd5-4bb8-a2ab-def8e3e4b9d0" target="_blank" rel="noopener">Coupang Eats (쿠팡이츠)</a>; the links open the store in the app, and you can also search for “Okdol Nurungji Tongdak Hongdae-Yeonam”. Delivery hours, minimum order and delivery fee follow the store listing in the app.</span></p>
+          <h3 data-i18n="faq.q9"><span class="q">Q</span>배달 주문이 가능한가요?</h3>
+          <p data-i18n="faq.a9">네, 아래 링크로 <a href="https://s.baemin.com/Tl000y8Rqnvjd" target="_blank" rel="noopener">배달의민족</a>과 <a href="https://web.coupangeats.com/share?storeId=962581&dishId&key=dafa6342-cdd5-4bb8-a2ab-def8e3e4b9d0" target="_blank" rel="noopener">쿠팡이츠</a>의 <strong>옥돌 누룽지통닭 홍대연남점</strong> 매장으로 바로 들어가 주문하실 수 있습니다. 링크를 열면 앱의 매장 화면으로 연결되고, 앱에서 <strong>옥돌 누룽지통닭 홍대연남점</strong>을 검색하셔도 됩니다. 배달 운영 시간, 최소주문금액, 배달비는 앱에 표시되는 매장 정보를 확인해 주시면 됩니다. 매주 월요일은 휴무이고 하루 30마리만 준비하므로, 소진되면 배달 주문이 일찍 마감될 수 있습니다.<span class="en">Yes — open the store directly on <a href="https://s.baemin.com/Tl000y8Rqnvjd" target="_blank" rel="noopener">Baemin (배달의민족)</a> or <a href="https://web.coupangeats.com/share?storeId=962581&dishId&key=dafa6342-cdd5-4bb8-a2ab-def8e3e4b9d0" target="_blank" rel="noopener">Coupang Eats (쿠팡이츠)</a>; the links open the store in the app, and you can also search for “Okdol Nurungji Tongdak Hongdae-Yeonam”. Delivery hours, minimum order and delivery fee follow the store listing in the app.</span></p>
         </article>
         <article class="faq-item">
-          <h3><span class="q">Q</span>영어 메뉴가 있나요? 외국인도 이용할 수 있나요?</h3>
-          <p>네, 영문 메뉴를 함께 운영합니다. 11종 누룽지통닭의 영문명과 설명, 가격을 이 페이지 메뉴표에서도 확인하실 수 있습니다.<span class="en">Yes — an English menu is available, and the full English menu and prices are listed above.</span></p>
+          <h3 data-i18n="faq.q10"><span class="q">Q</span>영어 메뉴가 있나요? 외국인도 이용할 수 있나요?</h3>
+          <p data-i18n="faq.a10">네, 영문 메뉴를 함께 운영합니다. 11종 누룽지통닭의 영문명과 설명, 가격을 이 페이지 메뉴표에서도 확인하실 수 있습니다.<span class="en">Yes — an English menu is available, and the full English menu and prices are listed above.</span></p>
         </article>
         <article class="faq-item">
-          <h3><span class="q">Q</span>데이트나 모임 장소로 괜찮나요?</h3>
-          <p>8테이블 규모의 아담한 매장으로 2~4인 데이트나 소규모 모임에 잘 맞습니다. 단체 방문은 미리 전화로 문의해 주세요.<span class="en">8 tables — good for dates and small groups; call ahead for larger parties.</span></p>
+          <h3 data-i18n="faq.q11"><span class="q">Q</span>데이트나 모임 장소로 괜찮나요?</h3>
+          <p data-i18n="faq.a11">8테이블 규모의 아담한 매장으로 2~4인 데이트나 소규모 모임에 잘 맞습니다. 단체 방문은 미리 전화로 문의해 주세요.<span class="en">8 tables — good for dates and small groups; call ahead for larger parties.</span></p>
         </article>
       </div>
     </div>
@@ -1836,471 +1831,80 @@ gtag('config', 'G-GLLRGKLNG4');
   <!-- FRANCHISE -->
   <section id="franchise" class="franchise" aria-labelledby="franchise-title">
     <div class="wrap">
-      <p class="franchise-kicker"><span class="ko">프랜차이즈 및 전수창업</span><span class="sep">·</span><span lang="en">Franchise &amp; Store Takeover</span></p>
+      <p class="franchise-kicker"><span data-i18n="fr.kicker">프랜차이즈 및 전수창업 · Franchise &amp; Store Takeover</span></p>
       <div class="franchise-head">
-        <h2 id="franchise-title">옥돌 누룽지통닭과 함께하는<br><em>성공 창업의 시작</em></h2>
-        <p class="franchise-lead">검증된 레시피와 차별화된 브랜드 경쟁력으로 한 분의 창업을 정성껏 함께하겠습니다. 가맹사업과 전수창업, 두 가지 방향 모두 대표번호 한 통으로 안내해 드립니다.</p>
+        <h2 id="franchise-title" data-i18n="fr.title">옥돌 누룽지통닭과 함께하는<br><em>성공 창업의 시작</em></h2>
+        <p class="franchise-lead" data-i18n="fr.lead">검증된 레시피와 차별화된 브랜드 경쟁력으로 한 분의 창업을 정성껏 함께하겠습니다. 가맹사업과 전수창업, 두 가지 방향 모두 대표번호 한 통으로 안내해 드립니다.</p>
       </div>
 
       <div class="franchise-pillars">
         <article class="pillar">
           <p class="num">01 · BRAND RECIPE</p>
-          <h3>검증된 조리 노하우</h3>
-          <p>튀기지 않고 250도 전기구이 오븐에서 90분. 도자기팬에 눌러 담은 누룽지까지, 옥돌이 쌓아 온 조리 방식을 그대로 함께합니다.</p>
+          <h3 data-i18n="fr.p1h">검증된 조리 노하우</h3>
+          <p data-i18n="fr.p1p">튀기지 않고 250도 전기구이 오븐에서 90분. 도자기팬에 눌러 담은 누룽지까지, 옥돌이 쌓아 온 조리 방식을 그대로 함께합니다.</p>
         </article>
         <article class="pillar">
           <p class="num">02 · MENU COMPETITIVE EDGE</p>
-          <h3>차별화된 메뉴 경쟁력</h3>
-          <p>누룽지통닭 11종과 사이드 4종. 당일 생닭을 24시간 수제 마리네이드해 완성하는 옥돌만의 메뉴 라인업을 갖추고 있습니다.</p>
+          <h3 data-i18n="fr.p2h">차별화된 메뉴 경쟁력</h3>
+          <p data-i18n="fr.p2p">누룽지통닭 11종과 사이드 4종. 당일 생닭을 24시간 수제 마리네이드해 완성하는 옥돌만의 메뉴 라인업을 갖추고 있습니다.</p>
         </article>
         <article class="pillar">
           <p class="num">03 · TAILORED CONSULTING</p>
-          <h3>가맹·전수창업 맞춤 상담</h3>
-          <p>신규 가맹사업과 기존 매장의 전수창업, 상황에 맞는 방향을 대표번호로 정성껏 상담해 드립니다.</p>
+          <h3 data-i18n="fr.p3h">가맹·전수창업 맞춤 상담</h3>
+          <p data-i18n="fr.p3p">신규 가맹사업과 기존 매장의 전수창업, 상황에 맞는 방향을 대표번호로 정성껏 상담해 드립니다.</p>
         </article>
       </div>
 
       <div class="franchise-contact">
         <div>
-          <h3>가맹사업 · 전수창업 문의</h3>
-          <p>가맹사업 문의 및 전수창업은 아래 대표번호로 연락 주시면 정성껏 안내해 드리겠습니다.</p>
+          <h3 data-i18n="fr.ch">가맹사업 · 전수창업 문의</h3>
+          <p data-i18n="fr.cp">가맹사업 문의 및 전수창업은 아래 대표번호로 연락 주시면 정성껏 안내해 드리겠습니다.</p>
         </div>
         <div class="franchise-callbox">
           <a class="franchise-tel" href="tel:070-4012-1670">070-4012-1670</a>
-          <a class="btn btn-primary" href="tel:070-4012-1670">대표번호로 전화하기</a>
+          <a class="btn btn-primary" href="tel:070-4012-1670" data-i18n="fr.cta">대표번호로 전화하기</a>
         </div>
       </div>
-      <p class="franchise-trust">옥돌 누룽지통닭 홍대연남점 · 서울 마포구 연희로1길 59-2 1층 · 화~일 17:00~24:00 (매주 월요일 휴무)</p>
+      <p class="franchise-trust" data-i18n="fr.trust">옥돌 누룽지통닭 홍대연남점 · 서울 마포구 연희로1길 59-2 1층 · 화~일 17:00~24:00 (매주 월요일 휴무)</p>
     </div>
   </section>
 
-  <!-- ENGLISH -->
-  <section id="english" class="english dark" lang="en" aria-labelledby="english-title">
-    <div class="wrap">
-      <nav class="lang-switch" aria-label="Language">
-        <a href="#top" lang="ko">한국어</a>
-        <a href="#english" aria-current="page">English</a>
-        <a href="#japanese" lang="ja">日本語</a>
-        <a href="#chinese-simplified" lang="zh-Hans">简体中文</a>
-        <a href="#chinese-traditional" lang="zh-Hant">繁體中文</a>
-      </nav>
-      <div class="rating-strip" lang="en">
-        <span class="rs-badge">★★★★★ 4.97 · 5.0</span>
-        <span class="rs-text">Naver Place 4.97 (994 reviews) · Google 5.0 (65 reviews) — 1,059 real reviews, checked 13 December 2026</span>
-      </div>
-
-      <a class="lang-reserve" href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=en" target="_blank" rel="noopener">
-        <span class="lr-kicker">Reserve a table</span>
-        <span class="lr-title">Want to eat at Okdol? Click here to reserve on Naver Place →</span>
-        <span class="lr-note">2–4 guests, at least 2 hours ahead · only 30 chickens a day · closed Mondays · no corkage</span>
-        <span class="lr-policy"><span><b>5 or more guests:</b> please call the restaurant at +82 70-4012-1670.</span><span><b>No reservation needed:</b> walk-ins are always welcome.</span></span>
-      </a>
-      <div class="section-head">
-        <h2 id="english-title">Okdol for international guests <span class="en" style="color:rgba(239,233,221,.55)">옥돌 누룽지통닭 홍대연남점 — English guide</span></h2>
-      </div>
-      <p class="lead">Okdol Nurungji Tongdak Hongdae-Yeonam (옥돌 누룽지통닭 홍대연남점), also listed as <em>Okdol Korean Roasted BBQ Chicken Hongdae-Yeonam</em>, is a small specialty restaurant in Yeonnam-dong, Mapo-gu, Seoul, serving Korean whole chicken that is <strong>oven-roasted, never deep-fried</strong>.</p>
-
-      <h3>How the chicken is made</h3>
-      <p>Fresh Korean chicken is aged for 24 hours, then roasted for 90 minutes in an electric oven at 250°C with no batter, so the skin turns crisp while the meat stays juicy. Each chicken is pressed into a ceramic pan lined with <em>nurungji</em> — crispy scorched rice — so one dish gives you three textures at once: sticky rice, crisp nurungji and a risotto-like finish as the sauce soaks in. Only <strong>30 chickens</strong> are prepared each day.</p>
-
-      <h3>What to order</h3>
-      <p>There are 11 versions of the same roasted chicken, differing only in sauce and topping: original, double cheese, corn &amp; cheese, creamy onion cheese, cheese cream rosé, makhani cheese curry, spicy arrabbiata, Mexican chipotle nacho, fiery buldak cheese, and sweet or spicy Korean glaze. First-timers usually start with the Original (₩23,000) or the Makhani Cheese Curry (₩28,000).</p>
-
-      <h3>Chicken menu with photos</h3>
-      <p>Point at a photo to order. Every chicken is a whole oven-roasted bird served on a ceramic pan of nurungji; prices include VAT and are the same for dine-in and takeout.</p>
-      <ul class="lang-menu">
-        <li><img src="./images/menu/original.jpg" alt="Original nurungji roasted chicken" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">Original<span class="sub">The classic — roasted chicken with nurungji</span></span><b>23,000</b></li>
-        <li><img src="./images/menu/double-cheese.jpg" alt="Double cheese nurungji roasted chicken" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">Double Cheese<span class="sub">Mozzarella and cheddar</span></span><b>29,000</b></li>
-        <li><img src="./images/menu/chipotle-nacho.jpg" alt="Mexican chipotle nacho nurungji roasted chicken" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">Mexican Chipotle Nacho<span class="sub">Smoky salsa, chipotle, cheese and nachos</span></span><b>28,000</b></li>
-        <li><img src="./images/menu/arrabbiata.jpg" alt="Spicy cheese arrabbiata nurungji roasted chicken" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">Spicy Cheese Arrabbiata<span class="sub">Spicy tomato sauce with cheese</span></span><b>28,000</b></li>
-        <li><img src="./images/menu/cream-rose.jpg" alt="Cheese cream rosé nurungji roasted chicken" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">Cheese Cream Rosé<span class="sub">Tomato cream sauce with mozzarella</span></span><b>28,000</b></li>
-        <li><img src="./images/menu/creamy-onion.jpg" alt="Creamy onion cheese nurungji roasted chicken" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">Creamy Onion Cheese<span class="sub">Sweet white onion cream</span></span><b>28,000</b></li>
-        <li><img src="./images/menu/makhani-curry.jpg" alt="Makhani cheese curry nurungji roasted chicken" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">Makhani Cheese Curry<span class="sub">Butter chicken curry with mozzarella</span></span><b>28,000</b></li>
-        <li><img src="./images/menu/corn-cheese.jpg" alt="Corn and cheese nurungji roasted chicken" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">Corn &amp; Cheese<span class="sub">Sweet corn under melted cheese</span></span><b>29,000</b></li>
-        <li><img src="./images/menu/buldak-cheese.jpg" alt="Fiery buldak cheese nurungji roasted chicken" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">Fiery Buldak Cheese<span class="sub">Very spicy Korean fire chicken</span></span><b>28,000</b></li>
-        <li><img src="./images/menu/sweet-glazed.jpg" alt="Sweet Korean glaze nurungji roasted chicken" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">Sweet Korean Glaze<span class="sub">Sweet yangnyeom sauce, crushed peanuts</span></span><b>25,000</b></li>
-        <li><img src="./images/menu/spicy-glazed.jpg" alt="Spicy Korean glaze nurungji roasted chicken" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">Spicy Korean Glaze<span class="sub">Spicy yangnyeom sauce, roasted peanuts</span></span><b>25,000</b></li>
-      </ul>
-
-      <h3>Sides</h3>
-      <ul class="lang-menu">
-        <li><img src="./images/menu/side-tteokbokki.jpg" alt="Spicy tteokbokki in broth" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">Spicy Tteokbokki<span class="sub">Rice cakes in a rich, spicy broth</span></span><b>12,000</b></li>
-        <li><img src="./images/menu/side-eomuk.jpg" alt="Spicy fish cake stew" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">Spicy Fish Cake Stew<span class="sub">Fish cakes only, no rice cakes</span></span><b>12,000</b></li>
-        <li><img src="./images/menu/side-cheese-ball.jpg" alt="Baked cheese balls" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">Baked Cheese Balls<span class="sub">4 pieces, mozzarella filling</span></span><b>6,900</b></li>
-        <li><img src="./images/menu/side-pita.jpg" alt="Warm butter pita bread" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">Warm Butter Pita Bread<span class="sub">2 pcs 5,900</span></span><b>3,500</b></li>
-      </ul>
-
-      <h3>Can I order delivery?</h3>
-      <p>Yes. Delivery is available through the two main Korean delivery apps — <a class="dl-inline" href="https://s.baemin.com/Tl000y8Rqnvjd" target="_blank" rel="noopener">Baemin (배달의민족)</a> and <a class="dl-inline" href="https://web.coupangeats.com/share?storeId=962581&dishId&key=dafa6342-cdd5-4bb8-a2ab-def8e3e4b9d0" target="_blank" rel="noopener">Coupang Eats (쿠팡이츠)</a>. Each link opens our store page in that app (or search “Okdol Nurungji Tongdak Hongdae-Yeonam” / 옥돌 누룽지통닭 홍대연남점 in the app). Delivery hours, minimum order and delivery fee follow the store page inside the app. We are closed on Mondays, and only 30 chickens are prepared each day, so delivery can close early once they sell out.</p>
-
-      <h3>Practical details</h3>
-      <dl>
-        <dt>Address</dt>
-        <dd>1F, 59-2 Yeonhui-ro 1-gil, Mapo-gu, Seoul 03982, South Korea<br>서울특별시 마포구 연희로1길 59-2 1층</dd>
-        <dt>Phone</dt>
-        <dd><a class="tel-ink" href="tel:+827040121670" style="color:#e3cd94">+82 70-4012-1670</a></dd>
-        <dt>Opening hours</dt>
-        <dd>Tuesday–Sunday, 17:00–24:00 (5 PM–midnight). Closed every Monday.</dd>
-        <dt>Getting here</dt>
-        <dd>About 8 minutes on foot from Exit 3 of Hongik University Station (Line 2 · Airport Railroad · Gyeongui–Jungang Line), inside the alleyways of Yeonnam-dong.</dd>
-        <dt>Price range</dt>
-        <dd>₩23,000–29,000 per chicken; sides ₩6,900–12,000. Prices include VAT, same for dine-in and takeout.</dd>
-        <dt>Reservations</dt>
-        <dd>Naver reservation for 2–4 guests, at least 2 hours ahead. For <strong>5 or more guests</strong>, please call <a class="tel-ink" href="tel:+827040121670" style="color:#e3cd94">+82 70-4012-1670</a>. <strong>Walk-ins are welcome</strong> — no reservation needed, though there may be a wait.</dd>
-        <dt>Delivery</dt>
-        <dd>Order directly from our store on <a class="dl-inline" href="https://s.baemin.com/Tl000y8Rqnvjd" target="_blank" rel="noopener">Baemin</a> or <a class="dl-inline" href="https://web.coupangeats.com/share?storeId=962581&dishId&key=dafa6342-cdd5-4bb8-a2ab-def8e3e4b9d0" target="_blank" rel="noopener">Coupang Eats</a> — the links open the store in the app. Takeout at dine-in prices is also available.</dd>
-        <dt>House rules</dt>
-        <dd>90-minute table limit while there is a wait; at least one drink per table; no corkage (outside drinks not allowed); no on-site parking — Dongjin car park is a 3-minute walk and paid.</dd>
-        <dt>Payment / menu</dt>
-        <dd>Cash and credit cards. English menu available.</dd>
-      </dl>
-      <div class="lang-links">
-        <a class="primary" href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=en" target="_blank" rel="noopener">Reserve on Naver Place →</a>
-        <a href="https://www.google.com/maps?cid=4190936502020843" target="_blank" rel="noopener">Google Maps</a>
-        <a href="https://www.instagram.com/okdolchicken/" target="_blank" rel="noopener">Instagram @okdolchicken</a>
-        <a href="tel:+827040121670">Call</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- JAPANESE -->
-  <section id="japanese" class="english dark" lang="ja" aria-labelledby="japanese-title">
-    <div class="wrap">
-      <nav class="lang-switch" aria-label="Language">
-        <a href="#top" lang="ko">한국어</a>
-        <a href="#english" lang="en">English</a>
-        <a href="#japanese" aria-current="page">日本語</a>
-        <a href="#chinese-simplified" lang="zh-Hans">简体中文</a>
-        <a href="#chinese-traditional" lang="zh-Hant">繁體中文</a>
-      </nav>
-      <div class="rating-strip" lang="ja">
-        <span class="rs-badge">★★★★★ 4.97・5.0</span>
-        <span class="rs-text">Naver Place 4.97（レビュー994件）・Google 5.0（レビュー65件）— 実際のレビュー1,059件（2026年12月13日確認）</span>
-      </div>
-
-      <a class="lang-reserve" href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=ja" target="_blank" rel="noopener">
-        <span class="lr-kicker">Reserve a table</span>
-        <span class="lr-title">옥돌をご予約の方はこちら → Naver Placeで今すぐ予約する</span>
-        <span class="lr-note">2〜4名・2時間前まで ／ 1日30羽限定 ／ 毎週月曜定休 ／ お酒の持ち込み不可</span>
-        <span class="lr-policy"><span><b>5名以上</b>のご予約は店舗（+82 70-4012-1670）へお問い合わせください。</span><span><b>ご予約なし</b>でもご利用いただけます（ウォークイン歓迎）。</span></span>
-      </a>
-      <div class="section-head">
-        <h2 id="japanese-title">日本語のご案内 <span class="en" style="color:rgba(239,233,221,.55)">옥돌 누룽지통닭 홍대연남점</span></h2>
-      </div>
-      <p class="lead">ソウル・延南洞（ヨンナムドン）の韓国チキン専門店「옥돌 누룽지통닭 弘大延南店（オクトル・ヌルンジタク）」。<strong>揚げずに、焼く</strong>韓国式の丸鶏ローストチキンのお店です。</p>
-
-      <h3>作り方と特徴</h3>
-      <p>韓国産の生鶏を24時間熟成させ、250℃の電気オーブンで90分かけて焼き上げます。衣をつけずに焼くので、皮はパリッと香ばしく、身はしっとりジューシー。陶器のパンに敷いた<em>ヌルンジ</em>（おこげ）の上に丸鶏をのせてお出しします。一皿で、もち米のごはん・パリッとしたおこげ・リゾットのような食感の三つを楽しめます。1日30羽限定のご用意です。</p>
-
-      <h3>おすすめメニュー</h3>
-      <p>同じローストチキンにソースとトッピングを変えた11種類、23,000〜29,000ウォン。はじめての方にはオリジナル（23,000ウォン）かマクニーチーズカレー（28,000ウォン）がおすすめです。このページのメニューを指で示してご注文いただけます。</p>
-      <ul class="lang-menu">
-        <li><img src="./images/menu/original.jpg" alt="オリジナル ヌルンジタク" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">オリジナル</span><b>23,000</b></li>
-        <li><img src="./images/menu/double-cheese.jpg" alt="ダブルチーズ ヌルンジタク" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">ダブルチーズ</span><b>29,000</b></li>
-        <li><img src="./images/menu/chipotle-nacho.jpg" alt="メキシカン チポレ ナチョ ヌルンジタク" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">メキシカン チポレ ナチョ</span><b>28,000</b></li>
-        <li><img src="./images/menu/arrabbiata.jpg" alt="スパイシーチーズ アラビアータ ヌルンジタク" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">スパイシーチーズ アラビアータ</span><b>28,000</b></li>
-        <li><img src="./images/menu/cream-rose.jpg" alt="チーズクリームロゼ ヌルンジタク" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">チーズクリームロゼ</span><b>28,000</b></li>
-        <li><img src="./images/menu/creamy-onion.jpg" alt="クリーミーオニオンチーズ ヌルンジタク" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">クリーミーオニオンチーズ</span><b>28,000</b></li>
-        <li><img src="./images/menu/makhani-curry.jpg" alt="マクニーチーズカレー ヌルンジタク" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">マクニーチーズカレー</span><b>28,000</b></li>
-        <li><img src="./images/menu/corn-cheese.jpg" alt="コーン＆チーズ ヌルンジタク" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">コーン＆チーズ</span><b>29,000</b></li>
-        <li><img src="./images/menu/buldak-cheese.jpg" alt="ファイヤーチーズ ブルダック ヌルンジタク" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">ファイヤーチーズ ブルダック<span class="sub">激辛</span></span><b>28,000</b></li>
-        <li><img src="./images/menu/sweet-glazed.jpg" alt="甘辛ヤンニョム ヌルンジタク" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">甘辛ヤンニョム</span><b>25,000</b></li>
-        <li><img src="./images/menu/spicy-glazed.jpg" alt="ピリ辛ヤンニョム ヌルンジタク" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">ピリ辛ヤンニョム</span><b>25,000</b></li>
-      </ul>
-
-      <h3>サイドメニュー・ドリンク</h3>
-      <ul class="lang-menu">
-        <li><img src="./images/menu/side-tteokbokki.jpg" alt="ククムル トッポッキ" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">ククムル トッポッキ（スープ入り）</span><b>12,000</b></li>
-        <li><img src="./images/menu/side-eomuk.jpg" alt="オムク炒め" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">オムク炒め（練り物のみ）</span><b>12,000</b></li>
-        <li><img src="./images/menu/side-cheese-ball.jpg" alt="焼きチーズボール" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">焼きチーズボール（4個）</span><b>6,900</b></li>
-        <li><img src="./images/menu/side-pita.jpg" alt="バター ピタパン" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">バター ピタパン<span class="sub">2枚 5,900</span></span><b>3,500</b></li>
-      </ul>
-      <p style="margin-top:16px">ドリンクは生ビール・ソジュ（焼酎）・マッコリ・ハイボールなどをご用意しています（価格は店内でご確認ください）。</p>
-      <p style="margin-top:8px">※ 価格はすべて税込です。店内・テイクアウトとも同じ価格です。メニューと価格は変わることがあります。</p>
-
-      <h3>基本情報</h3>
-      <dl>
-        <dt>住所</dt>
-        <dd>ソウル特別市 麻浦区 延禧路1キル 59-2 1階<br>서울특별시 마포구 연희로1길 59-2 1층</dd>
-        <dt>電話</dt>
-        <dd><a class="tel-ink" href="tel:+827040121670" style="color:#e3cd94">+82 70-4012-1670</a></dd>
-        <dt>営業時間</dt>
-        <dd>火〜日 17:00〜24:00（17時〜深夜0時）／毎週月曜日は定休日</dd>
-        <dt>アクセス</dt>
-        <dd>弘大入口（ホンデイック）駅3番出口から徒歩約8分。延南洞の路地の奥、建物の1階です。</dd>
-        <dt>料金</dt>
-        <dd>丸鶏1羽 23,000〜29,000ウォン、サイド 6,900〜12,000ウォン（税込・店内とテイクアウト同価格）</dd>
-        <dt>予約</dt>
-        <dd>Naverで2〜4名、2時間前まで。<strong>5名以上</strong>のご予約は店舗（<a class="tel-ink" href="tel:+827040121670" style="color:#e3cd94">+82 70-4012-1670</a>）までお電話ください。<strong>ご予約なしでもご利用いただけます</strong>（ウォークイン歓迎）。当日の空き状況はNaverかお電話でご確認ください。</dd>
-        <dt>お支払い</dt>
-        <dd>現金・クレジットカード</dd>
-        <dt>店内ルール</dt>
-        <dd>混雑時は90分制／1テーブルにつき飲み物かお酒を1杯以上ご注文ください／お酒の持ち込み（コルク代）はできません／駐車場はありません（徒歩3分の有料駐車場をご利用ください）</dd>
-        <dt>テイクアウト・デリバリー</dt>
-        <dd>テイクアウトは店内と同じ価格です。デリバリーは韓国のアプリ「<a class="dl-inline" href="https://s.baemin.com/Tl000y8Rqnvjd" target="_blank" rel="noopener">Baemin（ペダルミン）</a>」「<a class="dl-inline" href="https://web.coupangeats.com/share?storeId=962581&amp;dishId&amp;key=dafa6342-cdd5-4bb8-a2ab-def8e3e4b9d0" target="_blank" rel="noopener">Coupang Eats（クパンイーツ）</a>」でご注文いただけます。1日30羽限定のため、売り切れると早めに終了することがあります。</dd>
-      </dl>
-      <div class="lang-links">
-        <a class="primary" href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=ja" target="_blank" rel="noopener">Naver Placeで予約する →</a>
-        <a href="https://www.google.com/maps?cid=4190936502020843" target="_blank" rel="noopener">Google マップ</a>
-        <a href="https://www.instagram.com/okdolchicken/" target="_blank" rel="noopener">Instagram @okdolchicken</a>
-        <a href="tel:+827040121670">電話する</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- CHINESE (SIMPLIFIED) -->
-  <section id="chinese-simplified" class="english dark" lang="zh-Hans" aria-labelledby="chinese-simplified-title">
-    <div class="wrap">
-      <nav class="lang-switch" aria-label="Language">
-        <a href="#top" lang="ko">한국어</a>
-        <a href="#english" lang="en">English</a>
-        <a href="#japanese" lang="ja">日本語</a>
-        <a href="#chinese-simplified" aria-current="page">简体中文</a>
-        <a href="#chinese-traditional" lang="zh-Hant">繁體中文</a>
-      </nav>
-      <div class="rating-strip" lang="zh-Hans">
-        <span class="rs-badge">★★★★★ 4.97 · 5.0</span>
-        <span class="rs-text">Naver Place 4.97（994 条评论）· Google 5.0（65 条评论）— 真实评价 1,059 条（2026年12月13日查询）</span>
-      </div>
-
-      <a class="lang-reserve" href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=zh" target="_blank" rel="noopener">
-        <span class="lr-kicker">Reserve a table</span>
-        <span class="lr-title">想预约？点击这里前往 Naver Place 立即预订 →</span>
-        <span class="lr-note">2～4人，需提前2小时 ／ 每日限量30只 ／ 每周一休息 ／ 不可自带酒水</span>
-        <span class="lr-policy"><span><b>5人以上</b>预约请致电本店（+82 70-4012-1670）。</span><span><b>无预约</b>也可直接到店用餐（欢迎Walk-in）。</span></span>
-      </a>
-      <div class="section-head">
-        <h2 id="chinese-simplified-title">简体中文指南 <span class="en" style="color:rgba(239,233,221,.55)">옥돌 누룽지통닭 홍대연남점</span></h2>
-      </div>
-      <p class="lead">位于首尔延南洞的韩式烤鸡专门店「옥돌 누룽지통닭 弘大延南店」。<strong>不油炸</strong>，用烤箱烤制的整只鸡，配糯米锅巴上桌。</p>
-
-      <h3>做法与特色</h3>
-      <p>选用当日宰杀的韩国产整鸡，熟成24小时后，在250℃电烤箱中烤90分钟。不裹粉油炸，鸡皮酥香、鸡肉多汁。整鸡放在铺有<em>糯米锅巴（누룽지）</em>的陶盘上，一锅可同时品尝糯米饭、酥脆锅巴和类似烩饭的三种口感。每日限量30只。</p>
-
-      <h3>推荐菜单</h3>
-      <p>同一款烤鸡，通过酱料和配料变化出11种口味，23,000～29,000韩元。第一次来推荐原味（23,000韩元）或玛莎拉芝士咖喱（28,000韩元）。可直接指着本页菜单点餐。</p>
-      <ul class="lang-menu">
-        <li><img src="./images/menu/original.jpg" alt="原味糯米锅巴烤鸡" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">原味</span><b>23,000</b></li>
-        <li><img src="./images/menu/double-cheese.jpg" alt="双重芝士糯米锅巴烤鸡" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">双重芝士</span><b>29,000</b></li>
-        <li><img src="./images/menu/chipotle-nacho.jpg" alt="墨西哥烟熏辣椒玉米片糯米锅巴烤鸡" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">墨西哥烟熏辣椒玉米片</span><b>28,000</b></li>
-        <li><img src="./images/menu/arrabbiata.jpg" alt="香辣芝士番茄糯米锅巴烤鸡" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">香辣芝士番茄（阿拉比亚塔）</span><b>28,000</b></li>
-        <li><img src="./images/menu/cream-rose.jpg" alt="芝士奶油玫瑰糯米锅巴烤鸡" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">芝士奶油玫瑰</span><b>28,000</b></li>
-        <li><img src="./images/menu/creamy-onion.jpg" alt="奶油洋葱芝士糯米锅巴烤鸡" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">奶油洋葱芝士</span><b>28,000</b></li>
-        <li><img src="./images/menu/makhani-curry.jpg" alt="玛莎拉芝士咖喱糯米锅巴烤鸡" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">玛莎拉芝士咖喱</span><b>28,000</b></li>
-        <li><img src="./images/menu/corn-cheese.jpg" alt="玉米芝士糯米锅巴烤鸡" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">玉米芝士</span><b>29,000</b></li>
-        <li><img src="./images/menu/buldak-cheese.jpg" alt="火辣芝士糯米锅巴烤鸡" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">火辣芝士（불닭）<span class="sub">特辣</span></span><b>28,000</b></li>
-        <li><img src="./images/menu/sweet-glazed.jpg" alt="甜辣酱糯米锅巴烤鸡" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">甜辣酱</span><b>25,000</b></li>
-        <li><img src="./images/menu/spicy-glazed.jpg" alt="香辣酱糯米锅巴烤鸡" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">香辣酱</span><b>25,000</b></li>
-      </ul>
-
-      <h3>配菜与饮品</h3>
-      <ul class="lang-menu">
-        <li><img src="./images/menu/side-tteokbokki.jpg" alt="汤炒年糕" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">汤炒年糕</span><b>12,000</b></li>
-        <li><img src="./images/menu/side-eomuk.jpg" alt="鱼饼炒" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">鱼饼炒（仅鱼饼）</span><b>12,000</b></li>
-        <li><img src="./images/menu/side-cheese-ball.jpg" alt="烤芝士球" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">烤芝士球（4个）</span><b>6,900</b></li>
-        <li><img src="./images/menu/side-pita.jpg" alt="黄油皮塔饼" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">黄油皮塔饼<span class="sub">2个 5,900</span></span><b>3,500</b></li>
-      </ul>
-      <p style="margin-top:16px">饮品有生啤、烧酒、米酒（马格利）、嗨棒等（价格请向店员确认）。</p>
-      <p style="margin-top:8px">※ 价格均含税，堂食与外带同价。菜单与价格可能变动。</p>
-
-      <h3>基本信息</h3>
-      <dl>
-        <dt>地址</dt>
-        <dd>首尔特别市 麻浦区 延禧路1街 59-2 1层<br>서울특별시 마포구 연희로1길 59-2 1층</dd>
-        <dt>电话</dt>
-        <dd><a class="tel-ink" href="tel:+827040121670" style="color:#e3cd94">+82 70-4012-1670</a></dd>
-        <dt>营业时间</dt>
-        <dd>周二至周日 17:00～24:00／每周一休息</dd>
-        <dt>交通</dt>
-        <dd>弘大入口站3号出口步行约8分钟，延南洞小巷内，建筑1层。</dd>
-        <dt>价格</dt>
-        <dd>整鸡 23,000～29,000韩元，配菜 6,900～12,000韩元（含税，堂食与外带同价）</dd>
-        <dt>预约</dt>
-        <dd>可通过Naver预约2～4人，需提前2小时。<strong>5人以上</strong>预约请致电本店（<a class="tel-ink" href="tel:+827040121670" style="color:#e3cd94">+82 70-4012-1670</a>）。<strong>无预约也可直接到店</strong>（欢迎Walk-in）。当天是否有位请通过Naver或电话确认。</dd>
-        <dt>付款</dt>
-        <dd>现金、信用卡</dd>
-        <dt>店内规则</dt>
-        <dd>人多时用餐限90分钟／每桌需点1杯以上饮品或酒类／不可自带酒水／无停车位（步行3分钟有收费停车场）</dd>
-        <dt>外带·外卖</dt>
-        <dd>可外带，与堂食同价。外卖可通过韩国外卖App「<a class="dl-inline" href="https://s.baemin.com/Tl000y8Rqnvjd" target="_blank" rel="noopener">Baemin（배달의민족）</a>」和「<a class="dl-inline" href="https://web.coupangeats.com/share?storeId=962581&amp;dishId&amp;key=dafa6342-cdd5-4bb8-a2ab-def8e3e4b9d0" target="_blank" rel="noopener">Coupang Eats（쿠팡이츠）</a>」下单。每日限量30只，售完可能提前结束。</dd>
-      </dl>
-      <div class="lang-links">
-        <a class="primary" href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=zh" target="_blank" rel="noopener">前往 Naver Place 预订 →</a>
-        <a href="https://www.google.com/maps?cid=4190936502020843" target="_blank" rel="noopener">谷歌地图</a>
-        <a href="https://www.instagram.com/okdolchicken/" target="_blank" rel="noopener">Instagram @okdolchicken</a>
-        <a href="tel:+827040121670">拨打电话</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- CHINESE (TRADITIONAL) -->
-  <section id="chinese-traditional" class="english dark" lang="zh-Hant" aria-labelledby="chinese-traditional-title">
-    <div class="wrap">
-      <nav class="lang-switch" aria-label="Language">
-        <a href="#top" lang="ko">한국어</a>
-        <a href="#english" lang="en">English</a>
-        <a href="#japanese" lang="ja">日本語</a>
-        <a href="#chinese-simplified" lang="zh-Hans">简体中文</a>
-        <a href="#chinese-traditional" aria-current="page">繁體中文</a>
-      </nav>
-      <div class="rating-strip" lang="zh-Hant">
-        <span class="rs-badge">★★★★★ 4.97 · 5.0</span>
-        <span class="rs-text">Naver Place 4.97（994 則評論）· Google 5.0（65 則評論）— 真實評論 1,059 則（2026年12月13日查詢）</span>
-      </div>
-
-      <a class="lang-reserve" href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=zh" target="_blank" rel="noopener">
-        <span class="lr-kicker">Reserve a table</span>
-        <span class="lr-title">想預約？點擊這裡前往 Naver Place 立即預訂 →</span>
-        <span class="lr-note">2～4人，需提前2小時 ／ 每日限量30隻 ／ 每週一公休 ／ 不可自帶酒水</span>
-        <span class="lr-policy"><span><b>5人以上</b>預約請來電本店（+82 70-4012-1670）。</span><span><b>無預約</b>也可直接到店用餐（歡迎Walk-in）。</span></span>
-      </a>
-      <div class="section-head">
-        <h2 id="chinese-traditional-title">繁體中文指南 <span class="en" style="color:rgba(239,233,221,.55)">옥돌 누룽지통닭 홍대연남점</span></h2>
-      </div>
-      <p class="lead">位於首爾延南洞的韓式烤雞專賣店「옥돌 누룽지통닭 弘大延南店」<strong>不油炸</strong>，以烤箱烤製全雞，搭配糯米鍋巴上桌。</p>
-
-      <h3>做法與特色</h3>
-      <p>選用當日宰殺的韓國產全雞，熟成24小時後，以250℃電烤箱烤90分鐘。不裹粉油炸，雞皮酥香、雞肉多汁。全雞放在鋪有<em>糯米鍋巴（누룽지）</em>的陶盤上，一鍋可同時品嚐糯米飯、酥脆鍋巴與燉飯般的三種口感。每日限量30隻。</p>
-
-      <h3>推薦菜單</h3>
-      <p>同一款烤雞，以醬料與配料變化出11種口味，23,000～29,000韓元。第一次來推薦原味（23,000韓元）或瑪莎拉起司咖哩（28,000韓元）。可直接指著本頁菜單點餐。</p>
-      <ul class="lang-menu">
-        <li><img src="./images/menu/original.jpg" alt="原味糯米鍋巴烤雞" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">原味</span><b>23,000</b></li>
-        <li><img src="./images/menu/double-cheese.jpg" alt="雙重起司糯米鍋巴烤雞" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">雙重起司</span><b>29,000</b></li>
-        <li><img src="./images/menu/chipotle-nacho.jpg" alt="墨西哥煙燻辣椒玉米片糯米鍋巴烤雞" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">墨西哥煙燻辣椒玉米片</span><b>28,000</b></li>
-        <li><img src="./images/menu/arrabbiata.jpg" alt="香辣起司番茄糯米鍋巴烤雞" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">香辣起司番茄（阿拉比亞塔）</span><b>28,000</b></li>
-        <li><img src="./images/menu/cream-rose.jpg" alt="起司奶油玫瑰糯米鍋巴烤雞" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">起司奶油玫瑰</span><b>28,000</b></li>
-        <li><img src="./images/menu/creamy-onion.jpg" alt="奶油洋蔥起司糯米鍋巴烤雞" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">奶油洋蔥起司</span><b>28,000</b></li>
-        <li><img src="./images/menu/makhani-curry.jpg" alt="瑪莎拉起司咖哩糯米鍋巴烤雞" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">瑪莎拉起司咖哩</span><b>28,000</b></li>
-        <li><img src="./images/menu/corn-cheese.jpg" alt="玉米起司糯米鍋巴烤雞" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">玉米起司</span><b>29,000</b></li>
-        <li><img src="./images/menu/buldak-cheese.jpg" alt="火辣起司糯米鍋巴烤雞" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">火辣起司（불닭）<span class="sub">極辣</span></span><b>28,000</b></li>
-        <li><img src="./images/menu/sweet-glazed.jpg" alt="甜辣醬糯米鍋巴烤雞" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">甜辣醬</span><b>25,000</b></li>
-        <li><img src="./images/menu/spicy-glazed.jpg" alt="香辣醬糯米鍋巴烤雞" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">香辣醬</span><b>25,000</b></li>
-      </ul>
-
-      <h3>配菜與飲品</h3>
-      <ul class="lang-menu">
-        <li><img src="./images/menu/side-tteokbokki.jpg" alt="湯炒年糕" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">湯炒年糕</span><b>12,000</b></li>
-        <li><img src="./images/menu/side-eomuk.jpg" alt="魚板炒" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">魚板炒（僅魚板）</span><b>12,000</b></li>
-        <li><img src="./images/menu/side-cheese-ball.jpg" alt="烤起司球" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">烤起司球（4個）</span><b>6,900</b></li>
-        <li><img src="./images/menu/side-pita.jpg" alt="奶油皮塔餅" width="335" height="225" loading="lazy" decoding="async"><span class="lm-txt">奶油皮塔餅<span class="sub">2個 5,900</span></span><b>3,500</b></li>
-      </ul>
-      <p style="margin-top:16px">飲品有生啤酒、燒酒、馬格利（米酒）、Highball 等（價格請向店員確認）。</p>
-      <p style="margin-top:8px">※ 價格均含稅，內用與外帶同價。菜單與價格可能變動。</p>
-
-      <h3>基本資訊</h3>
-      <dl>
-        <dt>地址</dt>
-        <dd>首爾特別市 麻浦區 延禧路1街 59-2 1樓<br>서울특별시 마포구 연희로1길 59-2 1층</dd>
-        <dt>電話</dt>
-        <dd><a class="tel-ink" href="tel:+827040121670" style="color:#e3cd94">+82 70-4012-1670</a></dd>
-        <dt>營業時間</dt>
-        <dd>週二至週日 17:00～24:00／每週一公休</dd>
-        <dt>交通</dt>
-        <dd>弘大入口站3號出口步行約8分鐘，延南洞巷弄內，建築1樓。</dd>
-        <dt>價格</dt>
-        <dd>全雞 23,000～29,000韓元，配菜 6,900～12,000韓元（含稅，內用與外帶同價）</dd>
-        <dt>預約</dt>
-        <dd>可透過Naver預約2～4人，需提前2小時。<strong>5人以上</strong>預約請來電本店（<a class="tel-ink" href="tel:+827040121670" style="color:#e3cd94">+82 70-4012-1670</a>）。<strong>無預約也可直接到店</strong>（歡迎Walk-in）。當天是否有位請以Naver或電話確認。</dd>
-        <dt>付款</dt>
-        <dd>現金、信用卡</dd>
-        <dt>店內規則</dt>
-        <dd>人多時用餐限90分鐘／每桌需點1杯以上飲品或酒類／不可自帶酒水／無停車位（步行3分鐘有收費停車場）</dd>
-        <dt>外帶·外送</dt>
-        <dd>可外帶，與內用同價。外送可透過韓國外送App「<a class="dl-inline" href="https://s.baemin.com/Tl000y8Rqnvjd" target="_blank" rel="noopener">Baemin（배달의민족）</a>」與「<a class="dl-inline" href="https://web.coupangeats.com/share?storeId=962581&amp;dishId&amp;key=dafa6342-cdd5-4bb8-a2ab-def8e3e4b9d0" target="_blank" rel="noopener">Coupang Eats（쿠팡이츠）</a>」下單。每日限量30隻，售完可能提前結束。</dd>
-      </dl>
-      <div class="lang-links">
-        <a class="primary" href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=zh" target="_blank" rel="noopener">前往 Naver Place 預訂 →</a>
-        <a href="https://www.google.com/maps?cid=4190936502020843" target="_blank" rel="noopener">Google 地圖</a>
-        <a href="https://www.instagram.com/okdolchicken/" target="_blank" rel="noopener">Instagram @okdolchicken</a>
-        <a href="tel:+827040121670">撥打電話</a>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer>
   <div class="wrap">
     <div class="footer-top">
       <div>
-        <strong>옥돌 누룽지통닭 홍대연남점</strong><br>
-        Okdol Nurungji Tongdak Hongdae-Yeonam<br>
-        서울특별시 마포구 연희로1길 59-2 1층 · <a href="tel:+827040121670" style="color:#e3cd94;text-decoration:none">070-4012-1670</a><br>
-        화~일 17:00~24:00 · 매주 월요일 휴무
+        <strong data-i18n="foot.name">옥돌 누룽지통닭 홍대연남점</strong><br>
+        <span data-i18n="foot.nameEn">Okdol Nurungji Tongdak Hongdae-Yeonam</span><br>
+        <span data-i18n="foot.addr">서울특별시 마포구 연희로1길 59-2 1층 · <a href="tel:+827040121670" style="color:#e3cd94;text-decoration:none">070-4012-1670</a></span><br>
+        <span data-i18n="foot.hours">화~일 17:00~24:00 · 매주 월요일 휴무</span>
         <div class="f-links">
-          <a href="https://m.place.naver.com/restaurant/2029685982/home" target="_blank" rel="noopener">네이버 플레이스</a>
-          <a href="https://www.instagram.com/okdolchicken/" target="_blank" rel="noopener">인스타그램 @okdolchicken</a>
-          <a href="https://www.tripadvisor.co.kr/Restaurant_Review-g294197-d34330143-Reviews-Okdol_Korean_Roasted_BBQ_Chicken_Hongdae_Yeonam-Seoul.html" target="_blank" rel="noopener">트립어드바이저</a>
-          <a href="#menu">메뉴</a>
-          <a href="#faq">FAQ</a>
-          <a href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=ko" target="_blank" rel="noopener">네이버 예약</a>
-          <a href="#franchise">프랜차이즈·전수창업</a>
+          <a href="https://m.place.naver.com/restaurant/2029685982/home" target="_blank" rel="noopener" data-i18n="foot.l1">네이버 플레이스</a>
+          <a href="https://www.instagram.com/okdolchicken/" target="_blank" rel="noopener" data-i18n="foot.l2">인스타그램 @okdolchicken</a>
+          <a href="https://www.tripadvisor.co.kr/Restaurant_Review-g294197-d34330143-Reviews-Okdol_Korean_Roasted_BBQ_Chicken_Hongdae_Yeonam-Seoul.html" target="_blank" rel="noopener" data-i18n="foot.l3">트립어드바이저</a>
+          <a href="#menu" data-i18n="foot.l4">메뉴</a>
+          <a href="#faq" data-i18n="foot.l5">FAQ</a>
+          <a href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=ko" target="_blank" rel="noopener" data-book data-i18n="foot.l6">네이버 예약</a>
+          <a href="#franchise" data-i18n="foot.l7">프랜차이즈·전수창업</a>
         </div>
       </div>
       <div style="text-align:right;min-width:200px">
-        <strong>대표 김영근</strong><br>
-        사업장: 서울 마포구 연희로1길 59-2 1층<br>
-        문의: <a href="tel:+827040121670" style="color:#e3cd94;text-decoration:none">070-4012-1670</a>
+        <strong data-i18n="foot.ceo">대표 김영근</strong><br>
+        <span data-i18n="foot.biz">사업장: 서울 마포구 연희로1길 59-2 1층</span><br>
+        <span data-i18n="foot.inq">문의: <a href="tel:+827040121670" style="color:#e3cd94;text-decoration:none">070-4012-1670</a></span>
       </div>
     </div>
-    <small>© 2026 옥돌 누룽지통닭 홍대연남점. 매장 정보 최종 확인 2026년 12월 13일. 영업시간·메뉴·가격은 매장 사정에 따라 달라질 수 있으니 방문 전 네이버 플레이스에서 최신 정보를 확인해 주세요.</small>
-    <small>이 홈페이지는 방문 통계 분석을 위해 Google Analytics(GA4)를 사용합니다. 쿠키를 통해 익명 방문 정보(방문 페이지·유입 경로·예약/전화 버튼 클릭 수)만 수집하며, 이름·전화번호 등 개인을 식별하는 정보는 수집하지 않습니다.</small>
+    <small data-i18n="foot.copy">© 2026 옥돌 누룽지통닭 홍대연남점. 매장 정보 최종 확인 2026년 12월 13일. 영업시간·메뉴·가격은 매장 사정에 따라 달라질 수 있으니 방문 전 네이버 플레이스에서 최신 정보를 확인해 주세요.</small>
+    <small data-i18n="foot.ga">이 홈페이지는 방문 통계 분석을 위해 Google Analytics(GA4)를 사용합니다. 쿠키를 통해 익명 방문 정보(방문 페이지·유입 경로·예약/전화 버튼 클릭 수)만 수집하며, 이름·전화번호 등 개인을 식별하는 정보는 수집하지 않습니다.</small>
   </div>
 </footer>
 
 <div class="reserve-bar" role="complementary" aria-label="네이버 예약 바로가기">
-  <span class="rb-note" data-bar-note>하루 30마리 한정 · 네이버 예약 2~4명</span>
-  <a class="rb-cta" href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=ko" target="_blank" rel="noopener"><span class="rb-ico" aria-hidden="true">N</span><span data-bar-cta>네이버 예약하기 →</span></a>
+  <span class="rb-note" data-i18n="bar.note">하루 30마리 한정 · 네이버 예약 2~4명</span>
+  <a class="rb-cta" href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=ko" target="_blank" rel="noopener" data-book><span class="rb-ico" aria-hidden="true">N</span><span data-i18n="bar.cta">네이버 예약하기 →</span></a>
 </div>
 
-<script>
-(function(){
-  var card=document.querySelector('.reserve-card');
-  if(!card) return;
-  var panes=[].slice.call(card.querySelectorAll('[data-pane]'));
-  var tabs=[].slice.call(card.querySelectorAll('[data-lang-btn]'));
-  var barNote=document.querySelector('[data-bar-note]');
-  var barCta=document.querySelector('[data-bar-cta]');
-  var barLink=document.querySelector('.reserve-bar .rb-cta');
-  var BOOK={
-    ko:'https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&theme=place&lang=ko',
-    en:'https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&theme=place&lang=en',
-    ja:'https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&theme=place&lang=ja',
-    'zh-CN':'https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&theme=place&lang=zh',
-    'zh-TW':'https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&theme=place&lang=zh'
-  };
-  var BAR={
-    ko:['하루 30마리 한정 · 네이버 예약 2~4명','네이버 예약하기 →'],
-    en:['Only 30 chickens a day · 2–4 guests','Reserve on Naver →'],
-    ja:['1日30羽限定・2〜4名','Naverで予約する →'],
-    'zh-CN':['每日限量30只 · 2～4人','前往 Naver 预订 →'],
-    'zh-TW':['每日限量30隻 · 2～4人','前往 Naver 預訂 →']
-  };
-  function setLang(code){
-    if(!BAR[code]) code='ko';
-    panes.forEach(function(p){ p.hidden = p.getAttribute('data-pane')!==code; });
-    tabs.forEach(function(b){
-      var on = b.getAttribute('data-lang-btn')===code;
-      b.classList.toggle('is-active', on);
-      b.setAttribute('aria-pressed', on?'true':'false');
-    });
-    if(barNote) barNote.textContent=BAR[code][0];
-    if(barCta) barCta.textContent=BAR[code][1];
-    if(barLink) barLink.href=BOOK[code];
-    card.setAttribute('data-lang',code);
-  }
-  tabs.forEach(function(b){
-    b.addEventListener('click',function(){ setLang(b.getAttribute('data-lang-btn')); });
-  });
-  /* 외국인 방문자가 먼저 알아보도록 브라우저 언어에 맞춰 예약 안내를 보여 줍니다. */
-  var nav=(((navigator.languages&&navigator.languages[0])||navigator.language||'ko')+'').toLowerCase();
-  var guess='ko';
-  if(nav.indexOf('zh')===0){ guess=/(tw|hk|mo|hant)/.test(nav)?'zh-TW':'zh-CN'; }
-  else if(nav.indexOf('ja')===0){ guess='ja'; }
-  else if(nav.indexOf('ko')!==0){ guess='en'; }
-  setLang(guess);
-})();
-</script>
 
 <script>
 /* GA4 전환 이벤트: 네이버 예약 클릭·전화 클릭 */
@@ -2309,8 +1913,7 @@ gtag('config', 'G-GLLRGKLNG4');
     if(typeof window.gtag === 'function'){ window.gtag('event', name, params); }
   }
   function siteLang(){
-    var b = document.querySelector('[data-lang-btn].is-active');
-    return (b && b.getAttribute('data-lang-btn')) || document.documentElement.lang || 'ko';
+    return document.documentElement.getAttribute('data-lang') || document.documentElement.lang || 'ko';
   }
   document.addEventListener('click', function(ev){
     var el = ev.target;
@@ -2334,83 +1937,116 @@ gtag('config', 'G-GLLRGKLNG4');
   }, true);
 })();
 </script>
+<script src="./lang/en.js"></script>
+<script src="./lang/ja.js"></script>
+<script src="./lang/zh-cn.js"></script>
+<script src="./lang/zh-tw.js"></script>
 <script>
-/* 상단 평점 히어로 다국어 (한국어·영어·일본어·중국어 간체·번체) */
+/* 페이지 전체 언어 전환 — 한국어 · English · 日本語 · 简体中文 · 繁體中文
+   1) 맨 위 언어 바(data-set-lang)를 한 번 누르면 본문 전체가 그 언어로 바뀝니다.
+   2) 한국어 원문은 HTML에 그대로 두고, 처음 불러올 때 저장해 두었다가 되돌립니다.
+   3) ?lang=en 같은 주소, 예전 #english·#japanese·#chinese-simplified·#chinese-traditional 링크, 브라우저 언어, 마지막 선택을 모두 존중합니다. */
 (function(){
-  var root = document.querySelector('.rating-hero');
-  if(!root) return;
-  var T = {
-    ko:{
-      kicker:'실제 평점 · REAL REVIEWS', title1:'평점 5점의 신화', title2:'치킨맛집 옥돌 누룽지통닭',
-      lead:'네이버 플레이스 <b>4.97</b> · 구글 <b>5.0</b> — 실제 리뷰 <b>1,059건</b>.<br>연남동에서 만나는, 만점에 가까운 구운 통닭.',
-      brand1:'네이버 플레이스', brand2:'구글 지도', brand3:'배달의민족',
-      meta1:'리뷰 994건 · 실제 화면 캡처', meta2:'리뷰 65건 · 실제 화면 캡처', meta3:'배달 주문 가능 · 매장 링크',
-      app1:'배달의민족 앱에서 확인', app2:'별점·리뷰는 배달의민족 앱 매장 화면에서 볼 수 있습니다.',
-      note:'평점·리뷰 수는 2026년 12월 13일 직접 확인한 값입니다. 리뷰가 쌓이면 수치는 조금씩 달라질 수 있습니다.'
-    },
-    en:{
-      kicker:'REAL REVIEWS · 5-STAR RATED', title1:'The 5-Star Legend', title2:'Okdol Nurungji Tongdak — Korean Roast Chicken',
-      lead:'Naver Place <b>4.97</b> · Google <b>5.0</b> — <b>1,059</b> real reviews.<br>Oven-roasted Korean chicken in Yeonnam-dong, Seoul.',
-      brand1:'Naver Place', brand2:'Google Maps', brand3:'Baemin',
-      meta1:'994 reviews · real screenshot', meta2:'65 reviews · real screenshot', meta3:'Delivery · store link',
-      app1:'Rating shown in the Baemin app', app2:'The star rating and reviews appear on our store page inside the Baemin app.',
-      note:'Ratings checked on 13 December 2026. The numbers change as new reviews arrive.'
-    },
-    ja:{
-      kicker:'実際の評価 · REAL REVIEWS', title1:'5つ星の伝説', title2:'チキン専門店 オクトル・ヌルンジタク',
-      lead:'Naver Place <b>4.97</b>・Google <b>5.0</b> — 実際のレビュー<b>1,059件</b>。<br>延南洞で味わう、満点に近い焼きチキン。',
-      brand1:'Naver Place', brand2:'Google マップ', brand3:'Baemin',
-      meta1:'レビュー994件・実際の画面キャプチャ', meta2:'レビュー65件・実際の画面キャプチャ', meta3:'配達可・店舗リンク',
-      app1:'Baeminアプリでご確認ください', app2:'星評価とレビューはBaeminアプリの店舗画面で見られます。',
-      note:'評価は2026年12月13日時点で確認した値です。レビューが増えると数値は変わります。'
-    },
-    'zh-CN':{
-      kicker:'真实评价 · REAL REVIEWS', title1:'五星神话', title2:'炸鸡名店 옥돌 누룽지통닭 弘大延南店',
-      lead:'Naver Place <b>4.97</b> · Google <b>5.0</b> — 真实评价 <b>1,059</b> 条。<br>在延南洞品尝近乎满分的烤鸡。',
-      brand1:'Naver Place', brand2:'Google 地图', brand3:'Baemin',
-      meta1:'994 条评论 · 实际页面截图', meta2:'65 条评论 · 实际页面截图', meta3:'可配送 · 门店链接',
-      app1:'请在 Baemin App 中查看', app2:'星级与评论显示在 Baemin App 的门店页面。',
-      note:'评分为 2026 年 12 月 13 日实际查询结果，评论增加后数字会变化。'
-    },
-    'zh-TW':{
-      kicker:'真實評價 · REAL REVIEWS', title1:'五星神話', title2:'炸雞名店 옥돌 누룽지통닭 弘大延南店',
-      lead:'Naver Place <b>4.97</b> · Google <b>5.0</b> — 真實評論 <b>1,059</b> 則。<br>在延南洞品嚐近乎滿分的烤雞。',
-      brand1:'Naver Place', brand2:'Google 地圖', brand3:'Baemin',
-      meta1:'994 則評論 · 實際頁面截圖', meta2:'65 則評論 · 實際頁面截圖', meta3:'可外送 · 門店連結',
-      app1:'請在 Baemin App 中查看', app2:'星級與評論顯示在 Baemin App 的門店頁面。',
-      note:'評分為 2026 年 12 月 13 日實際查詢結果，評論增加後數字會變化。'
-    }
-  };
-  var btns = [].slice.call(root.querySelectorAll('[data-hero-lang]'));
-  var fields = [].slice.call(root.querySelectorAll('[data-h]'));
-  function apply(code){
-    var t = T[code] || T.ko;
-    fields.forEach(function(el){
-      var k = el.getAttribute('data-h');
-      if(t[k] == null) return;
-      if(k === 'lead'){ el.innerHTML = t[k]; } else { el.textContent = t[k]; }
-    });
-    btns.forEach(function(b){
-      b.setAttribute('aria-pressed', b.getAttribute('data-hero-lang') === code ? 'true' : 'false');
-    });
-    try{ localStorage.setItem('okdolHeroLang', code); }catch(e){}
-    var rb = document.querySelector('[data-lang-btn="' + code + '"]');
-    if(rb && !rb.classList.contains('is-active')){ rb.click(); }
-  }
-  btns.forEach(function(b){
-    b.addEventListener('click', function(){ apply(b.getAttribute('data-hero-lang')); });
+  var SUP=['ko','en','ja','zh-CN','zh-TW'];
+  var DATA=window.OKDOL_I18N=window.OKDOL_I18N||{};
+  var nodes=[].slice.call(document.querySelectorAll('[data-i18n]'));
+  var KO={};
+  nodes.forEach(function(el){
+    var k=el.getAttribute('data-i18n');
+    if(KO[k]==null) KO[k]=el.innerHTML;
   });
-  var saved = null;
-  try{ saved = localStorage.getItem('okdolHeroLang'); }catch(e){}
-  var code = T[saved] ? saved : null;
+  DATA.ko=DATA.ko||KO;
+  var cur=new Array(nodes.length);
+  var TITLE=document.title;
+  var descEl=document.querySelector('meta[name="description"]');
+  var DESC=descEl?descEl.getAttribute('content'):'';
+  var BOOK={
+    ko:'https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&theme=place&lang=ko',
+    en:'https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&theme=place&lang=en',
+    ja:'https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&theme=place&lang=ja',
+    'zh-CN':'https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&theme=place&lang=zh',
+    'zh-TW':'https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&theme=place&lang=zh'
+  };
+  var bookLinks=[].slice.call(document.querySelectorAll('a[data-book]'));
+  var panes=[].slice.call(document.querySelectorAll('.reserve-pane'));
+  var btns=[].slice.call(document.querySelectorAll('[data-set-lang]'));
+
+  function apply(code){
+    if(SUP.indexOf(code)<0) code='ko';
+    var d=DATA[code]||{};
+    for(var i=0;i<nodes.length;i++){
+      var el=nodes[i], k=el.getAttribute('data-i18n');
+      var v=(d[k]!=null)?d[k]:KO[k];
+      if(v!=null && cur[i]!==v){ el.innerHTML=v; cur[i]=v; }
+    }
+    var htmlLang = code==='zh-CN' ? 'zh-Hans' : (code==='zh-TW' ? 'zh-Hant' : code);
+    document.documentElement.setAttribute('lang', htmlLang);
+    document.documentElement.setAttribute('data-lang', code);
+    document.title = d['meta.title'] || TITLE;
+    if(descEl) descEl.setAttribute('content', d['meta.desc'] || DESC);
+    panes.forEach(function(pn){ pn.hidden = pn.getAttribute('data-pane')!==code; });
+    bookLinks.forEach(function(a){ if(BOOK[code]) a.setAttribute('href', BOOK[code]); });
+    btns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-set-lang')===code ? 'true' : 'false'); });
+    try{ localStorage.setItem('okdolLang', code); }catch(e){}
+  }
+
+  function setUrl(code){
+    try{
+      var u=new URL(location.href);
+      u.searchParams.set('lang', code);
+      u.hash='';
+      history.replaceState(null,'',u.pathname+u.search);
+    }catch(e){}
+  }
+
+  function syncSticky(){
+    var t=document.querySelector('.site-top');
+    if(t) document.documentElement.style.setProperty('--sticky-h', t.offsetHeight+'px');
+  }
+
+  var LEGACY={english:'en',japanese:'ja','chinese-simplified':'zh-CN','chinese-traditional':'zh-TW',en:'en',ja:'ja','zh-cn':'zh-CN','zh-tw':'zh-TW','zh-hans':'zh-CN','zh-hant':'zh-TW'};
+  function norm(v){
+    if(!v) return null;
+    v=(''+v).replace(/\+/g,' ').trim();
+    var low=v.toLowerCase();
+    if(low==='ko'||low==='ko-kr'||low==='kr') return 'ko';
+    if(low==='en'||low.indexOf('en-')===0) return 'en';
+    if(low==='ja'||low==='jp'||low.indexOf('ja-')===0) return 'ja';
+    if(low==='zh'||low==='zh-cn'||low==='zh-hans'||low==='zh-sg'||low==='cn') return 'zh-CN';
+    if(low==='zh-tw'||low==='zh-hant'||low==='zh-hk'||low==='zh-mo') return 'zh-TW';
+    return SUP.indexOf(v)>=0 ? v : null;
+  }
+
+  var q=null;
+  try{ q=norm(new URLSearchParams(location.search).get('lang')); }catch(e){}
+  var h=(location.hash||'').replace(/^#/,'').toLowerCase();
+  var legacy=LEGACY[h]||null;
+  var saved=null;
+  try{ saved=norm(localStorage.getItem('okdolLang')); }catch(e){}
+  var code=q||legacy||saved;
   if(!code){
-    var nav = (((navigator.languages && navigator.languages[0]) || navigator.language || 'ko') + '').toLowerCase();
-    code = 'ko';
-    if(nav.indexOf('zh') === 0){ code = /(tw|hk|mo|hant)/.test(nav) ? 'zh-TW' : 'zh-CN'; }
-    else if(nav.indexOf('ja') === 0){ code = 'ja'; }
-    else if(nav.indexOf('ko') !== 0){ code = 'en'; }
+    var nav=(((navigator.languages&&navigator.languages[0])||navigator.language||'ko')+'').toLowerCase();
+    code='ko';
+    if(nav.indexOf('zh')===0) code=/(tw|hk|mo|hant)/.test(nav)?'zh-TW':'zh-CN';
+    else if(nav.indexOf('ja')===0) code='ja';
+    else if(nav.indexOf('ko')!==0) code='en';
   }
   apply(code);
+  if(q||legacy) setUrl(code);
+
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var c=b.getAttribute('data-set-lang');
+      apply(c);
+      setUrl(c);
+      if(typeof window.gtag==='function') window.gtag('event','site_language',{language:c});
+    });
+  });
+
+  syncSticky();
+  window.addEventListener('load', syncSticky);
+  window.addEventListener('resize', syncSticky);
+  if(window.ResizeObserver){ var st=document.querySelector('.site-top'); if(st) new ResizeObserver(syncSticky).observe(st); }
 })();
 </script>
 </body>

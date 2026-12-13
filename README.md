@@ -1,18 +1,28 @@
 # 옥돌 누룽지통닭 홍대연남점 — 공식 소개 사이트
 
-ChatGPT 검색·Bing·구글 AI 검색에서 매장 정보(주소·영업시간·메뉴·가격·특징·FAQ)를 정확히 읽고 인용할 수 있도록 만든 정적 소개 페이지입니다. 프레임워크나 빌드 과정 없이 `index.html` 하나로 동작합니다.
+ChatGPT 검색·Bing·구글 AI 검색에서 매장 정보(주소·영업시간·메뉴·가격·특징·FAQ)를 정확히 읽고 인용할 수 있도록 만든 정적 소개 페이지입니다. 프레임워크나 빌드 과정 없이 `index.html` + `lang/*.js` 로 동작합니다.
+
+## 다국어 전환 (한국어 · English · 日本語 · 简体中文 · 繁體中文)
+
+맨 위 언어 바에서 하나를 누르면 **본문 전체**(히어로·예약 안내·메뉴·이용 안내·오시는 길·갤러리·FAQ·프랜차이즈·푸터·모바일 하단 바)가 그 언어로 바뀝니다.
+
+- 한국어 원문은 `index.html`에 그대로 있고, 다른 언어는 `lang/*.js` 사전에서 `data-i18n` 키로 찾아 바꿉니다. 번역을 고칠 때는 해당 `lang/` 파일의 문자열만 수정하면 됩니다.
+- `?lang=en`(en·ja·zh-CN·zh-TW) 주소, 예전 `#english`·`#japanese`·`#chinese-simplified`·`#chinese-traditional` 링크, 브라우저 언어, 마지막 선택(`localStorage`)을 모두 존중합니다. 한국어 브라우저는 한국어로 뜹니다.
+- 언어를 바꾸면 네이버 예약 링크의 `lang=` 값과 예약 안내 패널, `<html lang>`, 문서 제목·설명도 함께 바뀝니다.
+- `bash check.sh` 는 본문의 `data-i18n` 키가 네 언어 사전에 모두 있는지도 검사합니다.
 
 ## 폴더 구성
 
 ```
 okdol-website/
-├── index.html          # 전체 페이지(한국어 본문 + 영어 안내 섹션, CSS 포함)
+├── index.html          # 전체 페이지(한국어 본문 + CSS + 언어 전환 스크립트)
+├── lang/               # 언어별 번역 사전 (en.js·ja.js·zh-cn.js·zh-tw.js)
 ├── robots.txt          # OAI-SearchBot·GPTBot·Bingbot·Googlebot 등 Allow: /
 ├── sitemap.xml         # 사이트맵(+이미지 정보)
 ├── favicon.ico
 ├── .nojekyll           # GitHub Pages가 파일을 가공 없이 그대로 서빙하도록
 ├── set-origin.sh       # 배포 후 정식 주소(origin) 채우기
-├── check.sh            # 경로·JSON-LD·필수 정보 자체 점검
+├── check.sh            # 경로·JSON-LD·필수 정보·번역 키 자체 점검
 └── images/             # 매장·음식 사진, 로고, og 이미지 (모두 상대경로 ./images/...)
 ```
 
