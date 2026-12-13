@@ -10,6 +10,7 @@ ChatGPT 검색·Bing·구글 AI 검색에서 매장 정보(주소·영업시간�
 - `?lang=en`(en·ja·zh-CN·zh-TW) 주소, 예전 `#english`·`#japanese`·`#chinese-simplified`·`#chinese-traditional` 링크, 브라우저 언어, 마지막 선택(`localStorage`)을 모두 존중합니다. 한국어 브라우저는 한국어로 뜹니다.
 - 언어를 바꾸면 네이버 예약 링크의 `lang=` 값과 예약 안내 패널, `<html lang>`, 문서 제목·설명도 함께 바뀝니다.
 - `bash check.sh` 는 본문의 `data-i18n` 키가 네 언어 사전에 모두 있는지도 검사합니다.
+- 사전 파일을 고친 뒤에는 `index.html`의 `<script src="./lang/...js?v=YYYYMMDD">` 날짜를 올려 주세요. 방문자 브라우저에 예전 번역이 캐시로 남지 않게 합니다.
 
 ## 폴더 구성
 
