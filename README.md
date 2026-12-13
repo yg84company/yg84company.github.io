@@ -11,6 +11,7 @@ ChatGPT 검색·Bing·구글 AI 검색에서 매장 정보(주소·영업시간�
 - 언어를 바꾸면 네이버 예약 링크의 `lang=` 값과 예약 안내 패널, `<html lang>`, 문서 제목·설명도 함께 바뀝니다.
 - `bash check.sh` 는 본문의 `data-i18n` 키가 네 언어 사전에 모두 있는지도 검사합니다.
 - 사전 파일을 고친 뒤에는 `index.html`의 `<script src="./lang/...js?v=YYYYMMDD">` 날짜를 올려 주세요. 방문자 브라우저에 예전 번역이 캐시로 남지 않게 합니다.
+- **오시는 길 약도 두 장(SVG)도 같은 사전으로 바뀝니다.** `<text>`·`<rect>` 에 `id` 를 붙이고 `data-i18n="map.*"` 키로 연결했습니다. 언어마다 문구 길이가 달라지므로 `index.html`의 `OKDOL_FIT_MAP` 스크립트가 언어를 바꿀 때마다 박스 폭·높이와 글자 크기를 다시 계산합니다(한국어 원본 값은 `data-bx`·`data-bfs` 에 보관). 약도 박스 위치나 크기를 손볼 때는 `BOXES`/`LABELS` 설정의 `padL·padR·maxRight·minX` 도 함께 맞춰 주세요. 영어 주소 줄은 `<tspan>` 으로 두 줄로 나뉩니다(`map.store.addr`).
 
 ## 폴더 구성
 
