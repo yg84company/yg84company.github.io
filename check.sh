@@ -285,14 +285,18 @@ elif BRAND_EN not in m_brand.group(0):
     errors.append(f'상단 로고에 영문 브랜드명 없음: {BRAND_EN}')
 else:
     oks.append('상단 로고 영문 브랜드명 확인')
-if re.search(r'\.brand small\{[^}]*display:\s*none', html):
-    errors.append('상단 로고 영문명을 숨기는 CSS(display:none) 잔존')
+if f'<small class="brand-en-row">{BRAND_EN}</small>' not in html:
+    errors.append('모바일용 영문 브랜드명 줄(.brand-en-row) 없음')
 else:
-    oks.append('상단 로고 영문명 숨김 없음')
-if not re.search(r'\.brand small\{[^}]*white-space:\s*nowrap', html):
-    errors.append('.brand small 에 white-space:nowrap 없음(두 줄로 깨질 수 있음)')
+    oks.append('모바일 영문 브랜드명 줄 확인')
+if not re.search(r'\.brand-en-row\{[^}]*display:block', html):
+    errors.append('좁은 화면에서 .brand-en-row 가 보이지 않음(display:block 없음)')
 else:
-    oks.append('상단 로고 영문명 한 줄 고정(nowrap)')
+    oks.append('좁은 화면 .brand-en-row 표시')
+if not any('white-space:nowrap' in b for b in re.findall(r'\.brand-en-row\{[^}]*\}', html)):
+    errors.append('.brand-en-row 에 white-space:nowrap 없음(두 줄로 깨질 수 있음)')
+else:
+    oks.append('영문 브랜드명 한 줄 고정(nowrap)')
 
 # 10) 이미지 파일 크기 경고
 for f in sorted((root / 'images').glob('*')):
