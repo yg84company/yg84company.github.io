@@ -107,6 +107,7 @@
         if(++done===jobs.length){
           lines.sort();
           report.textContent='AUDIT DONE ('+done+') '+CB+'\n\n'+lines.join('\n');
+          stage.innerHTML='';
         }
       }, 700);
     };
