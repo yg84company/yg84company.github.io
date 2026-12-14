@@ -2,6 +2,10 @@
 
 ChatGPT 검색·Bing·구글 AI 검색에서 매장 정보(주소·영업시간·메뉴·가격·특징·FAQ)를 정확히 읽고 인용할 수 있도록 만든 정적 소개 페이지입니다. 프레임워크나 빌드 과정 없이 `index.html` + `lang/*.js` 로 동작합니다.
 
+- **라이브 주소: <https://okdolchicken.com/>** (`https://www.okdolchicken.com/` 은 apex로 301). 2026-12-14 가비아에서 `okdolchicken.com` 등록 후 GitHub Pages 커스텀 도메인으로 연결했습니다(가비아 DNS: `@` A 4개 = GitHub Pages IP, `www` CNAME = `yg84company.github.io.`, TTL 600).
+- 옛 주소 `https://okdolchicken.mooo.com/` (FreeDNS 무료 서브도메인)은 같은 날 `https://okdolchicken.com` 으로 **URL 리다이렉트**로 돌려 두었습니다. ChatGPT 비즈니스 허브 소유확인 TXT(`openai-business-profile.okdolchicken.mooo.com`)는 그대로 두어야 하므로 그 레코드는 삭제하지 마세요.
+- 사이트 안의 정식 주소는 `set-origin.sh` 로 관리합니다: `bash set-origin.sh https://새주소` → `index.html`·`robots.txt`·`sitemap.xml` 의 canonical·hreflang·og·JSON-LD·사이트맵 주소가 한 번에 바뀝니다(`hongdae/index.html` 리다이렉트는 손으로).
+
 ## 다국어 전환 (한국어 · English · 日本語 · 简体中文 · 繁體中文)
 
 맨 위 언어 바에서 하나를 누르면 **본문 전체**(히어로·예약 안내·메뉴·이용 안내·오시는 길·갤러리·FAQ·프랜차이즈·푸터·모바일 하단 바)가 그 언어로 바뀝니다.
@@ -77,7 +81,7 @@ python3 -m http.server 8000
 
 ## 방문 통계 (Google Analytics 4)
 
-- 측정 ID: **G-GLLRGKLNG4** (`index.html` `<head>` 의 gtag.js 스니펫에 들어 있음). GA4 속성은 `okdolchicken.mooo.com`, 계정은 `옥돌 누룽지통닭`.
+- 측정 ID: **G-GLLRGKLNG4** (`index.html` `<head>` 의 gtag.js 스니펫에 들어 있음). GA4 속성 이름은 `okdolchicken.mooo.com`(도메인 전환 전에 만든 이름이며, 측정은 새 도메인에서도 그대로 됩니다), 계정은 `옥돌 누룽지통닭`.
 - 대시보드: https://analytics.google.com/analytics/web/#/a420248034p569423514/reports/intelligenthome · 실시간: 같은 주소 뒤 `/realtime/overview`
 - 전환 이벤트(GA4 관리자에서 '주요 이벤트'로 등록됨):
   - `naver_reserve_click` — 네이버 예약 링크 클릭 (파라미터: `link_url`, `link_text`, `site_language`)
