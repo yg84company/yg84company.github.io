@@ -231,6 +231,51 @@ for path in ('lang/en.js', 'lang/ja.js', 'lang/zh-cn.js', 'lang/zh-tw.js'):
     else:
         oks.append(f'{path} 리뷰 수 997/1,454 확인')
 
+# 9-2) 예약 섹션 하단 배달 주문 버튼 — 5개 언어 모두 체크리스트 아래에 2개씩(2026-12-14 추가)
+chunks = html.split('<div class="reserve-pane"')[1:]
+if len(chunks) != 5:
+    errors.append(f'예약 패널 {len(chunks)}개(5개 언어 필요)')
+else:
+    for chunk in chunks:
+        m = re.match(r' data-pane="([^"]+)"', chunk)
+        code = m.group(1) if m else '?'
+        body = chunk.split('<div class="reserve-pane"')[0]
+        if body.count('class="reserve-btn rd-btn baemin"') != 1 or body.count('class="reserve-btn rd-btn coupang"') != 1:
+            errors.append(f'예약 패널 {code} 배달 버튼 2개 없음')
+        elif body.find('reserve-facts') > body.find('reserve-delivery'):
+            errors.append(f'예약 패널 {code} 배달 버튼이 체크리스트보다 위에 있음')
+        else:
+            oks.append(f'예약 패널 {code} 체크리스트 아래 배달 버튼 2개')
+for phrase in ('배달의민족 배달주문', '쿠팡이츠 배달주문', 'Order on Baemin', 'Order on Coupang Eats',
+               '配達の民族で注文', 'Coupang Eatsで注文', '外卖的民族点餐', 'Coupang Eats 点餐',
+               '外送的民族點餐', 'Coupang Eats 點餐'):
+    n = html.count(phrase)
+    if n != 1:
+        errors.append(f'배달 버튼 문구 "{phrase}" {n}회(언어별 1회 필요)')
+if not any('배달 버튼 문구' in e for e in errors):
+    oks.append('배달 버튼 문구 10개(5개 언어 × 2) 확인')
+
+# 9-3) 두 번째 약도(mapB) — ㄷ자 점선·레이어 순서·라벨 좌표(2026-12-14 영근님 컨펌)
+ROUTE = 'M506.5 70.9 L493.9 141.8 L383.6 278.2 L332 335 L443 444 L330 522 L250 442 L262.7 430.5'
+if html.count(ROUTE) != 2:
+    errors.append(f'mapB ㄷ자 점선 경로 {html.count(ROUTE)}개(받침·점선 2개 필요)')
+else:
+    oks.append('mapB ㄷ자 점선 경로 2개(받침·점선)')
+roads = [m.start() for m in re.finditer(r'stroke="#6a5b41"', html)]
+di = html.find(ROUTE)
+if roads and di < max(roads):
+    errors.append('mapB 점선이 갈색 도로보다 먼저 그려져 도로에 가림')
+elif di > html.find('id="mapB-yeongyo"') or di > html.find('<circle cx="262.7" cy="430.5"'):
+    errors.append('mapB 점선이 매장 원·글자 라벨보다 늦게 그려져 글자를 가림')
+else:
+    oks.append('mapB 레이어 순서: 갈색 도로 → 점선 → 매장 원·글자')
+for frag, name in (('id="mapB-yeongyo" data-i18n="map.b.yeongyo" x="396.0" y="494.0"', '연교 본점 x396 y494'),
+                   ('id="mapB-nakasu" data-i18n="map.b.nakasu" x="265.9" y="582.0"', '나카스하이볼 y582')):
+    if frag not in html:
+        errors.append(f'mapB 라벨 좌표 미반영: {name}')
+    else:
+        oks.append(f'mapB 라벨 좌표 {name}')
+
 # 10) 이미지 파일 크기 경고
 for f in sorted((root / 'images').glob('*')):
     kb = f.stat().st_size / 1024
