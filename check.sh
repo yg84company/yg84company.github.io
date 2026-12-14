@@ -276,6 +276,24 @@ for frag, name in (('id="mapB-yeongyo" data-i18n="map.b.yeongyo" x="396.0" y="49
     else:
         oks.append(f'mapB 라벨 좌표 {name}')
 
+# 11) 상단 로고 영문 브랜드명(2026-12-14 영근님 요청: 모바일에서도 숨기지 않고 한 줄로)
+BRAND_EN = 'OKDOL NURUNGJI ROASTED CHICKEN'
+m_brand = re.search(r'<a class="brand".*?</a>', html, re.S)
+if not m_brand:
+    errors.append('상단 로고(.brand) 없음')
+elif BRAND_EN not in m_brand.group(0):
+    errors.append(f'상단 로고에 영문 브랜드명 없음: {BRAND_EN}')
+else:
+    oks.append('상단 로고 영문 브랜드명 확인')
+if re.search(r'\.brand small\{[^}]*display:\s*none', html):
+    errors.append('상단 로고 영문명을 숨기는 CSS(display:none) 잔존')
+else:
+    oks.append('상단 로고 영문명 숨김 없음')
+if not re.search(r'\.brand small\{[^}]*white-space:\s*nowrap', html):
+    errors.append('.brand small 에 white-space:nowrap 없음(두 줄로 깨질 수 있음)')
+else:
+    oks.append('상단 로고 영문명 한 줄 고정(nowrap)')
+
 # 10) 이미지 파일 크기 경고
 for f in sorted((root / 'images').glob('*')):
     kb = f.stat().st_size / 1024
