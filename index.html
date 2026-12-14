@@ -376,16 +376,16 @@ gtag('config', 'G-GLLRGKLNG4');
     .header-call{padding:8px 11px;font-size:12.6px}
     .header-book{padding:8px 12px;font-size:13px}
   }
+  /* 폭이 빠듯해도 예약 버튼은 윗줄에 남고, 메뉴가 둘째 줄로 내려가게 합니다(2026-12-14). */
+  @media (min-width:1001px){.header-actions{order:1}.nav{order:2}}
   /* 좁은 화면: 영문 브랜드명을 헤더 둘째 줄로 내려 예약 버튼과 겹치지 않고 한 줄로 보이게 합니다. */
-  @media (max-width:460px){
+  @media (max-width:520px){
     .brand small{display:none}
     .brand-en-row{
       display:block;order:2;flex:0 0 100%;margin-top:-4px;padding-left:44px;
       font-weight:500;font-size:9.5px;letter-spacing:.1em;line-height:1.2;
       color:rgba(227,205,148,.65);text-transform:uppercase;white-space:nowrap
     }
-    /* 영문 줄이 늘어난 만큼 고정 헤더가 높아서, 메뉴 링크로 이동할 때 제목이 가려지지 않도록 맞춥니다. */
-    section[id],[id="top"]{scroll-margin-top:146px}
   }
   @media (max-width:430px){
     .header-actions{gap:7px}
