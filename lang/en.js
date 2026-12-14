@@ -5,6 +5,7 @@ window.OKDOL_I18N.en = {
   "meta.desc": "Okdol Nurungji Tongdak Hongdae-Yeonam — whole chicken roasted, never fried, for 90 minutes at 250°C and served on crispy nurungji in a ceramic pan. 8 minutes on foot from Hongik University Station Exit 3, Yeonnam-dong, Seoul. 11 nurungji chicken dishes ₩23,000–29,000, only 30 chickens a day. Tue–Sun 17:00–24:00, closed Mondays. +82 70-4012-1670.",
 
   "skip": "Skip to content",
+  "xmas.hours": "Open as usual · Year-end, Christmas Eve & Day, and Jan 1",
 
   "nav.reserve": "Reserve",
   "nav.about": "Our story",

@@ -403,6 +403,78 @@ if "var verb=seen?'get':'hit';" in html and "get(API+'/'+verb+'/'+NS+'/today-'+d
 else:
     errors.append('방문자 카운터 hit/get 경로 없음')
 
+# 13) 연말·크리스마스 상단 리본 (2026-12-15 영근님 컨펌 시안)
+if 'class="xmas-ribbon" id="xmasRibbon"' not in html:
+    errors.append('크리스마스 리본(.xmas-ribbon) 없음')
+else:
+    oks.append('크리스마스 리본 블록 확인')
+if not re.search(r'<div class="xmas-ribbon" id="xmasRibbon" hidden>', html):
+    errors.append('리본이 기본 숨김(hidden)이 아님 — 기간 밖에서 먼저 보일 수 있음')
+else:
+    oks.append('리본 기본 숨김(hidden) 확인')
+if html.find('class="xmas-ribbon"') > html.find('<div class="site-top">'):
+    errors.append('리본이 헤더(.site-top) 안/뒤에 있음 — 헤더 바로 위에 있어야 함')
+else:
+    oks.append('리본 위치: 헤더 바로 위')
+for frag, name in (
+    ('html.xmas-on .xmas-ribbon{display:block}', '기간 내 표시 규칙'),
+    ('pointer-events:none', '장식 레이어 클릭 통과'),
+    ('@keyframes xmasBlink', '전구 반짝임 애니메이션'),
+    ('@keyframes xmasTwinkle', '별·눈송이 반짝임 애니메이션'),
+    ('@media (prefers-reduced-motion:reduce)', '동작 줄이기 대응'),
+):
+    if frag not in html:
+        errors.append(f'리본 스타일 미반영: {name}')
+    else:
+        oks.append(f'리본 스타일 {name}')
+if html.count('class="xmas-tree"') != 2:
+    errors.append(f'미니 트리 {html.count("class=xmas-tree")}개(좌우 2개 필요)')
+else:
+    oks.append('미니 트리 좌우 2개')
+for cls, color in (('lg r', '#ff5a52'), ('lg y', '#ffd34d'), ('lg g', '#5ee08a')):
+    if '.' + cls.replace(' ', '.') + '{fill:' + color not in html:
+        errors.append(f'트리 전구 색상 누락: {cls} = {color}')
+    else:
+        oks.append(f'트리 전구 {cls} {color}')
+if 'Merry Christmas &amp; Happy New Year' not in html:
+    errors.append('리본 1줄 문구(Merry Christmas & Happy New Year) 없음')
+else:
+    oks.append('리본 1줄 문구 확인')
+if 'data-i18n="xmas.hours"' not in html:
+    errors.append('리본 2줄 문구(data-i18n="xmas.hours") 없음')
+else:
+    oks.append('리본 2줄 문구 i18n 연결 확인')
+for frag, name in (('12월 연말 · 크리스마스 이브 &amp; 당일 · 1월 1일 정상영업', '한국어 2줄 문구'),
+                   ("'Asia/Seoul'", 'KST 기준 날짜'),
+                   ("'2026-12-31'", '노출 종료일 2026-12-31'),
+                   ("2027-01-01", '숨김 시작일 2027-01-01'),
+                   ('xmas-on', '기간 내 표시 클래스'),
+                   ("document.getElementById('xmasRibbon')", '리본 기간 판정 스크립트')):
+    if frag not in html:
+        errors.append(f'리본 기간 처리 미반영: {name}')
+    else:
+        oks.append(f'리본 기간 처리 {name}')
+XMAS = {
+    'en.js': 'Open as usual · Year-end, Christmas Eve & Day, and Jan 1',
+    'ja.js': '12月年末・クリスマスイブ＆当日・1月1日 通常営業',
+    'zh-cn.js': '12月年末 · 平安夜与圣诞节 · 1月1日 正常营业',
+    'zh-tw.js': '12月年末 · 平安夜與聖誕節 · 1月1日 正常營業',
+}
+for path, want in XMAS.items():
+    src = pathlib.Path('lang', path).read_text(encoding='utf-8')
+    if '"xmas.hours": "' + want + '"' not in src:
+        errors.append(f'{path} 크리스마스 영업 문구 불일치(기대: {want})')
+    else:
+        oks.append(f'{path} 크리스마스 영업 문구 확인')
+blk520x = html[html.find('.xmas-ribbon{'):html.find('/* hero */')]
+for frag, name in (('.xmas-title{font-size:12.6px', '모바일 제목 12.6px'),
+                   ('.xmas-sub{font-size:11.2px', '모바일 2줄 11.2px'),
+                   ('.xmas-tree{width:15px;height:20px}', '모바일 트리 15px')):
+    if frag not in blk520x:
+        errors.append(f'모바일(520px 이하) 리본 {name} 미반영')
+    else:
+        oks.append(f'모바일(520px 이하) 리본 {name}')
+
 # 10) 이미지 파일 크기 경고
 for f in sorted((root / 'images').glob('*')):
     kb = f.stat().st_size / 1024
