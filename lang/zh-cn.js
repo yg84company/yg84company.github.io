@@ -208,7 +208,7 @@ window.OKDOL_I18N["zh-CN"] = {
   "visit.c2": "延南洞小巷深处，建筑一层。请寻找招牌上的鸡图案。",
   "visit.c3": "停车 — 店内不可停车。请使用步行3分钟的东津停车场（收费）。",
   "visit.l1": "前往 Naver 预约 →",
-  "visit.l2": "Kakao地图",
+  "visit.l2": "NAVER 地图",
   "visit.l3": "谷歌地图",
 
   "gallery.title": "店内与料理",

@@ -208,7 +208,7 @@ window.OKDOL_I18N.en = {
   "visit.c2": "Ground floor, inside the Yeonnam-dong alleyways — look for the chicken logo on the sign.",
   "visit.c3": "Parking — none on site. Dongjin car park is a 3-minute walk (paid).",
   "visit.l1": "Reserve on Naver →",
-  "visit.l2": "Kakao Map",
+  "visit.l2": "NAVER Map",
   "visit.l3": "Google Maps",
 
   "gallery.title": "Inside Okdol",

@@ -9,6 +9,10 @@ ChatGPT 검색·Bing·구글 AI 검색에서 매장 정보(주소·영업시간�
 - 한국어 원문은 `index.html`에 그대로 있고, 다른 언어는 `lang/*.js` 사전에서 `data-i18n` 키로 찾아 바꿉니다. 번역을 고칠 때는 해당 `lang/` 파일의 문자열만 수정하면 됩니다.
 - `?lang=en`(en·ja·zh-CN·zh-TW) 주소, 예전 `#english`·`#japanese`·`#chinese-simplified`·`#chinese-traditional` 링크, 브라우저 언어, 마지막 선택(`localStorage`)을 모두 존중합니다. 한국어 브라우저는 한국어로 뜹니다.
 - 언어를 바꾸면 네이버 예약 링크의 `lang=` 값과 예약 안내 패널, `<html lang>`, 문서 제목·설명도 함께 바뀝니다.
+- **길찾기 버튼도 `data-naver-map` 으로 묶여 있습니다**(히어로·오시는 길·모바일 하단 바 3곳). 언어를 바꾸면 `index.html` 의 `NAVERMAP` 표에서 그 언어의 링크를 찾아 `href` 를 갈아끼웁니다.
+  - 2026-12-14 확인: **네이버는 지도·플레이스에 언어별 URL을 제공하지 않습니다.** `map.naver.com` 은 `?lang=`·`?lng=`·`?locale=` 를 모두 무시하고 한국어 화면을 띄우며, `m.place.naver.com/...?lang=en` 도 한국어로 나옵니다(서버 응답도 동일). 네이버 지도앱만 한국어·영어·일본어·중국어를 지원하고, 앱 언어는 손님 휴대폰 설정을 따릅니다.
+  - 그래서 지금은 다섯 언어 모두 검증된 매장 링크 `https://map.naver.com/p/entry/place/2029685982` 하나를 쓰고, 버튼 이름만 언어별로 바꿉니다. 나중에 네이버가 언어별 링크를 열면 `NAVERMAP` 표의 다섯 값만 바꾸면 됩니다.
+  - 외국인 손님에게 확실한 영어 지도를 보여주려면 구글 지도 버튼(히어로 `hero.cta4`, 오시는 길 `visit.l3`)을 쓰세요. 구글은 접속 언어를 자동으로 따릅니다.
 - `bash check.sh` 는 본문의 `data-i18n` 키가 네 언어 사전에 모두 있는지도 검사합니다.
 - 사전 파일을 고친 뒤에는 `index.html`의 `<script src="./lang/...js?v=YYYYMMDD">` 날짜를 올려 주세요. 방문자 브라우저에 예전 번역이 캐시로 남지 않게 합니다.
 - **오시는 길 약도 두 장(SVG)도 같은 사전으로 바뀝니다.** `<text>`·`<rect>` 에 `id` 를 붙이고 `data-i18n="map.*"` 키로 연결했습니다. 언어마다 문구 길이가 달라지므로 `index.html`의 `OKDOL_FIT_MAP` 스크립트가 언어를 바꿀 때마다 박스 폭·높이와 글자 크기를 다시 계산합니다(한국어 원본 값은 `data-bx`·`data-bfs` 에 보관). 약도 박스 위치나 크기를 손볼 때는 `BOXES`/`LABELS` 설정의 `padL·padR·maxRight·minX` 도 함께 맞춰 주세요. 영어 주소 줄은 `<tspan>` 으로 두 줄로 나뉩니다(`map.store.addr`).
@@ -75,10 +79,11 @@ python3 -m http.server 8000
 
 - 측정 ID: **G-GLLRGKLNG4** (`index.html` `<head>` 의 gtag.js 스니펫에 들어 있음). GA4 속성은 `okdolchicken.mooo.com`, 계정은 `옥돌 누룽지통닭`.
 - 대시보드: https://analytics.google.com/analytics/web/#/a420248034p569423514/reports/intelligenthome · 실시간: 같은 주소 뒤 `/realtime/overview`
-- 전환 이벤트 두 가지(GA4 관리자에서 '주요 이벤트'로 등록됨):
+- 전환 이벤트(GA4 관리자에서 '주요 이벤트'로 등록됨):
   - `naver_reserve_click` — 네이버 예약 링크 클릭 (파라미터: `link_url`, `link_text`, `site_language`)
   - `phone_call_click` — `tel:` 전화 링크 클릭 (파라미터: `phone_number`, `link_text`, `site_language`)
-  - 이벤트 리스너는 `index.html` 맨 끝 `<script>` 에 있습니다. 예약 버튼 링크를 바꿔도 리스너는 그대로 동작합니다.
+  - `directions_click` — 길찾기·지도 링크 클릭 (네이버 지도 `map.naver.com`·`m.place.naver.com`, 카카오, 구글 지도 / 파라미터: `link_url`, `link_text`, `site_language`)
+  - 이벤트 리스너는 `index.html` 맨 끝 `<script>` 에 있습니다. 예약 버튼이나 길찾기 링크를 바꿔도 리스너는 그대로 동작합니다.
 - `site_language` 는 '사이트 언어' 커스텀 측정기준(이벤트 범위)으로 등록되어 있어 예약·전화 클릭을 언어별로 나눠 볼 수 있습니다.
 - 푸터의 Google Analytics 안내 문구는 GA 약관상 개인정보 고지입니다. 문구를 지울 경우 대체 고지가 필요합니다.
 

@@ -170,7 +170,34 @@ for phrase, minimum in pol.items():
     else:
         oks.append(f'예약 안내 "{phrase}" {n}회')
 
-# 9) 이미지 파일 크기 경고
+# 9) 길찾기 = 네이버 지도 (2026-12-14 카카오맵에서 교체)
+# 네이버는 지도·플레이스에 언어별 URL이 없어 다섯 언어 모두 같은 매장 링크를 씁니다(앱은 휴대폰 언어를 따름).
+NMAP = 'https://map.naver.com/p/entry/place/2029685982'
+if 'place.map.kakao.com' in html:
+    errors.append('카카오맵 길찾기 링크 잔존: place.map.kakao.com')
+else:
+    oks.append('카카오맵 링크 없음')
+nmap = html.count('data-naver-map')
+if nmap < 4:
+    errors.append(f'길찾기 data-naver-map {nmap}개(히트로·오시는 길·하단 바 3곳 이상 필요)')
+else:
+    oks.append(f'길찾기 data-naver-map {nmap}개')
+nurl = html.count(NMAP)
+if nurl < 5:
+    errors.append(f'네이버 지도 매장 링크 {nurl}회(링크 3곳 + 언어 표 + 구조화 데이터 필요)')
+else:
+    oks.append(f'네이버 지도 매장 링크 {nurl}회')
+if NMAP not in html.split('hasMap')[1][:120]:
+    errors.append('구조화 데이터 hasMap 이 네이버 지도가 아님')
+else:
+    oks.append('구조화 데이터 hasMap = 네이버 지도')
+for path in ('lang/en.js', 'lang/ja.js', 'lang/zh-cn.js', 'lang/zh-tw.js'):
+    if 'NAVER' not in pathlib.Path(path).read_text(encoding='utf-8'):
+        errors.append(f'{path} 네이버 지도 표기(NAVER) 없음')
+    else:
+        oks.append(f'{path} 네이버 지도 표기 확인')
+
+# 10) 이미지 파일 크기 경고
 for f in sorted((root / 'images').glob('*')):
     kb = f.stat().st_size / 1024
     if kb > 500:

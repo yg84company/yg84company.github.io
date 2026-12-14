@@ -112,7 +112,7 @@ gtag('config', 'G-GLLRGKLNG4');
         "latitude": 37.5616,
         "longitude": 126.9264
       },
-      "hasMap": "https://place.map.kakao.com/494773437",
+      "hasMap": "https://map.naver.com/p/entry/place/2029685982",
       "openingHoursSpecification": [
         {
           "@type": "OpeningHoursSpecification",
@@ -1382,7 +1382,7 @@ gtag('config', 'G-GLLRGKLNG4');
         <div class="cta-row">
           <a class="btn btn-primary" href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=ko" target="_blank" rel="noopener" data-book data-i18n="hero.cta1">네이버 플레이스 예약하기 →</a>
           <a class="btn btn-ghost" href="tel:+827040121670" data-i18n="hero.cta2">전화 070-4012-1670</a>
-          <a class="btn btn-ghost" href="https://place.map.kakao.com/494773437" target="_blank" rel="noopener" data-i18n="hero.cta3">길찾기</a>
+          <a class="btn btn-ghost" href="https://map.naver.com/p/entry/place/2029685982" target="_blank" rel="noopener" data-naver-map data-i18n="hero.cta3">길찾기</a>
           <a class="btn btn-ghost" href="https://www.google.com/maps?cid=4190936502020843" target="_blank" rel="noopener" data-i18n="hero.cta4">구글 지도</a>
           <a class="btn btn-ghost" href="https://www.instagram.com/okdolchicken/" target="_blank" rel="noopener" data-i18n="hero.cta5">인스타그램</a>
         </div>
@@ -2044,7 +2044,7 @@ gtag('config', 'G-GLLRGKLNG4');
           </ul>
           <div class="visit-links">
             <a class="btn primary" href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=ko" target="_blank" rel="noopener" data-book data-i18n="visit.l1">네이버 예약하기 →</a>
-            <a class="btn" href="https://place.map.kakao.com/494773437" target="_blank" rel="noopener" data-i18n="visit.l2">카카오맵</a>
+            <a class="btn" href="https://map.naver.com/p/entry/place/2029685982" target="_blank" rel="noopener" data-naver-map data-i18n="visit.l2">네이버 지도</a>
             <a class="btn" href="https://www.google.com/maps?cid=4190936502020843" target="_blank" rel="noopener" data-i18n="visit.l3">구글 지도</a>
           </div>
         </div>
@@ -2226,7 +2226,7 @@ gtag('config', 'G-GLLRGKLNG4');
   <div class="rb-row">
     <a class="rb-btn" href="#menu"><svg viewBox="0 0 24 24" fill="none" stroke="#e3cd94" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span data-i18n="dock.menu">메뉴</span></a>
     <a class="rb-btn" href="tel:+827040121670"><svg viewBox="0 0 24 24" fill="none" stroke="#e3cd94" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.4a12 12 0 0 0 5.1 5.1l1.4-2 4 1.5v3a2 2 0 0 1-2.2 2A16.8 16.8 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5z"/></svg><span data-i18n="dock.call">전화</span></a>
-    <a class="rb-btn" href="https://place.map.kakao.com/494773437" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="#e3cd94" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span data-i18n="dock.dir">길찾기</span></a>
+    <a class="rb-btn" href="https://map.naver.com/p/entry/place/2029685982" target="_blank" rel="noopener" data-naver-map><svg viewBox="0 0 24 24" fill="none" stroke="#e3cd94" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span data-i18n="dock.dir">길찾기</span></a>
     <a class="rb-btn book" href="https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&amp;theme=place&amp;lang=ko" target="_blank" rel="noopener" data-book><svg viewBox="0 0 24 24" fill="none" stroke="#171410" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.4"/><path d="M3.5 10h17M8 3.5v3M16 3.5v3"/></svg><span data-i18n="dock.book">예약</span></a>
   </div>
 </div>
@@ -2252,7 +2252,7 @@ gtag('config', 'G-GLLRGKLNG4');
     if(!a) return;
     var href = a.getAttribute('href') || '';
     var url = a.href || '';
-    if(/^https?:\/\/(m\.booking\.naver\.com|m\.place\.naver\.com|booking\.naver\.com|place\.naver\.com)\//i.test(url)){
+    if(/^https?:\/\/(m\.booking\.naver\.com|booking\.naver\.com)\//i.test(url) || /^https?:\/\/m\.place\.naver\.com\/[^?#]*booking/i.test(url)){
       ga('naver_reserve_click', {
         link_url: url,
         link_text: (a.textContent || '').trim().slice(0, 80),
@@ -2264,7 +2264,7 @@ gtag('config', 'G-GLLRGKLNG4');
         link_text: (a.textContent || '').trim().slice(0, 80),
         site_language: siteLang()
       });
-    } else if(/^https?:\/\/(place\.map\.kakao\.com|map\.kakao\.com|www\.google\.com\/maps|maps\.google\.com)\//i.test(url)){
+    } else if(/^https?:\/\/(m\.place\.naver\.com|m\.map\.naver\.com|map\.naver\.com|place\.map\.kakao\.com|map\.kakao\.com|www\.google\.com\/maps|maps\.google\.com)\//i.test(url)){
       ga('directions_click', {
         link_url: url,
         link_text: (a.textContent || '').trim().slice(0, 80),
@@ -2393,10 +2393,10 @@ gtag('config', 'G-GLLRGKLNG4');
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(run).catch(function(){});
 })();
 </script>
-<script src="./lang/en.js?v=2026121422"></script>
-<script src="./lang/ja.js?v=2026121422"></script>
-<script src="./lang/zh-cn.js?v=2026121422"></script>
-<script src="./lang/zh-tw.js?v=2026121422"></script>
+<script src="./lang/en.js?v=2026121418"></script>
+<script src="./lang/ja.js?v=2026121418"></script>
+<script src="./lang/zh-cn.js?v=2026121418"></script>
+<script src="./lang/zh-tw.js?v=2026121418"></script>
 <script>
 /* 페이지 전체 언어 전환 — 한국어 · English · 日本語 · 简体中文 · 繁體中文
    1) 맨 위 언어 바(data-set-lang)를 한 번 누르면 본문 전체가 그 언어로 바뀝니다.
@@ -2427,6 +2427,19 @@ gtag('config', 'G-GLLRGKLNG4');
     'zh-TW':'https://m.booking.naver.com/booking/6/bizes/1579743/items/7376415?area=ple&theme=place&lang=zh'
   };
   var bookLinks=[].slice.call(document.querySelectorAll('a[data-book]'));
+  /* 길찾기(네이버 지도) — 2026-12-14 확인: 네이버는 지도·플레이스에 언어별 URL을 제공하지 않습니다.
+     map.naver.com에 ?lang=/?lng=/?locale=를 붙여도 한국어 화면이 그대로 뜨고,
+     언어 설정은 네이버 지도앱(사용자 휴대폰 언어를 따름)에만 있습니다.
+     그래서 지금은 다섯 언어 모두 검증된 매장 링크 하나를 쓰고, 네이버가 언어별 링크를 열면
+     아래 표의 값만 바꾸면 언어 전환 시 자동으로 갈아끼워집니다. */
+  var NAVERMAP={
+    ko:'https://map.naver.com/p/entry/place/2029685982',
+    en:'https://map.naver.com/p/entry/place/2029685982',
+    ja:'https://map.naver.com/p/entry/place/2029685982',
+    'zh-CN':'https://map.naver.com/p/entry/place/2029685982',
+    'zh-TW':'https://map.naver.com/p/entry/place/2029685982'
+  };
+  var mapLinks=[].slice.call(document.querySelectorAll('a[data-naver-map]'));
   var panes=[].slice.call(document.querySelectorAll('.reserve-pane'));
   var btns=[].slice.call(document.querySelectorAll('[data-set-lang]'));
 
@@ -2451,6 +2464,7 @@ gtag('config', 'G-GLLRGKLNG4');
     if(descEl) descEl.setAttribute('content', d['meta.desc'] || DESC);
     panes.forEach(function(pn){ pn.hidden = pn.getAttribute('data-pane')!==code; });
     bookLinks.forEach(function(a){ if(BOOK[code]) a.setAttribute('href', BOOK[code]); });
+    mapLinks.forEach(function(a){ if(NAVERMAP[code]) a.setAttribute('href', NAVERMAP[code]); });
     btns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-set-lang')===code ? 'true' : 'false'); });
     try{ localStorage.setItem('okdolLang', code); }catch(e){}
     if(window.OKDOL_FIT_MAP) window.OKDOL_FIT_MAP();

@@ -208,7 +208,7 @@ window.OKDOL_I18N.ja = {
   "visit.c2": "延南洞の路地の奥、建物の1階。看板の鶏のロゴが目印です。",
   "visit.c3": "駐車 — 店舗駐車場はありません。徒歩3分の東津駐車場（有料）をご利用ください。",
   "visit.l1": "Naverで予約する →",
-  "visit.l2": "カカオマップ",
+  "visit.l2": "NAVERマップ",
   "visit.l3": "Google マップ",
 
   "gallery.title": "店内と料理",
