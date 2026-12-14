@@ -41,4 +41,4 @@ Allow: /
 User-agent: Daum
 Allow: /
 
-Sitemap: https://okdolchicken.mooo.com/sitemap.xml
+Sitemap: https://okdolchicken.com/sitemap.xml
