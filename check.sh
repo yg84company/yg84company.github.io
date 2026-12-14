@@ -170,8 +170,8 @@ for phrase, minimum in pol.items():
     else:
         oks.append(f'예약 안내 "{phrase}" {n}회')
 
-# 9) 길찾기 = 네이버 지도 (2026-12-14 카카오맵에서 교체)
-# 네이버는 지도·플레이스에 언어별 URL이 없어 다섯 언어 모두 같은 매장 링크를 씁니다(앱은 휴대폰 언어를 따름).
+# 9) 길찾기 = 네이버 지도, 언어별 링크(2026-12-14 카카오맵→네이버, 2026-12-14 영근님 지시로 언어별 ?lang=)
+# 다섯 언어 모두 네이버 지도로 가되, 언어마다 그 언어의 네이버 지도 링크를 겁니다.
 NMAP = 'https://map.naver.com/p/entry/place/2029685982'
 if 'place.map.kakao.com' in html:
     errors.append('카카오맵 길찾기 링크 잔존: place.map.kakao.com')
@@ -182,11 +182,27 @@ if nmap < 4:
     errors.append(f'길찾기 data-naver-map {nmap}개(히트로·오시는 길·하단 바 3곳 이상 필요)')
 else:
     oks.append(f'길찾기 data-naver-map {nmap}개')
+if 'data-gmap' not in html or html.count('data-gmap') < 2:
+    errors.append(f'구글 지도 버튼 data-gmap {html.count("data-gmap")}개(히트로·오시는 길 2곳 필요)')
+else:
+    oks.append(f'구글 지도 버튼 data-gmap {html.count("data-gmap")}개')
 nurl = html.count(NMAP)
 if nurl < 5:
     errors.append(f'네이버 지도 매장 링크 {nurl}회(링크 3곳 + 언어 표 + 구조화 데이터 필요)')
 else:
     oks.append(f'네이버 지도 매장 링크 {nurl}회')
+if nmap and 'map.naver.com' not in html.split('data-naver-map')[0][-80:]:
+    errors.append('data-naver-map 첫 링크가 네이버 지도가 아님')
+for lang in ('en', 'ja', 'zh-CN', 'zh-TW'):
+    if NMAP + '?lang=' + lang not in html:
+        errors.append(f'네이버 지도 언어별 링크 없음: {NMAP}?lang={lang}')
+    else:
+        oks.append(f'네이버 지도 언어별 링크 ?lang={lang} 있음')
+for lang, hl in (('en', 'hl=en'), ('ja', 'hl=ja'), ('zh-CN', 'hl=zh-CN'), ('zh-TW', 'hl=zh-TW')):
+    if 'cid=4190936502020843&' + hl not in html:
+        errors.append(f'구글 지도 언어 링크 없음: cid=4190936502020843&{hl}')
+    else:
+        oks.append(f'구글 지도 언어 링크 {hl} 있음')
 if NMAP not in html.split('hasMap')[1][:120]:
     errors.append('구조화 데이터 hasMap 이 네이버 지도가 아님')
 else:
@@ -196,6 +212,24 @@ for path in ('lang/en.js', 'lang/ja.js', 'lang/zh-cn.js', 'lang/zh-tw.js'):
         errors.append(f'{path} 네이버 지도 표기(NAVER) 없음')
     else:
         oks.append(f'{path} 네이버 지도 표기 확인')
+
+# 9-1) 리뷰 수 최신화 — 네이버 플레이스 997건(2026-12-14 확인), 합계 1,454건(=997+65+392)
+for need in ('997건', '1,454건'):
+    if need not in html:
+        errors.append(f'리뷰 수 미반영: "{need}" 없음')
+    else:
+        oks.append(f'리뷰 수 "{need}" 반영')
+for old in ('리뷰 994', '"reviewCount": "994"', '1,451'):
+    if old in html:
+        errors.append(f'옛 리뷰 수 잔존: {old}')
+for path in ('lang/en.js', 'lang/ja.js', 'lang/zh-cn.js', 'lang/zh-tw.js'):
+    src = pathlib.Path(path).read_text(encoding='utf-8')
+    if '994' in src or '1,451' in src:
+        errors.append(f'{path} 옛 리뷰 수 잔존')
+    elif '1,454' not in src or '997' not in src:
+        errors.append(f'{path} 리뷰 수 미반영')
+    else:
+        oks.append(f'{path} 리뷰 수 997/1,454 확인')
 
 # 10) 이미지 파일 크기 경고
 for f in sorted((root / 'images').glob('*')):

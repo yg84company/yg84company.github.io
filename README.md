@@ -9,10 +9,10 @@ ChatGPT 검색·Bing·구글 AI 검색에서 매장 정보(주소·영업시간�
 - 한국어 원문은 `index.html`에 그대로 있고, 다른 언어는 `lang/*.js` 사전에서 `data-i18n` 키로 찾아 바꿉니다. 번역을 고칠 때는 해당 `lang/` 파일의 문자열만 수정하면 됩니다.
 - `?lang=en`(en·ja·zh-CN·zh-TW) 주소, 예전 `#english`·`#japanese`·`#chinese-simplified`·`#chinese-traditional` 링크, 브라우저 언어, 마지막 선택(`localStorage`)을 모두 존중합니다. 한국어 브라우저는 한국어로 뜹니다.
 - 언어를 바꾸면 네이버 예약 링크의 `lang=` 값과 예약 안내 패널, `<html lang>`, 문서 제목·설명도 함께 바뀝니다.
-- **길찾기 버튼도 `data-naver-map` 으로 묶여 있습니다**(히어로·오시는 길·모바일 하단 바 3곳). 언어를 바꾸면 `index.html` 의 `NAVERMAP` 표에서 그 언어의 링크를 찾아 `href` 를 갈아끼웁니다.
-  - 2026-12-14 확인: **네이버는 지도·플레이스에 언어별 URL을 제공하지 않습니다.** `map.naver.com` 은 `?lang=`·`?lng=`·`?locale=` 를 모두 무시하고 한국어 화면을 띄우며, `m.place.naver.com/...?lang=en` 도 한국어로 나옵니다(서버 응답도 동일). 네이버 지도앱만 한국어·영어·일본어·중국어를 지원하고, 앱 언어는 손님 휴대폰 설정을 따릅니다.
-  - 그래서 지금은 다섯 언어 모두 검증된 매장 링크 `https://map.naver.com/p/entry/place/2029685982` 하나를 쓰고, 버튼 이름만 언어별로 바꿉니다. 나중에 네이버가 언어별 링크를 열면 `NAVERMAP` 표의 다섯 값만 바꾸면 됩니다.
-  - 외국인 손님에게 확실한 영어 지도를 보여주려면 구글 지도 버튼(히어로 `hero.cta4`, 오시는 길 `visit.l3`)을 쓰세요. 구글은 접속 언어를 자동으로 따릅니다.
+- **길찾기 버튼은 모두 네이버 지도입니다**(히어로 `hero.cta3`·오시는 길 `visit.l2`·모바일 하단 바 `dock.dir`, 모두 `data-naver-map`). 언어를 바꾸면 `index.html` 의 `NAVERMAP` 표에서 그 언어의 링크를 찾아 `href` 를 갈아끼웁니다(2026-12-14 영근님 지시: "각자 언어의 네이버 지도로").
+  - `ko` → `https://map.naver.com/p/entry/place/2029685982`, `en` → `...?lang=en`, `ja` → `...?lang=ja`, `zh-CN` → `...?lang=zh-CN`, `zh-TW` → `...?lang=zh-TW`.
+  - 2026-12-14 브라우저 확인: 다섯 링크 모두 매장 페이지가 정상으로 열리고 주소에 `?lang=` 값이 유지됩니다. 다만 네이버 지도 화면 자체는 아직 한국어로 뜨고(`?locale=` 도 무시), 네이버 지도앱만 한국어·영어·일본어·중국어를 지원합니다(앱 언어는 손님 휴대폰 설정을 따름). 네이버가 언어별 화면을 열면 `NAVERMAP` 표 값이 그대로 적용됩니다.
+  - 구글 지도 버튼(히어로 `hero.cta4`, 오시의 길 `visit.l3`, `data-gmap`)은 `hl=` 로 인터페이스 언어가 실제로 바뀝니다(같은 날 확인: `hl=ja`는 「Google マップ」, `hl=zh-CN`은 「Google 地图」 화면). 길찾기는 네이버로 두고, 영어·중국어 지도가 꼭 필요한 손님에게는 이 버튼을 쓰세요.
 - `bash check.sh` 는 본문의 `data-i18n` 키가 네 언어 사전에 모두 있는지도 검사합니다.
 - 사전 파일을 고친 뒤에는 `index.html`의 `<script src="./lang/...js?v=YYYYMMDD">` 날짜를 올려 주세요. 방문자 브라우저에 예전 번역이 캐시로 남지 않게 합니다.
 - **오시는 길 약도 두 장(SVG)도 같은 사전으로 바뀝니다.** `<text>`·`<rect>` 에 `id` 를 붙이고 `data-i18n="map.*"` 키로 연결했습니다. 언어마다 문구 길이가 달라지므로 `index.html`의 `OKDOL_FIT_MAP` 스크립트가 언어를 바꿀 때마다 박스 폭·높이와 글자 크기를 다시 계산합니다(한국어 원본 값은 `data-bx`·`data-bfs` 에 보관). 약도 박스 위치나 크기를 손볼 때는 `BOXES`/`LABELS` 설정의 `padL·padR·maxRight·minX` 도 함께 맞춰 주세요. 영어 주소 줄은 `<tspan>` 으로 두 줄로 나뉩니다(`map.store.addr`).
