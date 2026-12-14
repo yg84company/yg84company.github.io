@@ -337,7 +337,6 @@ for frag, name in (
     ('.brand small{display:none}', '데스크톱 영문 줄 숨김'),
     ('padding-left:50px', '영문 줄 들여쓰기 50px'),
     ('font-size:9.3px', '영문 줄 9.3px'),
-    ('.header-book{padding:7px 11px;font-size:12.2px}', '예약 버튼 12.2px'),
 ):
     if frag not in blk520:
         errors.append(f'모바일(520px 이하) 헤더 {name} 미반영')
@@ -349,6 +348,15 @@ if '.brand span' in blk430 or '.brand img' in blk430:
     errors.append('430px 이하에서 로고가 다시 작아짐(확정 시안 수치 유지 필요)')
 else:
     oks.append('430px 이하도 닭 40px·한글 19.5px 유지')
+
+# 예약 버튼 모바일 크기 — 기본 .header-book 규칙보다 뒤에 있어야 실제로 적용됩니다(2026-12-14 발견)
+book_mobile = '.header-book{padding:7px 11px;font-size:12.2px}'
+book_base = html.find('.header-book{')
+book_later = html.find(book_mobile, book_base + 1 if book_base >= 0 else 0)
+if book_later < 0:
+    errors.append('모바일 예약 버튼 12.2px 규칙이 기본 .header-book 규칙 뒤에 없음(나중 규칙에 덮여 적용 안 됨)')
+else:
+    oks.append('모바일 예약 버튼 12.2px가 기본 규칙 뒤에서 적용')
 
 # 10) 이미지 파일 크기 경고
 for f in sorted((root / 'images').glob('*')):

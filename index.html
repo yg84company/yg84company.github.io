@@ -388,18 +388,16 @@ gtag('config', 'G-GLLRGKLNG4');
       font-weight:500;font-size:9.3px;letter-spacing:.08em;line-height:1.2;
       color:rgba(227,205,148,.7);text-transform:uppercase;white-space:nowrap
     }
-    .header-book{padding:7px 11px;font-size:12.2px}
   }
   @media (max-width:430px){
     .header-actions{gap:7px}
     .header-call{padding:7px 10px;font-size:12px}
   }
-  /* 360px 안팎의 아주 좁은 화면에서만 영어 예약 버튼과 겹치지 않게 살짝 줄입니다(375px 이상은 위 값 그대로). */
+  /* 360px 안팎의 아주 좁은 화면에서만 예약 버튼을 살짝 줄입니다(375px 이상은 위 값 그대로). */
   @media (max-width:374px){
     .brand img{width:36px;height:36px}
     .brand span{font-size:17.6px}
     .brand-en-row{padding-left:46px;font-size:8.6px;letter-spacing:.06em}
-    .header-book{padding:6px 9px;font-size:11.4px}
   }
 
   /* hero */
@@ -920,6 +918,10 @@ gtag('config', 'G-GLLRGKLNG4');
     animation:bookGlow 4s ease-in-out infinite
   }
   .header-book:hover{background:linear-gradient(100deg,#fff6dc,#e0c47c 60%,#fff6dc);box-shadow:0 0 0 1px #fff inset,0 8px 22px rgba(200,164,77,.45)}
+  /* 모바일 예약 버튼 크기(2026-12-14 확정 시안) — 기본 .header-book 규칙보다 뒤에 와야 실제로 적용됩니다. */
+  @media (max-width:520px){.header-book{padding:7px 11px;font-size:12.2px}}
+  @media (max-width:374px){.header-book{padding:6px 9px;font-size:11.4px}}
+  @media (max-width:340px){.header-book{padding:5px 8px;font-size:10.6px}}
   @keyframes bookGlow{0%,100%{box-shadow:0 0 0 1px rgba(255,246,220,.55) inset,0 6px 18px rgba(200,164,77,.26)}50%{box-shadow:0 0 0 1px #fff6dc inset,0 8px 24px rgba(200,164,77,.46)}}
 
   /* 모바일 하단 고정 4버튼 바 — 메뉴 · 전화 · 길찾기 · 예약 */
