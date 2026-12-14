@@ -298,6 +298,58 @@ if not any('white-space:nowrap' in b for b in re.findall(r'\.brand-en-row\{[^}]*
 else:
     oks.append('영문 브랜드명 한 줄 고정(nowrap)')
 
+# 11-1) 상단 로고 크기 — 2026-12-14 영근님 확정(모바일 닭 40px·한글 19.5px / 넓은 화면 닭 40px·한글 19px)
+def css_block(selector):
+    i = html.find(selector)
+    if i < 0:
+        return ''
+    j = html.find('{', i)
+    if j < 0:
+        return ''
+    depth, k = 0, j
+    while k < len(html):
+        if html[k] == '{':
+            depth += 1
+        elif html[k] == '}':
+            depth -= 1
+            if depth == 0:
+                return html[j + 1:k]
+        k += 1
+    return ''
+
+desk_img = re.search(r'\.brand img\{[^}]*\}', html)
+desk_span = re.search(r'\.brand span\{[^}]*\}', html)
+if not desk_img or 'width:40px' not in desk_img.group(0) or 'height:40px' not in desk_img.group(0):
+    errors.append('넓은 화면 .brand img 가 40px 아님')
+else:
+    oks.append('넓은 화면 .brand img 40px')
+desk_span_size = re.search(r'font-size:(1[89](?:\.\d+)?)px', desk_span.group(0)) if desk_span else None
+if not desk_span_size:
+    errors.append('넓은 화면 .brand span 이 18~19px 아님')
+else:
+    oks.append(f'넓은 화면 .brand span {desk_span_size.group(1)}px')
+
+blk520 = css_block('@media (max-width:520px)')
+for frag, name in (
+    ('.site-top .wrap{padding:0 16px}', '좌우 여백 16px'),
+    ('.brand img{width:40px;height:40px;border-radius:9px;flex-shrink:0}', '닭 로고 40px'),
+    ('.brand span{font-size:19.5px;font-weight:700;letter-spacing:-.01em;line-height:1.15;white-space:nowrap}', '한글 19.5px 한 줄'),
+    ('.brand small{display:none}', '데스크톱 영문 줄 숨김'),
+    ('padding-left:50px', '영문 줄 들여쓰기 50px'),
+    ('font-size:9.3px', '영문 줄 9.3px'),
+    ('.header-book{padding:7px 11px;font-size:12.2px}', '예약 버튼 12.2px'),
+):
+    if frag not in blk520:
+        errors.append(f'모바일(520px 이하) 헤더 {name} 미반영')
+    else:
+        oks.append(f'모바일(520px 이하) 헤더 {name}')
+
+blk430 = css_block('@media (max-width:430px)')
+if '.brand span' in blk430 or '.brand img' in blk430:
+    errors.append('430px 이하에서 로고가 다시 작아짐(확정 시안 수치 유지 필요)')
+else:
+    oks.append('430px 이하도 닭 40px·한글 19.5px 유지')
+
 # 10) 이미지 파일 크기 경고
 for f in sorted((root / 'images').glob('*')):
     kb = f.stat().st_size / 1024
