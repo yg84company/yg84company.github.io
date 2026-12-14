@@ -968,12 +968,26 @@ gtag('config', 'G-GLLRGKLNG4');
   .rc-meta{font-size:12.3px;line-height:1.4;color:rgba(248,242,228,.74)}
   .rc-shot{margin-top:8px;border-radius:9px;overflow:hidden;border:1px solid rgba(200,164,77,.35);background:#fff;line-height:0}
   .rc-shot img{width:100%;height:auto}
+  /* 배달의민족 카드 오른쪽 — '누르는 링크'임이 한눈에 보이는 CTA 버튼 */
   .rc-app{
-    margin-top:8px;display:flex;flex:1 1 auto;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:66px;
-    border-radius:9px;border:1px dashed rgba(200,164,77,.5);background:rgba(255,255,255,.04);
-    padding:10px 10px;text-align:center;color:#ead7a8;font-size:12.1px;line-height:1.45
+    margin-top:8px;display:flex;flex:1 1 auto;align-items:center;gap:10px;min-height:66px;
+    padding:9px 10px 9px 13px;border-radius:11px;
+    border:1px solid rgba(255,240,205,.92);
+    background:linear-gradient(168deg,#fdeebf 0%,#f0d493 42%,#d3ac57 100%);
+    text-align:left;color:#1d1503;
+    box-shadow:0 16px 28px -18px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,253,244,.95);
+    transition:filter .16s, box-shadow .16s
   }
-  .rc-app b{color:#ffe9b0;font-size:12.4px}
+  .rc-app-txt{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1 1 auto}
+  .rc-app b{font-size:12.8px;font-weight:800;line-height:1.25;letter-spacing:-.01em;color:#1a1200}
+  .rc-app small{display:block;font-size:11px;font-weight:700;line-height:1.3;letter-spacing:-.01em;color:#4a3510}
+  .rc-app .go{
+    flex:0 0 auto;width:27px;height:27px;border-radius:50%;background:#1a1200;
+    display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(0,0,0,.35)
+  }
+  .rc-app .go svg{width:13px;height:13px;display:block;transition:transform .16s}
+  .rc:hover .rc-app,.rc:focus-visible .rc-app{filter:brightness(1.05);box-shadow:0 18px 30px -16px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,253,244,1)}
+  .rc:hover .rc-app .go svg{transform:translate(1.5px,-1.5px)}
   .rating-note{margin:14px auto 0;max-width:46em;font-size:11.7px;line-height:1.6;color:rgba(248,242,228,.5)}
   .hero-store{margin-top:clamp(28px,4.6vw,50px);padding-top:clamp(20px,3vw,30px);border-top:1px solid rgba(200,164,77,.26);position:relative;z-index:1}
   .hero-store-name{margin:0 0 12px;font-size:clamp(1.15rem,2.5vw,1.5rem);font-weight:800;line-height:1.3;color:#f7f1e2}
@@ -996,7 +1010,12 @@ gtag('config', 'G-GLLRGKLNG4');
     .rc{flex-direction:row;align-items:center;gap:12px;padding:11px 12px}
     .rc-main{flex:1 1 auto}
     .rc-shot,.rc-app{flex:0 0 40%;width:40%;margin-top:0;min-height:0}
-    .rc-app{min-height:54px;font-size:11.4px}
+    .rc-cta{flex-direction:column;align-items:stretch}
+    .rc-cta .rc-main{flex:0 0 auto}
+    .rc-cta .rc-app{flex:0 0 auto;width:100%;min-height:48px;margin-top:9px;gap:8px;padding:8px 8px 8px 12px}
+    .rc-cta .rc-app b{font-size:12.4px}
+    .rc-cta .rc-app small{font-size:10.6px}
+    .rc-cta .rc-app .go{width:25px;height:25px}
     .rc-num{font-size:1.55rem}
   }
   @media (max-width:430px){
@@ -1007,6 +1026,7 @@ gtag('config', 'G-GLLRGKLNG4');
   @media (prefers-reduced-motion:reduce){
     .rating-stars svg{animation:none!important}
     .rc:hover,.rc:focus-visible{transform:none}
+    .rc:hover .rc-app .go svg{transform:none}
   }
 </style>
 </head>
@@ -1099,7 +1119,7 @@ gtag('config', 'G-GLLRGKLNG4');
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.9l3.08 6.24 6.9 1-4.99 4.86 1.18 6.87L12 17.63l-6.17 3.24 1.18-6.87-4.99-4.86 6.9-1z" fill="url(#okStarGold)"/></svg></li>
         </ul>
 
-        <p class="rating-lead" data-i18n="hero.lead">네이버 플레이스 <b>4.97</b> · 구글 <b>5.0</b> — 실제 리뷰 <b>1,059건</b>.<br>연남동에서 만나는, 만점에 가까운 구운 통닭.</p>
+        <p class="rating-lead" data-i18n="hero.lead">네이버 플레이스 <b>4.97</b> · 구글 <b>5.0</b> · 배달의민족 <b>5.0</b> — 실제 리뷰 <b>1,451건</b>.<br>연남동에서 만나는, 만점에 가까운 구운 통닭.</p>
 
         <div class="rating-cards">
           <a class="rc" href="https://m.place.naver.com/restaurant/2029685982/home" target="_blank" rel="noopener">
@@ -1140,16 +1160,30 @@ gtag('config', 'G-GLLRGKLNG4');
             <span class="rc-shot"><img src="./images/rating-google.png" alt="구글 지도 옥돌 누룽지통닭 홍대연남점 화면 — 별점 5.0, 리뷰 65개 (2026년 12월 13일 캡처)" width="608" height="224" decoding="async"></span>
           </a>
 
-          <a class="rc" href="https://s.baemin.com/Tl000y8Rqnvjd" target="_blank" rel="noopener">
+          <a class="rc rc-cta" href="https://s.baemin.com/Tl000y8Rqnvjd" target="_blank" rel="noopener">
             <span class="rc-main">
               <span class="rc-brand"><span class="pin" aria-hidden="true"></span><span data-i18n="hero.brand3">배달의민족</span></span>
-              <span class="rc-meta" data-i18n="hero.meta3">배달 주문 가능 · 매장 링크</span>
+              <span class="rc-score"><span class="rc-num">5.0</span>
+                <svg class="rc-star5" viewBox="0 0 100 20" aria-hidden="true">
+                  <g fill="url(#okStarGold)">
+                    <path d="M10 1.4l2.6 5.3 5.8.85-4.2 4.1 1 5.75L10 14.7l-5.2 2.7 1-5.75-4.2-4.1 5.8-.85z"/>
+                    <path transform="translate(20 0)" d="M10 1.4l2.6 5.3 5.8.85-4.2 4.1 1 5.75L10 14.7l-5.2 2.7 1-5.75-4.2-4.1 5.8-.85z"/>
+                    <path transform="translate(40 0)" d="M10 1.4l2.6 5.3 5.8.85-4.2 4.1 1 5.75L10 14.7l-5.2 2.7 1-5.75-4.2-4.1 5.8-.85z"/>
+                    <path transform="translate(60 0)" d="M10 1.4l2.6 5.3 5.8.85-4.2 4.1 1 5.75L10 14.7l-5.2 2.7 1-5.75-4.2-4.1 5.8-.85z"/>
+                    <path transform="translate(80 0)" d="M10 1.4l2.6 5.3 5.8.85-4.2 4.1 1 5.75L10 14.7l-5.2 2.7 1-5.75-4.2-4.1 5.8-.85z"/>
+                  </g>
+                </svg>
+              </span>
+              <span class="rc-meta" data-i18n="hero.meta3">리뷰 392건 · 배달 주문 가능</span>
             </span>
-            <span class="rc-app"><b data-i18n="hero.app1">배달의민족 앱에서 확인</b><span data-i18n="hero.app2">별점·리뷰는 배달의민족 앱 매장 화면에서 볼 수 있습니다.</span></span>
+            <span class="rc-app">
+              <span class="rc-app-txt"><b data-i18n="hero.app1">배달의민족 바로가기</b><small data-i18n="hero.app2">앱에서 주문·리뷰 확인</small></span>
+              <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#f7e3ae" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+            </span>
           </a>
         </div>
 
-        <p class="rating-note" data-i18n="hero.note">평점·리뷰 수는 2026년 12월 13일 직접 확인한 값입니다. 리뷰가 쌓이면 수치는 조금씩 달라질 수 있습니다.</p>
+        <p class="rating-note" data-i18n="hero.note">평점·리뷰 수는 2026년 12월 13~14일 직접 확인한 값입니다. 리뷰가 쌓이면 수치는 조금씩 달라질 수 있습니다.</p>
       </div>
 
       <div class="hero-store">
@@ -1175,7 +1209,7 @@ gtag('config', 'G-GLLRGKLNG4');
           <a class="btn btn-ghost" href="https://www.google.com/maps?cid=4190936502020843" target="_blank" rel="noopener" data-i18n="hero.cta4">구글 지도</a>
           <a class="btn btn-ghost" href="https://www.instagram.com/okdolchicken/" target="_blank" rel="noopener" data-i18n="hero.cta5">인스타그램</a>
         </div>
-        <p class="hero-note" data-i18n="hero.note2">네이버 플레이스 평점 4.97 · 리뷰 994건 / 구글 평점 5.0 · 리뷰 65건 (2026년 12월 13일 확인) · 최신 정보는 각 플랫폼에서 확인</p>
+        <p class="hero-note" data-i18n="hero.note2">네이버 플레이스 4.97 · 리뷰 994건 / 구글 5.0 · 리뷰 65건 / 배달의민족 5.0 · 리뷰 392건 (2026년 12월 13~14일 확인) · 최신 정보는 각 플랫폼에서 확인</p>
       </div>
     </div>
   </section>
@@ -2059,10 +2093,10 @@ gtag('config', 'G-GLLRGKLNG4');
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(run).catch(function(){});
 })();
 </script>
-<script src="./lang/en.js?v=2026121323"></script>
-<script src="./lang/ja.js?v=2026121323"></script>
-<script src="./lang/zh-cn.js?v=2026121323"></script>
-<script src="./lang/zh-tw.js?v=2026121323"></script>
+<script src="./lang/en.js?v=2026121415"></script>
+<script src="./lang/ja.js?v=2026121415"></script>
+<script src="./lang/zh-cn.js?v=2026121415"></script>
+<script src="./lang/zh-tw.js?v=2026121415"></script>
 <script>
 /* 페이지 전체 언어 전환 — 한국어 · English · 日本語 · 简体中文 · 繁體中文
    1) 맨 위 언어 바(data-set-lang)를 한 번 누르면 본문 전체가 그 언어로 바뀝니다.
