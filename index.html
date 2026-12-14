@@ -905,7 +905,6 @@ gtag('config', 'G-GLLRGKLNG4');
   }
   @media (max-width:820px){
     .reserve-bar{display:flex}
-    footer{padding-bottom:calc(116px + env(safe-area-inset-bottom))}
   }
   @media (max-width:360px){
     .reserve-bar{gap:5px;padding:6px 8px calc(7px + env(safe-area-inset-bottom))}
@@ -1186,6 +1185,10 @@ gtag('config', 'G-GLLRGKLNG4');
   .chips{gap:10px 9px;margin:28px 0 32px;align-items:flex-start}
   .chips li{padding:8px 15px;line-height:1.4;letter-spacing:-.01em}
   .hero-note{line-height:1.72;max-width:54em}
+  /* 모바일 하단 고정 바가 푸터 마지막 줄을 가리지 않도록 (푸터 기본 규칙 뒤에서 지정) */
+  @media (max-width:820px){
+    footer{padding-bottom:calc(118px + env(safe-area-inset-bottom))}
+  }
   @media (max-width:560px){
     .rating-hero h1{font-size:clamp(1.7rem,7.4vw,2.05rem);line-height:1.24}
     .rating-hero h1 .t2{margin-top:10px;line-height:1.38}
