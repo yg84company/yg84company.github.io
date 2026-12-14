@@ -275,6 +275,10 @@ window.OKDOL_I18N["zh-TW"] = {
   "foot.biz": "營業地址：首爾麻浦區延禧路1街59-2 1樓",
   "foot.inq": "諮詢：<a href=\"tel:+827040121670\" style=\"color:#e3cd94;text-decoration:none\">+82 70-4012-1670</a>",
   "foot.copy": "© 2026 옥돌 누룽지통닭 弘大延南店。門店資訊最後確認日期：2026年12月13日。營業時間、菜單與價格可能因店內情況變動，到店前請在 Naver Place 確認最新資訊。",
+  "foot.visitors": "VISITORS",
+  "foot.today": "TODAY",
+  "foot.total": "TOTAL",
+  "foot.unit": "人",
   "foot.ga": "本網站使用 Google Analytics（GA4）進行訪問統計。僅透過Cookie收集匿名訪問資訊（瀏覽頁面、來源管道、預約／電話按鈕點擊次數），不收集姓名、電話號碼等可識別個人身分的資訊。",
 
   "map.a.title": "到達地圖 — 從弘大入口站3號出口到玉石鍋巴烤雞",

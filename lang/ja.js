@@ -275,6 +275,10 @@ window.OKDOL_I18N.ja = {
   "foot.biz": "所在地：ソウル市麻浦区延禧路1キル59-2 1階",
   "foot.inq": "お問い合わせ：<a href=\"tel:+827040121670\" style=\"color:#e3cd94;text-decoration:none\">+82 70-4012-1670</a>",
   "foot.copy": "© 2026 옥돌 누룽지통닭 弘大延南店. 店舗情報の最終確認日 2026年12月13日。営業時間・メニュー・価格は店舗の都合により変わることがありますので、ご来店前にNaver Placeで最新情報をご確認ください。",
+  "foot.visitors": "VISITORS",
+  "foot.today": "TODAY",
+  "foot.total": "TOTAL",
+  "foot.unit": "人",
   "foot.ga": "このサイトはアクセス解析のためにGoogle Analytics（GA4）を使用しています。Cookieを通じて匿名の訪問情報（閲覧ページ・流入元・予約／電話ボタンのクリック数）のみを収集し、氏名・電話番号など個人を特定する情報は収集しません。",
 
   "map.a.title": "アクセス地図 — 弘大入口駅3番出口からオクトル・ヌルンジタクまで",

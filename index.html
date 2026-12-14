@@ -995,6 +995,21 @@ gtag('config', 'G-GLLRGKLNG4');
   footer .f-links a{color:var(--gold-soft);text-decoration:none;border-bottom:1px solid rgba(200,164,77,.35)}
   footer .f-links a:hover{color:#fff}
   footer small{display:block;margin-top:14px;color:rgba(239,233,221,.42);font-size:12.4px}
+  /* 푸터 오른쪽 = 대표 정보 + 방문자 카운터 (2026-12-15 영근님 컨펌 시안) */
+  footer .f-right{display:flex;align-items:flex-start;justify-content:flex-end;margin-left:auto;min-width:0;max-width:100%}
+  footer .f-owner{text-align:right;flex:0 1 auto;min-width:0;max-width:100%}
+  footer .f-visitors{flex:0 0 auto;text-align:left;border-left:1px solid rgba(227,205,148,0.28);margin-left:24px;padding-left:24px;font-size:12.2px;line-height:1.7}
+  footer .fv-title{display:block;color:rgba(227,205,148,.78);font-size:9.8px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;line-height:1.5;margin-bottom:3px}
+  footer .fv-row{display:block;white-space:nowrap;color:rgba(239,233,221,.5);line-height:1.72}
+  footer .fv-k{display:inline-block;min-width:47px;font-size:10.2px;font-weight:700;letter-spacing:.14em;color:rgba(239,233,221,.46)}
+  footer .fv-num{color:#f4efe4;font-weight:700;font-size:13.2px;font-variant-numeric:tabular-nums}
+  footer .fv-unit{color:rgba(239,233,221,.6);font-size:11.6px;margin-left:1px}
+  @media (max-width:680px){
+    footer .f-right{display:block;margin-left:0}
+    footer .f-visitors{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px;border-left:0;border-top:1px solid rgba(227,205,148,0.28);margin:16px 0 0;padding:11px 0 0}
+    footer .fv-title{margin-bottom:0}
+    footer .fv-k{min-width:0;margin-right:5px}
+  }
 
   /* ===== 5-star crown rating hero ===== */
   .rating-hero{
@@ -2301,10 +2316,17 @@ gtag('config', 'G-GLLRGKLNG4');
           <a href="#franchise" data-i18n="foot.l7">프랜차이즈·전수창업</a>
         </div>
       </div>
-      <div style="text-align:right;min-width:200px">
-        <strong data-i18n="foot.ceo">대표 김영근</strong><br>
-        <span data-i18n="foot.biz">사업장: 서울 마포구 연희로1길 59-2 1층</span><br>
-        <span data-i18n="foot.inq">문의: <a href="tel:+827040121670" style="color:#e3cd94;text-decoration:none">070-4012-1670</a></span>
+      <div class="f-right">
+        <div class="f-owner">
+          <strong data-i18n="foot.ceo">대표 김영근</strong><br>
+          <span data-i18n="foot.biz">사업장: 서울 마포구 연희로1길 59-2 1층</span><br>
+          <span data-i18n="foot.inq">문의: <a href="tel:+827040121670" style="color:#e3cd94;text-decoration:none">070-4012-1670</a></span>
+        </div>
+        <div class="f-visitors" aria-label="방문자 수">
+          <span class="fv-title" data-i18n="foot.visitors">VISITORS</span>
+          <span class="fv-row"><span class="fv-k" data-i18n="foot.today">TODAY</span><span class="fv-num" id="fvToday">-</span><span class="fv-unit" data-i18n="foot.unit">명</span></span>
+          <span class="fv-row"><span class="fv-k" data-i18n="foot.total">TOTAL</span><span class="fv-num" id="fvTotal">-</span><span class="fv-unit" data-i18n="foot.unit">명</span></span>
+        </div>
       </div>
     </div>
     <small data-i18n="foot.copy">© 2026 옥돌 누룽지통닭 홍대연남점. 매장 정보 최종 확인 2026년 12월 13일. 영업시간·메뉴·가격은 매장 사정에 따라 달라질 수 있으니 방문 전 네이버 플레이스에서 최신 정보를 확인해 주세요.</small>
@@ -2491,10 +2513,10 @@ gtag('config', 'G-GLLRGKLNG4');
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(run).catch(function(){});
 })();
 </script>
-<script src="./lang/en.js?v=2026121421"></script>
-<script src="./lang/ja.js?v=2026121421"></script>
-<script src="./lang/zh-cn.js?v=2026121421"></script>
-<script src="./lang/zh-tw.js?v=2026121421"></script>
+<script src="./lang/en.js?v=2026121501"></script>
+<script src="./lang/ja.js?v=2026121501"></script>
+<script src="./lang/zh-cn.js?v=2026121501"></script>
+<script src="./lang/zh-tw.js?v=2026121501"></script>
 <script>
 /* 페이지 전체 언어 전환 — 한국어 · English · 日本語 · 简体中文 · 繁體中文
    1) 맨 위 언어 바(data-set-lang)를 한 번 누르면 본문 전체가 그 언어로 바뀝니다.
@@ -2677,6 +2699,50 @@ gtag('config', 'G-GLLRGKLNG4');
   document.addEventListener('keydown', function(ev){
     if(!lb.hidden && (ev.key === 'Escape' || ev.key === 'Esc')) close();
   });
+})();
+</script>
+<script>
+/* 푸터 방문자 카운터 (2026-12-15) — 오늘(KST)·누적 방문 수
+   · abacus.jasoncameron.dev 무료 카운터 API (CORS 허용 확인)
+   · 같은 브라우저는 하루 한 번만 +1 (localStorage okdol_v_YYYY-MM-DD)
+   · TOTAL은 GA4 누적 58명에서 이어 셈 (BASE) · 실패하면 '-' */
+(function(){
+  var todayEl=document.getElementById('fvToday');
+  var totalEl=document.getElementById('fvTotal');
+  if(!todayEl||!totalEl||typeof fetch!=='function') return;
+  var API='https://abacus.jasoncameron.dev';
+  var NS='okdolchicken.com';
+  var BASE=58; /* 2026-12-15 GA4 누적 방문자 58명 */
+  function kstDate(){
+    var d=new Date(Date.now()+9*60*60*1000); /* UTC+9 */
+    var m='0'+(d.getUTCMonth()+1), dd='0'+d.getUTCDate();
+    return d.getUTCFullYear()+'-'+m.slice(-2)+'-'+dd.slice(-2);
+  }
+  function fmt(n){
+    n=Number(n);
+    if(!isFinite(n)||n<0) return null;
+    try{ return n.toLocaleString('ko-KR'); }catch(e){ return String(n); }
+  }
+  function put(el,n){ var s=fmt(n); el.textContent=(s==null?'-':s); }
+  function get(url){
+    return fetch(url,{mode:'cors',cache:'no-store',credentials:'omit'}).then(function(r){
+      if(!r.ok) throw new Error('http '+r.status);
+      return r.json();
+    });
+  }
+  var day=kstDate(), key='okdol_v_'+day, seen=false;
+  try{ seen=(localStorage.getItem(key)==='1'); }catch(e){}
+  var verb=seen?'get':'hit';
+  var pToday=get(API+'/'+verb+'/'+NS+'/today-'+day);
+  var pTotal=get(API+'/'+verb+'/'+NS+'/total-v1');
+  pToday.then(function(d){ put(todayEl,d&&d.value); }).catch(function(){ todayEl.textContent='-'; });
+  pTotal.then(function(d){ var v=Number(d&&d.value); put(totalEl,isFinite(v)?v+BASE:null); })
+        .catch(function(){ totalEl.textContent='-'; });
+  if(!seen){
+    Promise.all([pToday,pTotal]).then(function(){
+      try{ localStorage.setItem(key,'1'); }catch(e){}
+    }).catch(function(){});
+  }
 })();
 </script>
 </body>

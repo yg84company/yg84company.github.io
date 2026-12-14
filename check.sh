@@ -374,6 +374,35 @@ if book_later < 0:
 else:
     oks.append('모바일 예약 버튼 12.2px가 기본 규칙 뒤에서 적용')
 
+# 12) 푸터 방문자 카운터 (2026-12-15 영근님 컨펌 시안)
+for frag, name in (
+    ('class="f-visitors"', '방문자 카운터 블록'),
+    ('data-i18n="foot.visitors"', 'VISITORS 라벨'),
+    ('data-i18n="foot.today"', 'TODAY 라벨'),
+    ('data-i18n="foot.total"', 'TOTAL 라벨'),
+    ('data-i18n="foot.unit"', '단위 라벨'),
+    ('id="fvToday"', 'TODAY 숫자 자리'),
+    ('id="fvTotal"', 'TOTAL 숫자 자리'),
+    ('border-left:1px solid rgba(227,205,148,0.28)', '카운터 왼쪽 구분선'),
+    ('abacus.jasoncameron.dev', '방문자 카운터 API'),
+    ('okdol_v_', '하루 중복 방지 localStorage 키'),
+    ('/today-', '오늘 카운터 키'),
+    ('/total-v1', '누적 카운터 키'),
+    ('BASE=58', '누적 시작값 58'),
+):
+    if frag not in html:
+        errors.append(f'방문자 카운터 미반영: {name}')
+    else:
+        oks.append(f'방문자 카운터 {name}')
+if html.count('data-i18n="foot.unit"') != 2:
+    errors.append(f'단위 라벨 {html.count("data-i18n=foot.unit")}개(오늘·누적 2개 필요)')
+else:
+    oks.append('단위 라벨 2개(오늘·누적)')
+if "var verb=seen?'get':'hit';" in html and "get(API+'/'+verb+'/'+NS+'/today-'+day)" in html:
+    oks.append('방문자 카운터 hit/get 경로 확인')
+else:
+    errors.append('방문자 카운터 hit/get 경로 없음')
+
 # 10) 이미지 파일 크기 경고
 for f in sorted((root / 'images').glob('*')):
     kb = f.stat().st_size / 1024

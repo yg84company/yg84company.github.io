@@ -275,6 +275,10 @@ window.OKDOL_I18N.en = {
   "foot.biz": "Business address: 1F, 59-2 Yeonhui-ro 1-gil, Mapo-gu, Seoul",
   "foot.inq": "Contact: <a href=\"tel:+827040121670\" style=\"color:#e3cd94;text-decoration:none\">+82 70-4012-1670</a>",
   "foot.copy": "© 2026 Okdol Nurungji Tongdak Hongdae-Yeonam. Restaurant details last checked 13 December 2026. Hours, menu and prices may change — please check Naver Place for the latest before you visit.",
+  "foot.visitors": "VISITORS",
+  "foot.today": "TODAY",
+  "foot.total": "TOTAL",
+  "foot.unit": "",
   "foot.ga": "This website uses Google Analytics (GA4) to measure visits. Cookies collect anonymous visit data only (page, referrer, number of reservation or call-button clicks). No information that identifies you, such as your name or phone number, is collected.",
 
   "map.a.title": "Directions map — Hongik University Station Exit 3 to Okdol Nurungji Chicken",

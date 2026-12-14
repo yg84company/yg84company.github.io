@@ -275,6 +275,10 @@ window.OKDOL_I18N["zh-CN"] = {
   "foot.biz": "营业地址：首尔麻浦区延禧路1街59-2 1层",
   "foot.inq": "咨询：<a href=\"tel:+827040121670\" style=\"color:#e3cd94;text-decoration:none\">+82 70-4012-1670</a>",
   "foot.copy": "© 2026 옥돌 누룽지통닭 弘大延南店。门店信息最后确认日期：2026年12月13日。营业时间、菜单与价格可能因店内情况变动，到店前请在 Naver Place 确认最新信息。",
+  "foot.visitors": "VISITORS",
+  "foot.today": "TODAY",
+  "foot.total": "TOTAL",
+  "foot.unit": "人",
   "foot.ga": "本网站使用 Google Analytics（GA4）进行访问统计。仅通过Cookie收集匿名访问信息（浏览页面、来源渠道、预约／电话按钮点击次数），不收集姓名、电话号码等可识别个人身份的信息。",
 
   "map.a.title": "到达地图 — 从弘大入口站3号出口到玉石锅巴烤鸡",
