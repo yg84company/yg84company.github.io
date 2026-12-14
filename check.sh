@@ -349,6 +349,22 @@ if '.brand span' in blk430 or '.brand img' in blk430:
 else:
     oks.append('430px 이하도 닭 40px·한글 19.5px 유지')
 
+# 11-2) 한글 브랜드명과 영문 브랜드명 사이 간격(2026-12-14 영근님 지적: 영문이 너무 떨어져 보임)
+#      영문 줄은 오른쪽 '네이버 예약' 버튼(글로우 포함) 아래로 3px 이상 띄워야 하므로 그보다 더 당기지 않습니다.
+if '.brand span{position:relative;top:2px}' not in blk520:
+    errors.append('모바일(520px 이하) 한글 브랜드명 2px 내림 미반영')
+else:
+    oks.append('모바일(520px 이하) 한글 브랜드명 2px 내림')
+if 'position:relative;top:-10.5px' not in blk520:
+    errors.append('모바일(520px 이하) 영문 브랜드명 줄 당김(-10.5px) 미반영')
+else:
+    oks.append('모바일(520px 이하) 영문 브랜드명 줄 -10.5px 당김')
+blk374 = css_block('@media (max-width:374px)')
+if 'top:-10px' not in blk374:
+    errors.append('374px 이하 영문 브랜드명 줄 당김(-10px) 미반영')
+else:
+    oks.append('374px 이하 영문 브랜드명 줄 -10px 당김')
+
 # 예약 버튼 모바일 크기 — 기본 .header-book 규칙보다 뒤에 있어야 실제로 적용됩니다(2026-12-14 발견)
 book_mobile = '.header-book{padding:7px 11px;font-size:12.2px}'
 book_base = html.find('.header-book{')
