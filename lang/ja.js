@@ -261,6 +261,7 @@ window.OKDOL_I18N.ja = {
 
   "foot.name": "オクトル・ヌルンジタク 弘大延南店",
   "foot.nameEn": "옥돌 누룽지통닭 홍대연남점",
+  "foot.bizno": "事業者登録番号: 242-18-02441",
   "foot.addr": "ソウル特別市 麻浦区 延禧路1キル 59-2 1階 · <a href=\"tel:+827040121670\" style=\"color:#e3cd94;text-decoration:none\">+82 70-4012-1670</a>",
   "foot.hours": "火〜日 17:00〜24:00 · 毎週月曜日 定休",
   "foot.l1": "Naver Place",

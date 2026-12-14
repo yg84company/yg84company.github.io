@@ -261,6 +261,7 @@ window.OKDOL_I18N["zh-CN"] = {
 
   "foot.name": "옥돌 누룽지통닭 弘大延南店",
   "foot.nameEn": "（玉石锅巴烤鸡）",
+  "foot.bizno": "营业执照注册号: 242-18-02441",
   "foot.addr": "首尔特别市 麻浦区 延禧路1街 59-2 1层 · <a href=\"tel:+827040121670\" style=\"color:#e3cd94;text-decoration:none\">+82 70-4012-1670</a>",
   "foot.hours": "周二至周日 17:00～24:00 · 每周一休息",
   "foot.l1": "Naver Place",

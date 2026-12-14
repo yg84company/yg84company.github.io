@@ -261,6 +261,7 @@ window.OKDOL_I18N.en = {
 
   "foot.name": "Okdol Nurungji Tongdak Hongdae-Yeonam",
   "foot.nameEn": "",
+  "foot.bizno": "Business Registration: 242-18-02441",
   "foot.addr": "1F, 59-2 Yeonhui-ro 1-gil, Mapo-gu, Seoul 03982 · <a href=\"tel:+827040121670\" style=\"color:#e3cd94;text-decoration:none\">+82 70-4012-1670</a>",
   "foot.hours": "Tue–Sun 17:00–24:00 · closed Mondays",
   "foot.l1": "Naver Place",
