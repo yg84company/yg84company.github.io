@@ -803,8 +803,8 @@ gtag('config', 'G-GLLRGKLNG4');
   /* 번역된 언어에서는 한국어 페이지의 영문 보조 문구(.en)를 숨깁니다. */
   html:not([lang="ko"]) .en{display:none!important}
   html[lang="ja"],html[lang="zh-Hans"],html[lang="zh-Hant"]{word-break:normal;line-break:strict}
-  /* body의 keep-all이 html 규칙을 덮어써 일본어 문장이 줄바꿈되지 않고 가로로 넘치던 문제 보정 */
-  html[lang="ja"] body{word-break:normal;line-break:strict}
+  /* body의 keep-all이 html 규칙을 덮어써 일본어·중국어 문장이 줄바꿈되지 않고 가로로 넘치던 문제 보정 */
+  html[lang="ja"] body,html[lang="zh-Hans"] body,html[lang="zh-Hant"] body{word-break:normal;line-break:strict}
   html[lang="ja"] body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP","Apple SD Gothic Neo",Pretendard,system-ui,"Segoe UI",Roboto,sans-serif}
   html[lang="zh-Hans"] body{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei","Apple SD Gothic Neo",Pretendard,system-ui,"Segoe UI",Roboto,sans-serif}
   html[lang="zh-Hant"] body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Apple SD Gothic Neo",Pretendard,system-ui,"Segoe UI",Roboto,sans-serif}

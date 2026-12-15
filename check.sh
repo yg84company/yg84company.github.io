@@ -374,6 +374,18 @@ if book_later < 0:
 else:
     oks.append('모바일 예약 버튼 12.2px가 기본 규칙 뒤에서 적용')
 
+# 11-3) 다국어 줄바꿈 — body의 keep-all 이 중국어·일본어 문장을 가로로 넘치게 하지 않는지 (2026-12-15 영근님 신고: zh-CN/zh-TW 전환 시 모바일 화면 축소)
+#      body{word-break:keep-all} 보다 우선하려면 html[lang=...] body 에서 normal 로 덮어써야 합니다.
+css = re.sub(r'/\*.*?\*/', '', html, flags=re.S)
+rules = [(r[0], r[1]) for r in re.findall(r'([^{}]+)\{([^{}]*)\}', css)]
+for cjk in ('ja', 'zh-Hans', 'zh-Hant'):
+    sel = f'html[lang="{cjk}"] body'
+    if any(re.search(r'(^|,)\s*' + re.escape(sel) + r'\s*(,|$)', sels) and 'word-break:normal' in decl
+           for sels, decl in rules):
+        oks.append(f'{sel} word-break:normal (CJK 줄바꿈 정상)')
+    else:
+        errors.append(f'{sel} 에 word-break:normal 없음 — 띄어쓰기 없는 중국어·일본어가 body의 keep-all 때문에 가로로 넘치고 모바일 화면이 축소됨')
+
 # 12) 푸터 방문자 카운터 (2026-12-15 영근님 컨펌 시안)
 for frag, name in (
     ('class="f-visitors"', '방문자 카운터 블록'),
