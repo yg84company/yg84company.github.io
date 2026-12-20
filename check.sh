@@ -376,7 +376,8 @@ else:
 
 # 11-3) 다국어 줄바꿈 — body의 keep-all 이 중국어·일본어 문장을 가로로 넘치게 하지 않는지 (2026-12-15 영근님 신고: zh-CN/zh-TW 전환 시 모바일 화면 축소)
 #      body{word-break:keep-all} 보다 우선하려면 html[lang=...] body 에서 normal 로 덮어써야 합니다.
-css = re.sub(r'/\*.*?\*/', '', html, flags=re.S)
+_styles = re.findall(r'<style[^>]*>(.*?)</style>', html, flags=re.S)
+css = re.sub(r'/\*.*?\*/', '', '\n'.join(_styles) if _styles else html, flags=re.S)
 rules = [(r[0], r[1]) for r in re.findall(r'([^{}]+)\{([^{}]*)\}', css)]
 for cjk in ('ja', 'zh-Hans', 'zh-Hant'):
     sel = f'html[lang="{cjk}"] body'
@@ -486,6 +487,160 @@ for frag, name in (('.xmas-title{font-size:12.6px', '모바일 제목 12.6px'),
         errors.append(f'모바일(520px 이하) 리본 {name} 미반영')
     else:
         oks.append(f'모바일(520px 이하) 리본 {name}')
+
+
+# 13) 외국인 자체 예약 시스템 + 관리자 페이지 (2026-12-20)
+RSV_API = 'https://script.google.com/macros/s/AKfycbwFN4H_r-Yx0Qtu8ugCAIaINaYWbtnjfXNgL0EBTpcsFLoxsa-0BbuNFubYcXjGtO1r/exec'
+if RSV_API not in html:
+    errors.append('예약 API 주소(Apps Script 웹 앱)가 index.html에 없음')
+else:
+    oks.append('예약 API 주소 반영')
+for frag, name in (('id="rsvHolder"', '예약 폼 보관소'), ('id="rsvForm"', '예약 폼'),
+                   ('id="rsvDone"', '예약 완료 카드'), ('id="rsvDays"', '날짜 선택'),
+                   ('id="rsvTimes"', '시간 선택'), ('id="rsvGuests"', '인원 선택'),
+                   ("action:'reserve'", '예약 접수 호출'), ("action:'availability'", '가용 시간 조회'),
+                   ('LEAD_MS=120*60*1000', '최소 2시간 전 규칙'), ('MAX_DAYS=90', '90일 예약 한도'),
+                   ("var SLOTS=['17:00','17:30','18:00','18:30','19:00','19:30','20:00','20:30','21:00','21:30','22:00']", '30분 간격 11개 시간대')):
+    if frag not in html:
+        errors.append(f'자체 예약 시스템 누락: {name}')
+    else:
+        oks.append(f'자체 예약 시스템 {name}')
+for code in ('en', 'ja', 'zh-CN', 'zh-TW'):
+    if f'data-rsv-host="{code}"' not in html:
+        errors.append(f'외국어 예약 폼 자리(.rsv-host) 누락: {code}')
+if all(f'data-rsv-host="{c}"' in html for c in ('en', 'ja', 'zh-CN', 'zh-TW')):
+    oks.append('외국어 4개 언어 예약 폼 자리 확인')
+chunks = html.split('<div class="reserve-pane"')[1:]
+for chunk in chunks:
+    m = re.match(r' data-pane="([^"]+)"', chunk)
+    code = m.group(1) if m else '?'
+    body = chunk.split('<div class="reserve-pane"')[0].split('<!-- FACTS -->')[0]
+    if code == 'ko':
+        if 'm.booking.naver.com/booking/6/bizes/1579743/items/7376415' not in body or 'data-book' not in body:
+            errors.append('한국어 패널의 기존 네이버 예약 버튼이 사라짐')
+        else:
+            oks.append('한국어 패널 네이버 예약 버튼 유지')
+    else:
+        if 'booking.naver.com' in body:
+            errors.append(f'외국어({code}) 패널에 네이버 예약 직링크가 남아 있음 — 자체 예약 폼으로 전환 필요')
+        else:
+            oks.append(f'외국어({code}) 패널 네이버 직링크 제거(자체 예약 폼 사용)')
+        if f'data-rsv-host="{code}"' not in body:
+            errors.append(f'외국어({code}) 패널 예약 폼 연결 자리(.rsv-host) 없음')
+for path in ('lang/en.js', 'lang/ja.js', 'lang/zh-cn.js', 'lang/zh-tw.js'):
+    src = pathlib.Path(path).read_text(encoding='utf-8')
+    need = ['rsv.live', 'rsv.date', 'rsv.time', 'rsv.guests', 'rsv.details', 'rsv.name', 'rsv.email',
+            'rsv.phone', 'rsv.requests', 'rsv.submit', 'rsv.note', 'rsv.done.kicker', 'rsv.done.no',
+            'rsv.done.again', 'rsv.wd', 'rsv.mon', 'rsv.closed', 'rsv.err.TOO_SOON', 'rsv.err.CLOSED_MONDAY',
+            'rsv.err.DUPLICATE', 'rsv.err.BLOCKED', 'rsv.err.NETWORK']
+    miss = [k for k in need if f'"{k}"' not in src]
+    if miss:
+        errors.append(f'{path} 자체 예약 번역 누락: {miss[:5]}')
+    else:
+        oks.append(f'{path} 자체 예약 번역 키 확인')
+admin = root / 'admin.html'
+if not admin.exists():
+    errors.append('admin.html 없음')
+else:
+    ah = admin.read_text(encoding='utf-8')
+    for frag, name in ((RSV_API, 'API 주소'), ("action:'adminList'", '예약 목록 조회'),
+                       ("action:'adminSetStatus'", '확정/취소 처리'), ("action:'adminBlock'", '수동 마감 추가'),
+                       ("action:'adminUnblock'", '수동 마감 해제'), ('type="password"', '비밀번호 입력'),
+                       ('name="robots" content="noindex,nofollow"', '검색 노출 차단')):
+        if frag not in ah:
+            errors.append(f'admin.html 누락: {name}')
+        else:
+            oks.append(f'admin.html {name}')
+
+# 14) 외국어 4개 "7명 이상 전화 문의" 문구 통일 (2026-12-20) — 한국어는 네이버 예약(2~4인)이라 "5명 이상" 그대로 유지
+SEVEN = {
+    'en.js': ('For 7 or more guests, please call ahead', 'For 7 or more guests, please call the restaurant', '5 or more'),
+    'ja.js': ('7名様以上のご予約は', '7名様以上はご来店前にお電話ください', '5名以上'),
+    'zh-cn.js': ('7位及以上预订请致电', '7位及以上请提前致电', '5人以上'),
+    'zh-tw.js': ('7位以上預訂請致電', '7位以上請提前致電', '5人以上'),
+}
+for fn, (p1, p2, old5) in SEVEN.items():
+    src = pathlib.Path('lang', fn).read_text(encoding='utf-8')
+    if p1 not in src or p2 not in src:
+        errors.append(f'{fn} "7명 이상" 전화 문의 문구 누락')
+    elif old5 in src:
+        errors.append(f'{fn} 옛 "5명 이상" 문의 문구 잔존: {old5}')
+    else:
+        oks.append(f'{fn} 7명 이상 전화 문의 문구 통일 확인')
+pane7 = {'en': ('For <b>7 or more guests</b>, please call the restaurant', 'For <b>5 or more guests</b>'),
+         'ja': ('<b>7名様以上</b>のご予約は店舗', '<b>5名以上</b>'),
+         'zh-CN': ('<b>7位及以上</b>预订请致电本店', '<b>5人以上</b>'),
+         'zh-TW': ('<b>7位以上</b>預訂請致電本店', '<b>5人以上</b>')}
+for chunk in html.split('<div class="reserve-pane"')[1:]:
+    m = re.match(r' data-pane="([^"]+)"', chunk)
+    code = m.group(1) if m else '?'
+    body = chunk.split('<div class="reserve-pane"')[0]
+    if code in pane7:
+        good, bad = pane7[code]
+        if good not in body or bad in body:
+            errors.append(f'외국어({code}) 예약 안내 "7명 이상" 문구 미반영')
+        else:
+            oks.append(f'외국어({code}) 예약 안내 7명 이상 문구 확인')
+    if code == 'ko' and '5명 이상' not in body:
+        errors.append('한국어 예약 안내 "5명 이상" 문구가 바뀜(네이버 예약은 4명까지라 5명 이상 유지 필요)')
+if 'For 5 or more guests' in html:
+    errors.append('JSON-LD 영문 FAQ에 옛 "For 5 or more guests" 잔존')
+elif 'For 7 or more guests' not in html:
+    errors.append('JSON-LD 영문 FAQ "For 7 or more guests" 없음')
+else:
+    oks.append('JSON-LD 영문 FAQ 7명 이상 문구 확인')
+if '5명 이상' not in html:
+    errors.append('한국어 "5명 이상" 문구 없음')
+else:
+    oks.append('한국어 "5명 이상" 문구 유지 확인')
+
+# 15) 손님용 예약 조회·수정·취소 UI (2026-12-20)
+for frag, name in (
+    ('id="rsvTabBook"', '예약하기 탭'), ('id="rsvTabManage"', '예약 확인·수정·취소 탭'),
+    ('id="rsvPaneManage"', '조회·수정 패널'), ('id="rsvLookupForm"', '예약 조회 폼'),
+    ('id="rsvResult"', '조회 결과 영역'), ('id="rsvModifyForm"', '예약 수정 폼'),
+    ('id="rsvCancelZone"', '예약 취소 영역'), ('id="rsvCancelAsk"', '예약 취소 버튼'),
+    ('id="rsvCancelConfirm"', '예약 취소 확인'), ('id="rsvCancelYes"', '예약 취소 확인 버튼'),
+    ('id="rsvManageDone"', '수정·취소 완료 카드'), ('id="rsvDoneManage"', '예약 완료 카드의 조회·수정 버튼'),
+    ("action:'guestLookup'", '예약 조회 호출'), ("action:'guestModify'", '예약 수정 호출'), ("action:'guestCancel'", '예약 취소 호출'),
+    ('data-i18n="rsv.tab.manage"', '탭 번역 연결'), ('data-i18n="rsv.manage.cancelConfirm"', '취소 확인 문구 번역 연결'),
+):
+    if frag not in html:
+        errors.append(f'예약 조회·수정·취소 UI 누락: {name}')
+    else:
+        oks.append(f'예약 조회·수정·취소 {name}')
+for path in ('lang/en.js', 'lang/ja.js', 'lang/zh-cn.js', 'lang/zh-tw.js'):
+    src = pathlib.Path(path).read_text(encoding='utf-8')
+    need = ['rsv.tab.book', 'rsv.tab.manage', 'rsv.manage.id', 'rsv.manage.email', 'rsv.manage.lookup',
+            'rsv.manage.save', 'rsv.manage.savedTitle', 'rsv.manage.cancelledTitle', 'rsv.manage.cancelAsk',
+            'rsv.manage.cancelConfirm', 'rsv.manage.cancelYes', 'rsv.manage.cancelNo', 'rsv.manage.doneAgain',
+            'rsv.status.confirmed', 'rsv.status.cancelled', 'rsv.status.noshow',
+            'rsv.err.NOT_FOUND', 'rsv.err.NOT_MODIFIABLE']
+    miss = [k for k in need if f'"{k}"' not in src]
+    if miss:
+        errors.append(f'{path} 예약 조회·수정·취소 번역 누락: {miss[:5]}')
+    else:
+        oks.append(f'{path} 예약 조회·수정·취소 번역 키 확인')
+gs = root.parent / 'okdol-reservation-backend' / 'Code.gs'
+if gs.exists():
+    g = gs.read_text(encoding='utf-8')
+    for frag, name in (("case 'guestLookup'", 'guestLookup'), ("case 'guestModify'", 'guestModify'),
+                       ("case 'guestCancel'", 'guestCancel'), ('function guestLookup_', 'guestLookup_'),
+                       ('function guestModify_', 'guestModify_'), ('function guestCancel_', 'guestCancel_'),
+                       ('function sendOwnerEventMail_', '사장님 변경·취소 메일'),
+                       ("'[예약 변경]'", '[예약 변경] 메일'), ("'[예약 취소]'", '[예약 취소] 메일'),
+                       ('sendGuestMail_(updated,', '손님 변경·취소 확인 메일')):
+        if frag not in g:
+            errors.append(f'Code.gs 누락: {name}')
+        else:
+            oks.append(f'Code.gs {name}')
+vers = re.findall(r'\./lang/[a-z\-]+\.js\?v=(\d+)', html)
+if len(vers) != 4 or len(set(vers)) != 1:
+    errors.append(f'lang/*.js 캐시버스팅 버전 불일치: {vers}')
+elif vers[0] < '2026122002':
+    errors.append(f'lang/*.js?v={vers[0]} — 2026122002 이상으로 올려야 함')
+else:
+    oks.append(f'lang/*.js?v={vers[0]} 캐시버스팅 확인')
 
 # 10) 이미지 파일 크기 경고
 for f in sorted((root / 'images').glob('*')):

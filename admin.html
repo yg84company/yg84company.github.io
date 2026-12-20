@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>옥돌 누룽지통닭 · 외국인 예약 관리</title>
+<meta name="theme-color" content="#111010">
+<link rel="icon" href="./favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./images/favicon-192.png">
+<link rel="apple-touch-icon" href="./images/apple-touch-icon.png">
+<style>
+  :root{
+    --gold:#c8a44d; --gold-soft:#e3cd94; --gold-pale:#f8eed0;
+    --bg:#0d0c0b; --bg-2:#17140f; --panel:rgba(200,164,77,.08); --line:rgba(200,164,77,.3);
+    --text:#f3ede0; --muted:rgba(239,233,221,.6); --red:#b3342b; --green:#2f7a4f;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;min-height:100vh;color:var(--text);
+    background:
+      radial-gradient(90% 60% at 50% -10%, rgba(200,164,77,.22), rgba(200,164,77,0) 60%),
+      radial-gradient(60% 60% at 100% 110%, rgba(179,52,43,.12), rgba(179,52,43,0) 60%),
+      linear-gradient(180deg,#0d0c0b,#16130f 52%,#0b0a0a);
+    font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    font-size:15px;line-height:1.6;word-break:keep-all;overflow-wrap:break-word;
+  }
+  a{color:var(--gold-soft)}
+  button{font-family:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  [hidden]{display:none!important}
+
+  header.top{position:sticky;top:0;z-index:20;background:rgba(13,12,11,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .top-in{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 0}
+  .top-in img{width:36px;height:36px;border-radius:9px}
+  .top-in .t-name{font-weight:800;font-size:17px;color:var(--gold-soft);line-height:1.25}
+  .top-in .t-name small{display:block;font-size:10.5px;font-weight:600;letter-spacing:.14em;color:rgba(227,205,148,.62)}
+  .top-in .t-actions{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .t-link{font-size:12.6px;color:var(--gold-soft);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 12px;white-space:nowrap}
+  .t-link:hover{border-color:var(--gold);color:#fff}
+  .t-out{font-size:12.6px;font-weight:700;color:#171410;background:linear-gradient(100deg,#f4e4b4,#cfa850 60%,#f2e2b2);border:0;border-radius:999px;padding:8px 14px;cursor:pointer}
+  .t-out:hover{filter:brightness(1.06)}
+
+  /* 로그인 */
+  .login-wrap{display:flex;align-items:center;justify-content:center;min-height:calc(100vh - 62px);padding:28px 0}
+  .login-card{width:min(420px,100%);border-radius:22px;padding:30px 26px 26px;background:linear-gradient(150deg,rgba(200,164,77,.16),rgba(200,164,77,.05) 50%,rgba(255,255,255,.02));border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 44px rgba(200,164,77,.14);text-align:center}
+  .login-card .lk{font-family:Georgia,"Times New Roman",serif;font-size:11px;letter-spacing:.26em;color:var(--gold);margin:0 0 8px}
+  .login-card h1{margin:0 0 6px;font-size:24px;font-weight:800;color:#fdf8ea}
+  .login-card p{margin:0 0 18px;font-size:13.4px;color:var(--muted)}
+  .login-card input{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(10,9,8,.6);color:#fbf6e8;font:inherit;font-size:16px;outline:none}
+  .login-card input:focus{border-color:var(--gold-soft);box-shadow:0 0 0 3px rgba(200,164,77,.22)}
+  .login-card .err{margin:11px 0 0;font-size:12.8px;color:#ffc7bd;min-height:18px}
+  .btn-gold{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px;padding:13px 18px;border:0;border-radius:999px;cursor:pointer;font-weight:800;font-size:15px;color:#171410;background:linear-gradient(100deg,#f4e4b4,#cfa850 60%,#f2e2b2);box-shadow:0 10px 24px rgba(200,164,77,.28);transition:filter .15s}
+  .btn-gold:hover{filter:brightness(1.06)}
+  .btn-gold[disabled]{opacity:.55;cursor:wait}
+
+  main.app{padding:24px 0 60px}
+  /* 요약 카드 */
+  .sums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}
+  .sum{border:1px solid var(--line);border-radius:16px;padding:13px 15px;background:var(--panel)}
+  .sum .s-k{font-size:11.6px;font-weight:700;letter-spacing:.08em;color:var(--muted)}
+  .sum .s-v{font-size:26px;font-weight:800;color:#fdf8ea;line-height:1.25;font-variant-numeric:tabular-nums}
+  .sum .s-v small{font-size:12.5px;font-weight:600;color:var(--muted);margin-left:3px}
+
+  section.panel{border:1px solid var(--line);border-radius:18px;background:rgba(15,13,11,.55);padding:16px 16px 12px;margin-bottom:18px;box-shadow:0 14px 34px rgba(0,0,0,.32)}
+  .p-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .p-head h2{margin:0;font-size:16.5px;font-weight:800;color:#f9f3e3}
+  .p-head .p-sub{font-size:12.2px;color:var(--muted)}
+  .p-head .p-right{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .chip{border:1px solid var(--line);background:rgba(255,255,255,.03);color:#e8e0cc;font-size:12.6px;font-weight:700;border-radius:999px;padding:6px 12px;cursor:pointer}
+  .chip:hover{border-color:var(--gold-soft)}
+  .chip[aria-pressed="true"]{background:linear-gradient(100deg,#f4e4b4,#cfa850 70%,#e9d59f);border-color:#fff3d0;color:#171410}
+  .inp,select.inp{padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(10,9,8,.6);color:#fbf6e8;font:inherit;font-size:13.6px;outline:none;min-width:0}
+  .inp:focus{border-color:var(--gold-soft);box-shadow:0 0 0 3px rgba(200,164,77,.2)}
+  input[type="date"].inp{color-scheme:dark}
+
+  /* 예약 목록 */
+  .row-head{display:grid;grid-template-columns:150px minmax(0,1fr) 84px 220px;gap:10px;padding:0 12px 8px;font-size:11.4px;font-weight:700;letter-spacing:.08em;color:var(--muted);border-bottom:1px solid rgba(200,164,77,.2)}
+  .rs-row{display:grid;grid-template-columns:150px minmax(0,1fr) 84px 220px;gap:10px;align-items:center;padding:12px;border-bottom:1px solid rgba(200,164,77,.14)}
+  .rs-row:last-child{border-bottom:0}
+  .rs-row.is-off{opacity:.62}
+  .rs-when{display:flex;flex-direction:column;line-height:1.3}
+  .rs-when b{font-size:15px;color:#fdf8ea;font-variant-numeric:tabular-nums}
+  .rs-when .w-time{font-size:17px;font-weight:800;color:#ffe9b0;font-variant-numeric:tabular-nums}
+  .rs-when .w-g{font-size:12.4px;color:var(--muted)}
+  .rs-who{min-width:0}
+  .rs-who .who-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .rs-who .who-name{font-weight:800;font-size:14.6px;color:#fbf6e8}
+  .rs-lang{font-size:10.4px;font-weight:800;letter-spacing:.06em;border-radius:6px;padding:2px 6px;border:1px solid var(--line);color:var(--gold-soft);background:rgba(200,164,77,.1)}
+  .rs-meta{margin:3px 0 0;font-size:12.4px;color:rgba(239,233,221,.74);line-height:1.55}
+  .rs-meta span{display:inline-block;margin-right:10px;max-width:100%;overflow-wrap:anywhere}
+  .rs-meta .k{color:rgba(239,233,221,.45);margin-right:3px}
+  .rs-note{margin:5px 0 0;padding:6px 9px;border-radius:8px;background:rgba(200,164,77,.1);border-left:2px solid var(--gold);font-size:12.4px;color:#f4ecd6;overflow-wrap:anywhere}
+  .st{display:inline-block;font-size:11.8px;font-weight:800;border-radius:999px;padding:4px 10px;white-space:nowrap}
+  .st-confirmed{background:rgba(47,122,79,.28);border:1px solid rgba(110,190,140,.55);color:#c9f2d6}
+  .st-pending{background:rgba(200,164,77,.2);border:1px solid rgba(200,164,77,.6);color:#ffe9b0}
+  .st-cancelled{background:rgba(179,52,43,.22);border:1px solid rgba(220,110,95,.6);color:#ffc9c0}
+  .st-noshow{background:rgba(120,120,120,.22);border:1px solid rgba(180,180,180,.4);color:#d8d4cb}
+  .rs-act{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+  .act{border:1px solid var(--line);background:rgba(255,255,255,.03);color:#ede5d2;font-size:12.2px;font-weight:700;border-radius:9px;padding:7px 9px;cursor:pointer;white-space:nowrap}
+  .act:hover{border-color:var(--gold-soft);background:rgba(200,164,77,.14)}
+  .act.ok{border-color:rgba(110,190,140,.6);color:#c9f2d6}
+  .act.ok:hover{background:rgba(47,122,79,.3)}
+  .act.no{border-color:rgba(220,110,95,.55);color:#ffc9c0}
+  .act.no:hover{background:rgba(179,52,43,.28)}
+  .act:disabled{opacity:.35;cursor:default}
+  .empty{padding:26px 10px;text-align:center;color:var(--muted);font-size:13.4px}
+
+  /* 블랙아웃 */
+  .blk-form{display:grid;grid-template-columns:150px 150px minmax(0,1fr) auto;gap:8px;align-items:center}
+  .blk-form label{display:grid;gap:4px;font-size:11.6px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+  .blk-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:7px}
+  .blk-list li{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 12px;border-radius:11px;border:1px solid rgba(200,164,77,.25);background:rgba(200,164,77,.07);font-size:13.4px}
+  .blk-list li b{color:#ffe9b0;font-variant-numeric:tabular-nums}
+  .blk-list li .reason{color:var(--muted);font-size:12.6px}
+  .blk-list li .act{margin-left:auto}
+
+  /* 확인 모달 */
+  .overlay{position:fixed;inset:0;z-index:50;background:rgba(5,4,4,.72);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:18px}
+  .modal{width:min(430px,100%);border-radius:18px;padding:22px 20px 18px;background:linear-gradient(155deg,#211c15,#14110e);border:1px solid var(--line);box-shadow:0 30px 70px rgba(0,0,0,.7)}
+  .modal h3{margin:0 0 6px;font-size:18px;font-weight:800;color:#fdf8ea}
+  .modal p.m-sub{margin:0 0 12px;font-size:13.2px;color:var(--muted)}
+  .modal .m-info{padding:10px 12px;border-radius:11px;background:rgba(200,164,77,.1);border:1px solid rgba(200,164,77,.28);font-size:13.2px;line-height:1.65;color:#f4ecd6}
+  .modal label.chk{display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:13px;color:#f1ead8;cursor:pointer}
+  .modal label.chk input{margin-top:3px;accent-color:#c8a44d}
+  .modal .m-btns{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+  .modal .m-btns button{padding:10px 16px;border-radius:999px;font-weight:800;font-size:13.4px;cursor:pointer;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#e8e0cc}
+  .modal .m-btns .primary{border:0;color:#171410;background:linear-gradient(100deg,#f4e4b4,#cfa850 60%,#f2e2b2)}
+  .modal .m-btns .primary.danger{background:linear-gradient(100deg,#e6a59a,#c4553f 70%,#e09a8d);color:#1c0c09}
+  .modal .m-btns button[disabled]{opacity:.55;cursor:wait}
+
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:70;background:#1d1811;border:1px solid var(--gold);color:#fbf3dc;padding:11px 18px;border-radius:999px;font-size:13.4px;font-weight:700;box-shadow:0 14px 34px rgba(0,0,0,.5);max-width:calc(100vw - 24px);text-align:center}
+  .toast.err{border-color:#d27b6d;color:#ffd9d2}
+  footer.foot{padding:20px 0 34px;color:rgba(239,233,221,.45);font-size:12.2px;line-height:1.7;text-align:center}
+
+  @media (max-width:860px){
+    .sums{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .row-head{display:none}
+    .rs-row{grid-template-columns:1fr;gap:8px;padding:14px 12px}
+    .rs-when{flex-direction:row;align-items:baseline;gap:8px;flex-wrap:wrap}
+    .rs-act{justify-content:flex-start}
+    .blk-form{grid-template-columns:1fr 1fr}
+    .blk-form .bf-reason,.blk-form .bf-btn{grid-column:1 / -1}
+  }
+  @media (max-width:520px){
+    .top-in .t-name{font-size:15px}
+    .top-in .t-name small{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <img src="./images/favicon-192.png" alt="옥돌 누룽지통닭 로고" width="36" height="36">
+    <div class="t-name">옥돌 누룽지통닭 <small>외국인 예약 관리</small></div>
+    <div class="t-actions">
+      <a class="t-link" href="https://okdolchicken.com/" target="_blank" rel="noopener">홈페이지 ↗</a>
+      <button type="button" class="t-out" id="logoutBtn" hidden>로그아웃</button>
+    </div>
+  </div>
+</header>
+
+<!-- 로그인 -->
+<div class="login-wrap" id="loginView">
+  <div class="login-card">
+    <p class="lk">ADMIN · RESERVATION</p>
+    <h1>외국인 예약 관리</h1>
+    <p>관리자 비밀번호를 입력해 주세요.</p>
+    <form id="loginForm" autocomplete="off">
+      <input type="password" id="pwInput" name="pw" placeholder="비밀번호" aria-label="관리자 비밀번호" autocomplete="current-password" required>
+      <p class="err" id="loginErr" role="alert"></p>
+      <button type="submit" class="btn-gold" id="loginBtn">로그인</button>
+    </form>
+  </div>
+</div>
+
+<!-- 관리 화면 -->
+<main class="app wrap" id="appView" hidden>
+  <div class="sums">
+    <div class="sum"><div class="s-k">오늘 예약</div><div class="s-v"><span id="sumToday">0</span><small>건</small></div></div>
+    <div class="sum"><div class="s-k">다가오는 확정</div><div class="s-v"><span id="sumUpcoming">0</span><small>건</small></div></div>
+    <div class="sum"><div class="s-k">확인 대기</div><div class="s-v"><span id="sumPending">0</span><small>건</small></div></div>
+    <div class="sum"><div class="s-k">취소 · 노쇼</div><div class="s-v"><span id="sumOff">0</span><small>건</small></div></div>
+  </div>
+
+  <section class="panel">
+    <div class="p-head">
+      <h2>예약 목록</h2>
+      <span class="p-sub" id="listCount"></span>
+      <div class="p-right">
+        <div role="group" aria-label="상태 필터" id="statusChips" style="display:flex;gap:6px;flex-wrap:wrap">
+          <button type="button" class="chip" data-status="all" aria-pressed="true">전체</button>
+          <button type="button" class="chip" data-status="confirmed" aria-pressed="false">확정</button>
+          <button type="button" class="chip" data-status="pending" aria-pressed="false">대기</button>
+          <button type="button" class="chip" data-status="cancelled" aria-pressed="false">취소</button>
+          <button type="button" class="chip" data-status="noshow" aria-pressed="false">노쇼</button>
+        </div>
+        <select class="inp" id="periodSel" aria-label="기간">
+          <option value="upcoming">다가오는 예약</option>
+          <option value="today">오늘</option>
+          <option value="week">이번 주 (7일)</option>
+          <option value="past">지난 예약</option>
+          <option value="all">전체 기간</option>
+        </select>
+        <input class="inp" id="searchInput" type="search" placeholder="이름 · 이메일 · 예약번호 검색" aria-label="검색" style="width:200px;max-width:60vw">
+        <button type="button" class="chip" id="refreshBtn">새로고침</button>
+      </div>
+    </div>
+    <div class="row-head"><span>날짜 · 시간</span><span>손님 · 요청사항</span><span>상태</span><span style="text-align:right">처리</span></div>
+    <div id="rows"></div>
+  </section>
+
+  <section class="panel">
+    <div class="p-head">
+      <h2>날짜 · 시간대 수동 마감</h2>
+      <span class="p-sub">마감한 날짜(또는 시간대)는 외국어 예약 폼에서 선택할 수 없게 됩니다. 월요일은 자동 휴무입니다.</span>
+    </div>
+    <form class="blk-form" id="blkForm">
+      <label>날짜
+        <input class="inp" type="date" id="blkDate" required>
+      </label>
+      <label>시간대
+        <select class="inp" id="blkTime">
+          <option value="ALL">하루 전체 마감</option>
+          <option value="17:00">17:00</option>
+          <option value="17:30">17:30</option>
+          <option value="18:00">18:00</option>
+          <option value="18:30">18:30</option>
+          <option value="19:00">19:00</option>
+          <option value="19:30">19:30</option>
+          <option value="20:00">20:00</option>
+          <option value="20:30">20:30</option>
+          <option value="21:00">21:00</option>
+          <option value="21:30">21:30</option>
+          <option value="22:00">22:00</option>
+        </select>
+      </label>
+      <label class="bf-reason">사유 (선택)
+        <input class="inp" type="text" id="blkReason" maxlength="120" placeholder="예: 단체 예약, 시설 점검">
+      </label>
+      <button type="submit" class="btn-gold bf-btn" id="blkAddBtn" style="width:auto;margin-top:18px;padding:11px 18px;font-size:14px">마감 추가</button>
+    </form>
+    <ul class="blk-list" id="blkList"></ul>
+  </section>
+</main>
+
+<!-- 확인 모달 -->
+<div class="overlay" id="confirmOverlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <h3 id="confirmTitle">예약 처리</h3>
+    <p class="m-sub" id="confirmSub"></p>
+    <div class="m-info" id="confirmInfo"></div>
+    <label class="chk" id="notifyWrap"><input type="checkbox" id="notifyChk" checked><span id="notifyText">손님에게 이메일 안내 보내기</span></label>
+    <div class="m-btns">
+      <button type="button" id="confirmCancel">취소</button>
+      <button type="button" class="primary" id="confirmOk">확정</button>
+    </div>
+  </div>
+</div>
+
+<footer class="foot">옥돌 누룽지통닭 홍대연남점 · 외국인 예약 관리자 페이지 · 예약 데이터는 Google 스프레드시트 「옥돌_외국인_예약관리」에 저장됩니다.</footer>
+
+<script>
+/* 옥돌 누룽지통닭 — 외국인 예약 관리자 페이지 (2026-12-20)
+   API: Google Apps Script 웹 앱(okdol-reservation-backend/Code.gs) · 비밀번호는 서버에서 SHA-256 해시로 검증 */
+(function(){
+  var API='https://script.google.com/macros/s/AKfycbwFN4H_r-Yx0Qtu8ugCAIaINaYWbtnjfXNgL0EBTpcsFLoxsa-0BbuNFubYcXjGtO1r/exec';
+  var SLOTS=['17:00','17:30','18:00','18:30','19:00','19:30','20:00','20:30','21:00','21:30','22:00'];
+  var WD=['일','월','화','수','목','금','토'];
+  var LANGBADGE={'en':'EN','ja':'JA','zh-CN':'ZH 简','zh-TW':'ZH 繁'};
+  var STATUS_KO={confirmed:'확정',pending:'대기',cancelled:'취소',noshow:'노쇼'};
+  var STATUS_ACTION={confirmed:'확정',pending:'대기',cancelled:'취소',noshow:'노쇼'};
+  var S={pw:'', reservations:[], blocked:[], today:'', offset:0, filter:'all', period:'upcoming', query:'', modal:null};
+
+  function $(id){ return document.getElementById(id); }
+  function post(payload){
+    return fetch(API,{method:'POST',body:JSON.stringify(payload),redirect:'follow',cache:'no-store'})
+      .then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json(); });
+  }
+  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+  function pad2(n){ return (n<10?'0':'')+n; }
+  function todayKst(){ return new Date(Date.now()+S.offset+9*3600*1000).toISOString().slice(0,10); }
+  function addDays(s,n){ var p=s.split('-'); var d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2])+n*86400000); return d.getUTCFullYear()+'-'+pad2(d.getUTCMonth()+1)+'-'+pad2(d.getUTCDate()); }
+  function dow(s){ var p=s.split('-'); return new Date(Date.UTC(+p[0],+p[1]-1,+p[2])).getUTCDay(); }
+  function mdLabel(dateStr){
+    var p=dateStr.split('-');
+    return (+p[1])+'/'+(+p[2])+' ('+WD[dow(dateStr)]+')';
+  }
+  function toast(msg, isErr){
+    var el=$('toast');
+    if(!el){ el=document.createElement('div'); el.id='toast'; el.className='toast'; document.body.appendChild(el); }
+    el.textContent=msg; el.className='toast'+(isErr?' err':''); el.hidden=false;
+    clearTimeout(el._t); el._t=setTimeout(function(){ el.hidden=true; }, 3200);
+  }
+
+  /* ── 로그인 ── */
+  function showLogin(msg){
+    $('loginView').hidden=false; $('appView').hidden=true; $('logoutBtn').hidden=true;
+    if(msg) $('loginErr').textContent=msg;
+    setTimeout(function(){ try{ $('pwInput').focus(); }catch(e){} }, 60);
+  }
+  function showApp(){
+    $('loginView').hidden=true; $('appView').hidden=false; $('logoutBtn').hidden=false;
+  }
+  $('loginForm').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var pw=$('pwInput').value; if(!pw) return;
+    $('loginErr').textContent=''; $('loginBtn').disabled=true;
+    post({action:'adminPing', pw:pw}).then(function(r){
+      $('loginBtn').disabled=false;
+      if(r&&r.ok){ S.pw=pw; try{ sessionStorage.setItem('okdolAdminPw', pw); }catch(e){} $('pwInput').value=''; load(); }
+      else{ $('loginErr').textContent='비밀번호가 맞지 않습니다.'; }
+    }).catch(function(){ $('loginBtn').disabled=false; $('loginErr').textContent='연결에 실패했습니다. 잠시 후 다시 시도해 주세요.'; });
+  });
+  $('logoutBtn').addEventListener('click', function(){
+    S.pw=''; try{ sessionStorage.removeItem('okdolAdminPw'); }catch(e){}
+    S.reservations=[]; S.blocked=[]; showLogin(''); $('loginErr').textContent='';
+  });
+
+  /* ── 데이터 ── */
+  function load(){
+    if(!S.pw){ showLogin(''); return Promise.resolve(); }
+    return post({action:'adminList', pw:S.pw}).then(function(r){
+      if(!r||!r.ok){
+        if(r&&r.error==='AUTH'){ S.pw=''; try{ sessionStorage.removeItem('okdolAdminPw'); }catch(e){} showLogin('다시 로그인해 주세요.'); }
+        else toast('목록을 불러오지 못했습니다.', true);
+        return;
+      }
+      if(r.now) S.offset=r.now-Date.now();
+      S.today=r.today||todayKst();
+      S.reservations=r.reservations||[];
+      S.blocked=r.blocked||[];
+      showApp();
+      renderAll();
+    }).catch(function(){ toast('서버 연결에 실패했습니다. 잠시 후 새로고침해 주세요.', true); });
+  }
+
+  /* ── 렌더 ── */
+  function renderAll(){
+    renderSums(); renderList(); renderBlocked();
+    if(!$('blkDate').value) $('blkDate').value=S.today||todayKst();
+  }
+  function renderSums(){
+    var today=S.today||todayKst();
+    var todayC=0, upC=0, pend=0, off=0;
+    S.reservations.forEach(function(r){
+      var active=(r.status==='confirmed'||r.status==='pending');
+      if(r.date===today && active) todayC++;
+      if(r.date>=today && r.status==='confirmed') upC++;
+      if(r.status==='pending') pend++;
+      if(r.status==='cancelled'||r.status==='noshow') off++;
+    });
+    $('sumToday').textContent=todayC; $('sumUpcoming').textContent=upC; $('sumPending').textContent=pend; $('sumOff').textContent=off;
+  }
+  function inPeriod(r){
+    var today=S.today||todayKst();
+    switch(S.period){
+      case 'today': return r.date===today;
+      case 'week': return r.date>=today && r.date<=addDays(today,6);
+      case 'past': return r.date<today;
+      case 'all': return true;
+      default: return r.date>=today;
+    }
+  }
+  function filtered(){
+    var q=S.query.trim().toLowerCase();
+    var list=S.reservations.filter(function(r){
+      if(S.filter!=='all' && r.status!==S.filter) return false;
+      if(!inPeriod(r)) return false;
+      if(q){
+        var hay=(r.id+' '+r.name+' '+r.email+' '+r.phone+' '+r.requests).toLowerCase();
+        if(hay.indexOf(q)<0) return false;
+      }
+      return true;
+    });
+    var today=S.today||todayKst();
+    list.sort(function(a,b){
+      var ka=a.date+' '+a.time, kb=b.date+' '+b.time;
+      var pa=a.date<today, pb=b.date<today;
+      if(pa!==pb) return pa?1:-1;
+      return pa ? (ka<kb?1:(ka>kb?-1:0)) : (ka<kb?-1:(ka>kb?1:0));
+    });
+    return list;
+  }
+  function renderList(){
+    var list=filtered();
+    $('listCount').textContent = '총 '+list.length+'건';
+    var el=$('rows');
+    if(!list.length){ el.innerHTML='<div class="empty">조건에 맞는 예약이 없습니다.</div>'; return; }
+    var html='';
+    list.forEach(function(r){
+      var off=(r.status==='cancelled'||r.status==='noshow');
+      var stClass='st st-'+r.status;
+      html+='<div class="rs-row'+(off?' is-off':'')+'" data-id="'+esc(r.id)+'">'+
+        '<div class="rs-when"><b>'+esc(mdLabel(r.date))+'</b><span class="w-time">'+esc(r.time)+'</span><span class="w-g">'+esc(r.guests)+'명</span></div>'+
+        '<div class="rs-who">'+
+          '<div class="who-top"><span class="who-name">'+esc(r.name)+'</span><span class="rs-lang">'+esc(LANGBADGE[r.lang]||r.lang)+'</span><span style="font-size:11.4px;color:rgba(239,233,221,.45);letter-spacing:.04em">'+esc(r.id)+'</span></div>'+
+          '<p class="rs-meta"><span><span class="k">메일</span>'+esc(r.email)+'</span>'+(r.phone?'<span><span class="k">전화</span>'+esc(r.phone)+'</span>':'')+'<span><span class="k">접수</span>'+esc(r.createdAt)+'</span></p>'+
+          (r.requests?'<p class="rs-note">'+esc(r.requests)+'</p>':'')+
+        '</div>'+
+        '<div><span class="'+stClass+'">'+esc(STATUS_KO[r.status]||r.status)+'</span></div>'+
+        '<div class="rs-act">'+
+          '<button type="button" class="act ok" data-act="confirmed" '+(r.status==='confirmed'?'disabled':'')+'>확정</button>'+
+          '<button type="button" class="act no" data-act="cancelled" '+(r.status==='cancelled'?'disabled':'')+'>취소</button>'+
+          '<button type="button" class="act" data-act="noshow" '+(r.status==='noshow'?'disabled':'')+'>노쇼</button>'+
+        '</div>'+
+      '</div>';
+    });
+    el.innerHTML=html;
+  }
+  function renderBlocked(){
+    var el=$('blkList');
+    if(!S.blocked.length){ el.innerHTML='<li style="border-style:dashed;color:var(--muted);justify-content:center">수동 마감된 날짜·시간대가 없습니다.</li>'; return; }
+    var list=S.blocked.slice().sort(function(a,b){ return (a.date+a.time)<(b.date+b.time)?-1:1; });
+    var html='';
+    list.forEach(function(b){
+      html+='<li data-date="'+esc(b.date)+'" data-time="'+esc(b.time)+'">'+
+        '<b>'+esc(mdLabel(b.date))+'</b>'+
+        '<span>'+esc(b.time==='ALL'?'하루 전체':b.time)+'</span>'+
+        (b.reason?'<span class="reason">'+esc(b.reason)+'</span>':'')+
+        '<button type="button" class="act" data-unblock="1">해제</button>'+
+      '</li>';
+    });
+    el.innerHTML=html;
+  }
+
+  /* ── 필터 이벤트 ── */
+  $('statusChips').addEventListener('click', function(ev){
+    var b=ev.target && ev.target.closest ? ev.target.closest('[data-status]') : null;
+    if(!b) return;
+    S.filter=b.getAttribute('data-status');
+    [].forEach.call($('statusChips').querySelectorAll('[data-status]'), function(x){ x.setAttribute('aria-pressed', x===b?'true':'false'); });
+    renderList();
+  });
+  $('periodSel').addEventListener('change', function(){ S.period=$('periodSel').value; renderList(); });
+  $('searchInput').addEventListener('input', function(){ S.query=$('searchInput').value; renderList(); });
+  $('refreshBtn').addEventListener('click', function(){ load().then(function(){ toast('새로고침 완료'); }); });
+
+  /* ── 예약 상태 변경 (모달) ── */
+  $('rows').addEventListener('click', function(ev){
+    var b=ev.target && ev.target.closest ? ev.target.closest('[data-act]') : null;
+    if(!b||b.disabled) return;
+    var row=b.closest('.rs-row'); var id=row?row.getAttribute('data-id'):null;
+    var r=null; S.reservations.forEach(function(x){ if(x.id===id) r=x; });
+    if(!r) return;
+    openConfirm(r, b.getAttribute('data-act'));
+  });
+  function openConfirm(r, target){
+    S.modal={id:r.id, target:target};
+    var labels={confirmed:'확정',cancelled:'취소',noshow:'노쇼'};
+    $('confirmTitle').textContent='예약을 '+labels[target]+' 처리할까요?';
+    $('confirmSub').textContent = (target==='confirmed') ? '손님에게 확정 안내를 보낼 수 있습니다.' : (target==='cancelled' ? '취소 안내 메일을 보낼 수 있습니다.' : '노쇼는 손님에게 메일을 보내지 않습니다.');
+    $('confirmInfo').innerHTML='<b>'+esc(r.name)+'</b> · '+esc(mdLabel(r.date))+' '+esc(r.time)+' · '+esc(r.guests)+'명<br>'+esc(r.email)+' · '+esc(r.id);
+    var canMail = target!=='noshow' && !!r.email;
+    $('notifyWrap').hidden=!canMail;
+    $('notifyChk').checked=canMail;
+    $('notifyText').textContent=(target==='confirmed'?'손님에게 확정 메일 보내기 — ':'손님에게 취소 메일 보내기 — ')+r.email;
+    var ok=$('confirmOk');
+    ok.textContent=labels[target]+' 처리';
+    ok.className='primary'+(target==='cancelled'?' danger':'');
+    ok.disabled=false;
+    $('confirmOverlay').hidden=false;
+  }
+  function closeConfirm(){ $('confirmOverlay').hidden=true; S.modal=null; }
+  $('confirmCancel').addEventListener('click', closeConfirm);
+  $('confirmOverlay').addEventListener('click', function(ev){ if(ev.target===$('confirmOverlay')) closeConfirm(); });
+  document.addEventListener('keydown', function(ev){ if(ev.key==='Escape' && !$('confirmOverlay').hidden) closeConfirm(); });
+  $('confirmOk').addEventListener('click', function(){
+    if(!S.modal) return;
+    var m=S.modal, notify=!$('notifyWrap').hidden && $('notifyChk').checked;
+    var ok=$('confirmOk'); ok.disabled=true;
+    post({action:'adminSetStatus', pw:S.pw, id:m.id, status:m.target, notify:notify}).then(function(r){
+      ok.disabled=false;
+      if(!r||!r.ok){ toast('처리에 실패했습니다: '+(r&&r.error||''), true); return; }
+      closeConfirm();
+      var msg='예약을 '+STATUS_KO[m.target]+' 처리했습니다.';
+      if(r.mailed) msg+=' 손님에게 안내 메일을 보냈습니다.';
+      else if(notify && r.mailError) msg+=' (메일 발송 실패: '+r.mailError+')';
+      toast(msg);
+      load();
+    }).catch(function(){ ok.disabled=false; toast('서버 연결에 실패했습니다.', true); });
+  });
+
+  /* ── 블랙아웃 ── */
+  $('blkForm').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var date=$('blkDate').value, time=$('blkTime').value, reason=$('blkReason').value.trim();
+    if(!date){ toast('날짜를 선택해 주세요.', true); return; }
+    var btn=$('blkAddBtn'); btn.disabled=true;
+    post({action:'adminBlock', pw:S.pw, date:date, time:time, reason:reason}).then(function(r){
+      btn.disabled=false;
+      if(!r||!r.ok){ toast('마감 추가에 실패했습니다: '+(r&&r.error||''), true); return; }
+      var msg=r.existed ? '이미 마감된 시간대입니다.' : '마감을 추가했습니다.';
+      if(r.activeReservationsOnSlot>0) msg+=' 이 시간대에 진행 중인 예약이 '+r.activeReservationsOnSlot+'건 있습니다.';
+      toast(msg);
+      $('blkReason').value='';
+      load();
+    }).catch(function(){ btn.disabled=false; toast('서버 연결에 실패했습니다.', true); });
+  });
+  $('blkList').addEventListener('click', function(ev){
+    var b=ev.target && ev.target.closest ? ev.target.closest('[data-unblock]') : null;
+    if(!b) return;
+    var li=b.closest('li'); var date=li.getAttribute('data-date'), time=li.getAttribute('data-time');
+    b.disabled=true;
+    post({action:'adminUnblock', pw:S.pw, date:date, time:time}).then(function(r){
+      if(!r||!r.ok){ toast('해제에 실패했습니다.', true); b.disabled=false; return; }
+      toast(mdLabel(date)+' '+(time==='ALL'?'하루 전체':time)+' 마감을 해제했습니다.');
+      load();
+    }).catch(function(){ b.disabled=false; toast('서버 연결에 실패했습니다.', true); });
+  });
+
+  /* ── 시작 ── */
+  try{ S.pw=sessionStorage.getItem('okdolAdminPw')||''; }catch(e){}
+  if(S.pw){ load(); } else { showLogin(''); }
+})();
+</script>
+</body>
+</html>
