@@ -97,13 +97,26 @@ for bad in ['참나무', '장작']:
         errors.append(f'금지 문구 포함: {bad}')
 
 # 7) 메뉴 11종
-for dish in ['오리지널', '더블치즈폭탄', '치폴레나초', '아라비아따', '치즈크림로제',
+for dish in ['오리지널', '더블치즈듬뿍', '치폴레나초', '아라비아따', '치즈크림로제',
              '크리미어니언치즈', '마크니 치즈카레', '콘·치즈폭탄', '핵치즈불닭',
              '달콤양념', '매콤양념']:
     if dish not in html:
         errors.append(f'메뉴 누락: {dish}')
 else:
     oks.append('시그니처 메뉴 11종 확인')
+# 7-1) 더블치즈듬뿍 확정 표기(2026-12-22): 옛 '더블치즈폭탄'·'Double Cheese Bomb' 잔존 금지
+if '더블치즈폭탄' in html:
+    errors.append('옛 메뉴명 잔존: 더블치즈폭탄')
+else:
+    oks.append('한국어 더블치즈듬뿍 표기 확인')
+for path in ('lang/en.js', 'lang/ja.js', 'lang/zh-cn.js', 'lang/zh-tw.js'):
+    src_i = pathlib.Path(path).read_text(encoding='utf-8')
+    if 'Double Cheese Bomb' in src_i or '双重芝士炸弹' in src_i or '雙重起司炸彈' in src_i:
+        errors.append(f'{path} 옛 더블치즈 메뉴명 잔존')
+    if 'menu.m2.n' not in src_i:
+        errors.append(f'{path} menu.m2.n 누락')
+else:
+    oks.append('4개 외국어 더블치즈 메뉴명 갱신 확인')
 
 # 8) 배달 직링크(매장 공유 링크) 반영 확인
 links = {'배달의민족 직링크': 'https://s.baemin.com/Tl000y8Rqnvjd',
