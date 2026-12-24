@@ -655,6 +655,66 @@ elif vers[0] < '2026122002':
 else:
     oks.append(f'lang/*.js?v={vers[0]} 캐시버스팅 확인')
 
+# 16) 언어별 현지 메신저 공유 버튼 (2026-12-25) — 언어 바 오른쪽 · 5개 언어 자동 분기
+for fn in ('share-config.js', 'share.js'):
+    if not (root / fn).exists():
+        errors.append(f'{fn} 없음')
+    else:
+        oks.append(f'{fn} 존재')
+for frag, name in (
+    ('id="shareBtn"', '공유 버튼'),
+    ('data-okdol-share', '공유 버튼 데이터 속성'),
+    ('data-share-media="kakao"', '기본 미디어 속성'),
+    ('class="lang-share"', '언어 바 공유 버튼 그룹'),
+    ('id="shareToast"', '공유 안내 토스트'),
+    ('role="status" aria-live="polite"', '토스트 접근성'),
+    ('./share-config.js?v=2026122501', 'share-config.js 캐시버스팅'),
+    ('./share.js?v=2026122501', 'share.js 캐시버스팅'),
+    ('.lang-strip .share-btn', '공유 버튼 CSS'),
+    ('.share-toast', '토스트 CSS'),
+):
+    if frag not in html:
+        errors.append(f'공유 버튼 누락: {name}')
+    else:
+        oks.append(f'공유 버튼 {name}')
+share_src = (root / 'share.js').read_text(encoding='utf-8') if (root / 'share.js').exists() else ''
+cfg_src = (root / 'share-config.js').read_text(encoding='utf-8') if (root / 'share-config.js').exists() else ''
+for frag, name in (
+    ('#FEE500', '카카오톡 배경색'), ('#191919', '카카오톡 글자색'),
+    ('#25D366', 'WhatsApp 배경색'), ('#06C755', 'LINE 배경색'), ('#07C160', '微信 배경색'),
+    ('https://wa.me/?text=', 'WhatsApp 공식 웹 공유'),
+    ('https://social-plugins.line.me/lineit/share?url=', 'LINE 공식 웹 공유'),
+    ('Okdol Korean Roasted BBQ Chicken', '영문 상호'),
+    ('https://okdolchicken.com/', '사이트 URL'),
+    ('카카오톡 공유', 'ko 라벨'), ('카톡 공유', 'ko 컴팩트 라벨'),
+    ('WhatsApp', 'en 라벨'), ("label: 'LINE'", 'ja/zh-TW LINE 라벨'), ('微信分享', 'zh-CN 라벨'),
+    ('已复制，请粘贴至微信分享', 'zh-CN 안내 토스트'),
+    ('kakaoShare', 'Kakao JS 키 전환 자리'),
+):
+    if frag not in share_src:
+        errors.append(f'share.js 누락: {name}')
+    else:
+        oks.append(f'share.js {name}')
+if "kakaoJsKey: ''" not in cfg_src:
+    errors.append("share-config.js: kakaoJsKey 자리(빈 값) 없음")
+else:
+    oks.append('share-config.js kakaoJsKey 빈 값 자리 확인')
+if 'tongdak' in share_src.lower() or 'tongdak' in cfg_src.lower():
+    errors.append('share.js/share-config.js 에 Tongdak 표기 잔존(영문은 Okdol Korean Roasted BBQ Chicken)')
+else:
+    oks.append('share.js 영문 표기 Okdol Korean Roasted BBQ Chicken (Tongdak 0건)')
+# 사업 분리 — 옥돌 사이트 전체 파일에 타 온라인 사업 명칭 문자열 0건(금지어는 조합으로 만듦)
+_ban = ('rich' + 'saju', '리치' + '사주')
+bad_share = []
+for path in sorted(list(root.glob('*.html')) + list(root.glob('*.js')) + list(root.glob('lang/*.js'))):
+    body_t = path.read_text(encoding='utf-8', errors='ignore').lower()
+    if any(b in body_t for b in _ban):
+        bad_share.append(path.name)
+if bad_share:
+    errors.append('옥돌 사이트에 타 사업 명칭 문자열: ' + ', '.join(bad_share))
+else:
+    oks.append('타 사업 명칭 문자열 0건(옥돌 사이트 분리 확인)')
+
 # 10) 이미지 파일 크기 경고
 for f in sorted((root / 'images').glob('*')):
     kb = f.stat().st_size / 1024

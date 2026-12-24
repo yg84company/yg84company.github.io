@@ -851,6 +851,60 @@ gtag('config', 'G-GLLRGKLNG4');
     .lang-switch a{font-size:11.6px;padding:6px 8px}
   }
 
+  /* ── 언어별 현지 메신저 공유 버튼 (2026-12-25) — 언어 선택 바 오른쪽 ─────────────
+     ko 카카오톡 #FEE500 · en WhatsApp #25D366 · ja/zh-TW LINE #06C755 · zh-CN 微信 #07C160
+     라벨·색·동작은 share.js 가 현재 언어(data-lang)에 맞춰 바꿉니다. */
+  .lang-strip .lang-share{margin-left:auto;flex:0 0 auto;display:flex;align-items:center}
+  .lang-strip .share-btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:0 0 auto;
+    appearance:none;cursor:pointer;border:0;border-radius:999px;font-family:inherit;
+    font-size:12.5px;font-weight:700;line-height:1.55;letter-spacing:0;padding:3px 12px;white-space:nowrap;
+    background:#FEE500;color:#191919;transition:filter .16s,transform .12s
+  }
+  .lang-strip .share-btn:hover{filter:brightness(1.05)}
+  .lang-strip .share-btn:active{transform:translateY(1px)}
+  .lang-strip .share-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .lang-strip .share-btn .share-ic{width:15px;height:15px;flex:0 0 auto;display:block}
+  .lang-strip .share-lbl--short{display:none}
+  @media (max-width:640px){
+    .lang-strip .lang-btns{gap:6px}
+    .lang-strip .lang-btns button{font-size:11.8px;padding:3px 8px}
+    .lang-strip .share-lbl--long{display:none}
+    .lang-strip .share-lbl--short{display:inline}
+    .lang-strip .share-btn{gap:4px;padding:3px 9px;font-size:11.5px}
+    .lang-strip .share-btn .share-ic{width:13px;height:13px}
+  }
+  @media (max-width:479px){
+    .lang-strip .lang-btns{gap:4px}
+    .lang-strip .lang-btns button{font-size:10.9px;padding:3px 6px}
+    .lang-strip .share-btn{gap:3px;padding:3px 8px;font-size:10.9px}
+    .lang-strip .share-btn .share-ic{width:12px;height:12px}
+  }
+  @media (max-width:400px){
+    .lang-strip .lang-btns{gap:3px}
+    .lang-strip .lang-btns button{font-size:10.6px;padding:3px 4px}
+    .lang-strip .share-btn{gap:3px;padding:3px 6px;font-size:10.6px}
+  }
+  @media (max-width:374px){
+    .lang-strip .lang-btns{gap:2px}
+    .lang-strip .lang-btns button{font-size:10.2px;padding:3px 4px}
+    .lang-strip .share-btn{padding:3px 6px;font-size:10.2px}
+  }
+  @media (max-width:340px){
+    .lang-strip .share-lbl{display:none}
+    .lang-strip .share-btn{padding:3px 7px}
+  }
+  .share-toast{
+    position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(8px);z-index:210;
+    max-width:calc(100vw - 28px);padding:11px 18px;border-radius:14px;
+    background:rgba(17,16,16,.97);border:1px solid rgba(200,164,77,.55);color:#f7f1e2;
+    font-size:13.2px;font-weight:600;line-height:1.45;text-align:center;
+    box-shadow:0 12px 30px rgba(0,0,0,.45);opacity:0;transition:opacity .2s,transform .2s;pointer-events:none
+  }
+  .share-toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+  .share-toast[hidden]{display:none}
+  @media (max-width:820px){.share-toast{bottom:calc(88px + env(safe-area-inset-bottom))}}
+
   .nav a.nav-book{color:var(--gold-soft);font-weight:800;letter-spacing:.02em}
   .nav a.nav-book:hover,.nav a.nav-book:focus-visible{color:#fff6dc;border-bottom-color:var(--gold-soft)}
 
@@ -1567,6 +1621,13 @@ gtag('config', 'G-GLLRGKLNG4');
       <button type="button" data-set-lang="ja" aria-pressed="false" lang="ja">日本語</button>
       <button type="button" data-set-lang="zh-CN" aria-pressed="false" lang="zh-Hans">简体中文</button>
       <button type="button" data-set-lang="zh-TW" aria-pressed="false" lang="zh-Hant">繁體中文</button>
+    </div>
+    <div class="lang-share">
+      <button type="button" class="share-btn" id="shareBtn" data-okdol-share data-share-media="kakao" title="카카오톡으로 공유" aria-label="카카오톡으로 공유">
+        <svg class="share-ic" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 3C6.48 3 2 6.6 2 11c0 2.53 1.54 4.77 3.93 6.24-.16.84-.62 2.46-.67 2.84-.06.47.17.46.36.34.15-.1 2.4-1.63 3.37-2.31.97.15 1.98.23 3.01.23 5.52 0 10-3.6 10-8.34S17.52 3 12 3z"/></svg>
+        <span class="share-lbl share-lbl--long">카카오톡 공유</span>
+        <span class="share-lbl share-lbl--short">카톡 공유</span>
+      </button>
     </div>
   </div>
 </div>
@@ -3637,5 +3698,10 @@ gtag('config', 'G-GLLRGKLNG4');
   applyLanguage(curLang());
 })();
 </script>
+
+<!-- 언어별 현지 메신저 공유 안내 토스트 + 공유 스크립트 (2026-12-25) -->
+<div class="share-toast" id="shareToast" role="status" aria-live="polite" hidden></div>
+<script src="./share-config.js?v=2026122501"></script>
+<script src="./share.js?v=2026122501"></script>
 </body>
 </html>
