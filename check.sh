@@ -702,10 +702,22 @@ if "kakaoJsKey: ''" not in cfg_src:
     errors.append("share-config.js: kakaoJsKey 자리(빈 값) 없음")
 else:
     oks.append('share-config.js kakaoJsKey 빈 값 자리 확인')
-if 'tongdak' in share_src.lower() or 'tongdak' in cfg_src.lower():
-    errors.append('share.js/share-config.js 에 Tongdak 표기 잔존(영문은 Okdol Korean Roasted BBQ Chicken)')
+# 영문 상호 통일(2026-12-25) — 옥돌 사이트 전체 파일에 옛 표기 잔존 금지(검출어는 조합으로 만듦)
+_old_en = 'tong' + 'dak'
+_scan = sorted(set(
+    list(root.glob('*.html')) + list(root.glob('*.js')) + list(root.glob('lang/*.js'))
+    + list(root.glob('sitemap.xml')) + list(root.glob('_build/*.html')) + list(root.glob('_build/*.js'))
+))
+bad_old = [p.name for p in _scan if _old_en in p.read_text(encoding='utf-8', errors='ignore').lower()]
+if bad_old:
+    errors.append(f'영문 옛 상호 표기 잔존({_old_en.title()}): ' + ', '.join(sorted(set(bad_old))))
 else:
-    oks.append('share.js 영문 표기 Okdol Korean Roasted BBQ Chicken (Tongdak 0건)')
+    oks.append(f'영문 상호 Okdol Korean Roasted BBQ Chicken 통일 ({_old_en.title()} 0건: html·js·lang·sitemap)')
+en_src = (root / 'lang/en.js').read_text(encoding='utf-8')
+if 'Okdol Korean Roasted BBQ Chicken' not in en_src:
+    errors.append('lang/en.js 에 영문 상호 Okdol Korean Roasted BBQ Chicken 없음')
+else:
+    oks.append('lang/en.js 영문 상호 Okdol Korean Roasted BBQ Chicken 확인')
 # 사업 분리 — 옥돌 사이트 전체 파일에 타 온라인 사업 명칭 문자열 0건(금지어는 조합으로 만듦)
 _ban = ('rich' + 'saju', '리치' + '사주')
 bad_share = []
