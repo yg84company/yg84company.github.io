@@ -24,19 +24,19 @@
       fail: '복사에 실패했어요. 주소창의 링크를 복사해 보내 주세요.'
     },
     en: {
-      key: 'whatsapp', label: 'WhatsApp', short: 'WhatsApp', aria: 'Share on WhatsApp',
+      key: 'whatsapp', label: 'WhatsApp Share', short: 'WhatsApp Share', aria: 'Share on WhatsApp',
       bg: '#25D366', fg: '#FFFFFF', cta: 'Open Okdol Korean Roasted BBQ Chicken',
       toast: 'Share text and link copied! Paste it into WhatsApp to send.',
       fail: 'Copy failed. Please copy the link from the address bar.'
     },
     ja: {
-      key: 'line', label: 'LINE', short: 'LINE', aria: 'LINEでシェア',
+      key: 'line', label: 'LINE 共有', short: 'LINE 共有', aria: 'LINEでシェア',
       bg: '#06C755', fg: '#FFFFFF', cta: 'オクトル・ヌルンジタク 弘大延南店を見る',
       toast: '共有文とリンクをコピーしました！LINEに貼り付けて送ってみてください。',
       fail: 'コピーに失敗しました。アドレスバーのリンクをコピーして送ってください。'
     },
     'zh-TW': {
-      key: 'line', label: 'LINE', short: 'LINE', aria: 'LINE 分享',
+      key: 'line', label: 'LINE 分享', short: 'LINE 分享', aria: 'LINE 分享',
       bg: '#06C755', fg: '#FFFFFF', cta: '開啟玉石鍋巴烤雞 弘大延南店',
       toast: '分享文案與連結已複製！請開啟 LINE 貼上傳送給好友。',
       fail: '複製失敗，請複製網址列連結傳送。'

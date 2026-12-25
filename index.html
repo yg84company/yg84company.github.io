@@ -866,33 +866,38 @@ gtag('config', 'G-GLLRGKLNG4');
   .lang-strip .share-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
   .lang-strip .share-btn .share-ic{width:15px;height:15px;flex:0 0 auto;display:block}
   .lang-strip .share-lbl--short{display:none}
-  @media (max-width:640px){
-    .lang-strip .lang-btns{gap:6px}
-    .lang-strip .lang-btns button{font-size:11.8px;padding:3px 8px}
+  /* 2026-12-25 라벨 확장(en WhatsApp Share · ja LINE 共有 · zh-TW LINE 分享)에 맞춰 단계별 폭 조정.
+     구간: ≤680 · ≤600(라벨 숨김) · ≤479 · ≤430 · ≤374 · ≤359(아이콘만) — 320~1440px 전 폭에서 가로 넘침 0. */
+  @media (max-width:680px){
+    .lang-strip .lang-btns{gap:5px}
+    .lang-strip .lang-btns button{font-size:11.5px;padding:3px 7px}
     .lang-strip .share-lbl--long{display:none}
     .lang-strip .share-lbl--short{display:inline}
-    .lang-strip .share-btn{gap:4px;padding:3px 9px;font-size:11.5px}
-    .lang-strip .share-btn .share-ic{width:13px;height:13px}
+    .lang-strip .share-btn{gap:3px;padding:3px 7px;font-size:11.2px}
+    .lang-strip .share-btn .share-ic{width:12px;height:12px}
   }
+  @media (max-width:600px){.lang-strip-label{display:none}}
   @media (max-width:479px){
     .lang-strip .lang-btns{gap:4px}
     .lang-strip .lang-btns button{font-size:10.9px;padding:3px 6px}
     .lang-strip .share-btn{gap:3px;padding:3px 8px;font-size:10.9px}
     .lang-strip .share-btn .share-ic{width:12px;height:12px}
   }
-  @media (max-width:400px){
+  @media (max-width:430px){
     .lang-strip .lang-btns{gap:3px}
-    .lang-strip .lang-btns button{font-size:10.6px;padding:3px 4px}
-    .lang-strip .share-btn{gap:3px;padding:3px 6px;font-size:10.6px}
+    .lang-strip .lang-btns button{font-size:10.5px;padding:3px 3px}
+    .lang-strip .share-btn{gap:2px;padding:3px 5px;font-size:10.4px}
+    .lang-strip .share-btn .share-ic{width:11px;height:11px}
   }
   @media (max-width:374px){
     .lang-strip .lang-btns{gap:2px}
-    .lang-strip .lang-btns button{font-size:10.2px;padding:3px 4px}
-    .lang-strip .share-btn{padding:3px 6px;font-size:10.2px}
+    .lang-strip .lang-btns button{font-size:10px;padding:3px 3px}
+    .lang-strip .share-btn{gap:2px;padding:3px 3px;font-size:10px}
+    .lang-strip .share-btn .share-ic{width:11px;height:11px}
   }
-  @media (max-width:340px){
+  @media (max-width:359px){
     .lang-strip .share-lbl{display:none}
-    .lang-strip .share-btn{padding:3px 7px}
+    .lang-strip .share-btn{padding:3px 6px}
   }
   .share-toast{
     position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(8px);z-index:210;
@@ -3701,7 +3706,7 @@ gtag('config', 'G-GLLRGKLNG4');
 
 <!-- 언어별 현지 메신저 공유 안내 토스트 + 공유 스크립트 (2026-12-25) -->
 <div class="share-toast" id="shareToast" role="status" aria-live="polite" hidden></div>
-<script src="./share-config.js?v=2026122501"></script>
-<script src="./share.js?v=2026122501"></script>
+<script src="./share-config.js?v=2026122502"></script>
+<script src="./share.js?v=2026122502"></script>
 </body>
 </html>

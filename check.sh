@@ -668,8 +668,8 @@ for frag, name in (
     ('class="lang-share"', '언어 바 공유 버튼 그룹'),
     ('id="shareToast"', '공유 안내 토스트'),
     ('role="status" aria-live="polite"', '토스트 접근성'),
-    ('./share-config.js?v=2026122501', 'share-config.js 캐시버스팅'),
-    ('./share.js?v=2026122501', 'share.js 캐시버스팅'),
+    ('./share-config.js?v=2026122502', 'share-config.js 캐시버스팅'),
+    ('./share.js?v=2026122502', 'share.js 캐시버스팅'),
     ('.lang-strip .share-btn', '공유 버튼 CSS'),
     ('.share-toast', '토스트 CSS'),
 ):
@@ -687,7 +687,10 @@ for frag, name in (
     ('Okdol Korean Roasted BBQ Chicken', '영문 상호'),
     ('https://okdolchicken.com/', '사이트 URL'),
     ('카카오톡 공유', 'ko 라벨'), ('카톡 공유', 'ko 컴팩트 라벨'),
-    ('WhatsApp', 'en 라벨'), ("label: 'LINE'", 'ja/zh-TW LINE 라벨'), ('微信分享', 'zh-CN 라벨'),
+    ("label: 'WhatsApp Share', short: 'WhatsApp Share'", 'en 라벨 WhatsApp Share'),
+    ("label: 'LINE 共有', short: 'LINE 共有'", 'ja 라벨 LINE 共有'),
+    ("label: 'LINE 分享', short: 'LINE 分享'", 'zh-TW 라벨 LINE 分享'),
+    ('微信分享', 'zh-CN 라벨'),
     ('已复制，请粘贴至微信分享', 'zh-CN 안내 토스트'),
     ('kakaoShare', 'Kakao JS 키 전환 자리'),
 ):
