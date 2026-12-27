@@ -403,5 +403,6 @@ window.OKDOL_I18N.en = {
   "rsv.err.INVALID_INPUT": "Please enter your booking number and email.",
   "rsv.manage.find": "Find your booking",
   "rsv.manage.phoneLabel": "Phone / WhatsApp / SNS",
-  "rsv.manage.reqLabel": "Requests"
+  "rsv.manage.reqLabel": "Requests",
+  "top.label": "Back to top"
 };

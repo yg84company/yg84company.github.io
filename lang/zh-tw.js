@@ -403,5 +403,6 @@ window.OKDOL_I18N["zh-TW"] = {
   "rsv.err.INVALID_INPUT": "請輸入預訂編號與電子郵件。",
   "rsv.manage.find": "查詢您的預訂",
   "rsv.manage.phoneLabel": "電話 / WhatsApp / SNS",
-  "rsv.manage.reqLabel": "備註"
+  "rsv.manage.reqLabel": "備註",
+  "top.label": "返回頂部"
 };

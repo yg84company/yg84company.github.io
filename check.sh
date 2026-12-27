@@ -730,6 +730,48 @@ if bad_share:
 else:
     oks.append('타 사업 명칭 문자열 0건(옥돌 사이트 분리 확인)')
 
+# 17) 맨 위로(↑) 플로팅 버튼 (2026-12-27) — 리치사주와 같은 느낌의 원형 버튼, 옥돌 다크·골드 톤
+for frag, name in (
+    ('class="to-top" id="toTop"', '버튼 요소'),
+    ('aria-label="맨 위로 이동" title="맨 위로 이동" aria-hidden="true"', '기본 aria-label·title·숨김'),
+    ('data-i18n="top.label"', '버튼 라벨 번역 연결'),
+    ('M12 19V5M5.5 11.5 12 5l6.5 6.5', '위쪽 화살표 SVG'),
+    ('.to-top{', '.to-top CSS'),
+    ('position:fixed;z-index:70;', '고정 위치·z-index 70(하단 바 60 위 · 라이트박스 200 아래)'),
+    ('border-radius:50%;border:1px solid rgba(200,164,77,.62);', '원형·골드 테두리'),
+    ('radial-gradient(circle at 32% 24%, #2a2622 0%, #1b1917 55%, #0b0a0a 100%)', '다크 배경'),
+    ('color:var(--gold-soft);', '골드 화살표 색'),
+    ('.to-top.is-visible{opacity:1;visibility:visible;transform:translateY(0) scale(1);pointer-events:auto}', '스크롤 시 페이드 인'),
+    ('transition:opacity .25s ease, transform .25s ease, visibility .25s;', '부드러운 전환'),
+    ('bottom:calc(94px + env(safe-area-inset-bottom, 0px))', '모바일 하단 바 위(+safe-area)'),
+    ('@media (min-width:821px){', '데스크톱 분기(821px 이상)'),
+    ('bottom:calc(24px + env(safe-area-inset-bottom, 0px));width:50px;height:50px', '데스크톱 오른쪽 아래 모서리'),
+    ('@media (max-width:360px){', '360px 이하 분기'),
+    ('bottom:calc(68px + env(safe-area-inset-bottom, 0px))', '360px 이하 하단 바 높이 보정'),
+    ('body:has(.share-toast.on) .to-top{opacity:0;visibility:hidden;pointer-events:none}', '공유 토스트와 겹침 방지'),
+    ('@media (prefers-reduced-motion:reduce){.to-top{transition:none}', '동작 줄이기 대응'),
+    ('footer{padding-bottom:calc(92px + env(safe-area-inset-bottom, 0px))}', '푸터 여유(데스크톱)'),
+    ('@media (max-width:820px){footer{padding-bottom:calc(152px + env(safe-area-inset-bottom, 0px))}}', '푸터 여유(모바일)'),
+    ('@media (max-width:360px){footer{padding-bottom:calc(126px + env(safe-area-inset-bottom, 0px))}}', '푸터 여유(360px 이하)'),
+    ('var THRESHOLD=300;', '스크롤 노출 기준 300px'),
+    ("window.addEventListener('scroll', sync, {passive:true});", '스크롤 감지'),
+    ("btn.classList.toggle('is-visible', on);", '노출 클래스 토글'),
+    ("window.scrollTo({top:0, behavior: reduce ? 'auto' : 'smooth'})", '최상단 부드러운 이동'),
+    ("document.addEventListener('okdol:lang', syncLabel);", '언어 전환 시 라벨 갱신'),
+    ("var FALLBACK={ko:'맨 위로 이동', en:'Back to top', ja:'トップへ戻る', 'zh-CN':'返回顶部', 'zh-TW':'返回頂部'};", '5개 언어 라벨 표'),
+):
+    if frag not in html:
+        errors.append(f'맨 위로 버튼 누락: {name}')
+    else:
+        oks.append(f'맨 위로 버튼 {name}')
+TOP = {'en.js': 'Back to top', 'ja.js': 'トップへ戻る', 'zh-cn.js': '返回顶部', 'zh-tw.js': '返回頂部'}
+for fn, want in TOP.items():
+    src = pathlib.Path('lang', fn).read_text(encoding='utf-8')
+    if '"top.label": "' + want + '"' not in src:
+        errors.append(f'{fn} 맨 위로 라벨 불일치(기대: {want})')
+    else:
+        oks.append(f'{fn} 맨 위로 라벨 확인')
+
 # 10) 이미지 파일 크기 경고
 for f in sorted((root / 'images').glob('*')):
     kb = f.stat().st_size / 1024

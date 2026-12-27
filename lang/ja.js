@@ -403,5 +403,6 @@ window.OKDOL_I18N.ja = {
   "rsv.err.INVALID_INPUT": "予約番号とメールアドレスを入力してください。",
   "rsv.manage.find": "予約を検索",
   "rsv.manage.phoneLabel": "電話・WhatsApp・SNS",
-  "rsv.manage.reqLabel": "ご要望"
+  "rsv.manage.reqLabel": "ご要望",
+  "top.label": "トップへ戻る"
 };

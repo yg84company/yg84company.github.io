@@ -403,5 +403,6 @@ window.OKDOL_I18N["zh-CN"] = {
   "rsv.err.INVALID_INPUT": "请输入预订编号和邮箱。",
   "rsv.manage.find": "查找您的预订",
   "rsv.manage.phoneLabel": "电话 / WhatsApp / SNS",
-  "rsv.manage.reqLabel": "备注"
+  "rsv.manage.reqLabel": "备注",
+  "top.label": "返回顶部"
 };
